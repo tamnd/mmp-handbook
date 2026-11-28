@@ -1,0 +1,10 @@
+number: 10
+title: "Abundance, termination and the Sarkisov program"
+subtitle: Abundance for 3-folds, termination in dimension 4 and Shokurov's reduction, Birkar's termination with scaling, the reductions of Liu and Xu and of Han and Liu, and the Sarkisov program of Corti and of Hacon and McKernan
+level: advanced
+requires: [7, 8, 9]
+spine: ["Kollár and others, Flips and abundance for algebraic threefolds (Astérisque 211)", "Birkar, Ascending chain condition for log canonical thresholds and termination of log flips (2007)", "Fujino, Foundations of the minimal model program (2017)"]
+chapters:
+  - "4. The reductions of termination and abundance: the Han-Liu reduction through enc pairs, the Liu-Xu reduction of abundance for numerical dimension at most one to nonvanishing, and a table of what is known by dimension"
+  - "5. The Sarkisov program: Mori fibre spaces, Sarkisov links of types I to IV, Corti's Sarkisov program in dimension 3 (outline), and ruled surfaces as Sarkisov links worked in charts"
+  - "6. The Sarkisov program via BCHM: the theorem of Hacon and McKernan and the geography of models, the link from the blow-up of a point of P^3, and a summary with pointers to Volumes 11 to 16"

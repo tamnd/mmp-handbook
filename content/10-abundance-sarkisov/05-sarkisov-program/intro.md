@@ -1,0 +1,9 @@
+# The Sarkisov program
+
+A run of the minimal model program on a variety that is not of general type, and more precisely on a variety whose canonical divisor is not pseudo-effective, ends with a Mori fibre space. The output is not unique: the plane and the quadric surface are both Mori fibre spaces, and so is every Hirzebruch surface, and all of them are birational. The Sarkisov program describes how two Mori fibre spaces that are outputs of programs on the same variety are related. Every birational map between them factors into elementary pieces, the Sarkisov links, of four types.
+
+The first section defines Mori fibre spaces for klt pairs, shows that they are contractions of a single extremal ray, and defines the links of types I to IV with examples in dimensions 2 and 3: the plane and $\mathbb{F}_1$, the two rulings of the quadric surface, the blow-up of $\mathbb{P}^3$ along a line, and the projection of a smooth quadric 3-fold from a point.
+
+The second section outlines Corti's proof of the Sarkisov program for terminal 3-folds (Cor95). It defines the Sarkisov degree of a birational map, proves the Noether-Fano inequality for Fano varieties of Picard number one in full, and describes how the program untwists a map one link at a time. The standard quadratic transformation of the plane and the projection of the quadric 3-fold are worked out as examples.
+
+The third section treats ruled surfaces. In explicit charts on $\mathbb{F}_n$ an elementary transformation is the map $(x, y) \mapsto (x, xy)$ or $(x, y) \mapsto (x, y/x)$, and it is a link of type II. With the factorization theorem for $\mathbb{P}^1$-fibrations from the volume on surfaces this gives the Sarkisov program for maps that commute with the rulings, and the standard quadratic transformation is written as a chain of four links.
