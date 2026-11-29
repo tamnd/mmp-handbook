@@ -1,0 +1,10 @@
+## Problems
+
+The problems compute complements of explicit pairs and their indices.
+
+1. (A) Let $B = \frac12 q_1 + \frac23 q_2 + \frac34 q_3$ on $\mathbb{P}^1$. Using Lemma 12.3.11, show that for $n \leq 12$ the divisor $K + B$ has an $n$-complement exactly when $n \in \{4, 6, 8, 9, 10, 12\}$, and write down the $4$-complement.
+2. (A) Let $X = \mathbb{P}^1 \times \mathbb{P}^1$, $\Delta$ the diagonal and $B = \frac12 \Delta$. Show that $K + B$ has no $1$-complement other than those of the form $K + \Delta + \Delta'$ with $\Delta'$ a curve of bidegree $(1, 1)$, and that $K + \Delta + \Delta'$ is a $1$-complement when $\Delta'$ is smooth and meets $\Delta$ in two distinct points.
+3. (A) Let $Q \subseteq \mathbb{P}^2$ be a smooth quartic and $B = \frac12 Q$. Show that $K + B$ has no $1$-complement, and that $K + \frac12 Q + L$ is a $2$-complement for a general line $L$. Find another $2$-complement whose boundary has only coefficients $\frac12$.
+4. (B) Using Example 12.3.8 and the orders of the canonical divisors of bielliptic surfaces in Example 10.1.32, show that $12$ is the smallest integer $n$ such that $K_S$ has an $n$-complement for every Enriques and every bielliptic surface $S$. Compare with Corollary 12.3.13.
+5. (B) Let $G \subseteq \mathbb{P}^3$ be a smooth cubic surface and $S$ a plane. Using Theorem 4.5.26 and Proposition 12.3.21, show that $(\mathbb{P}^3, S + G)$ is lc if and only if the plane cubic $S \cap G$ is reduced with only nodes as singularities. For $S$ the tangent plane at $x \in G$, show that the pair is lc if $S \cap G$ has a node at $x$, and is not lc if $S \cap G$ has a cusp at $x$ or if $x$ is an Eckardt point.
+6. (C) Classify the divisors $B$ on $\mathbb{P}^1$ with standard coefficients and $\deg B \leq 2$ such that $(\mathbb{P}^1, B)$ is exceptional. Show that, in the notation of the proof of Theorem 12.3.12, they are exactly the types $(2, 2, 2, 2)$, $(2, 3, 3)$, $(2, 3, 4)$, $(2, 3, 5)$, $(2, 3, 6)$, $(2, 4, 4)$ and $(3, 3, 3)$, and find the smallest $n$ for each of them.
