@@ -1,0 +1,13 @@
+number: 11
+title: "The MMP in positive and mixed characteristic"
+subtitle: The Frobenius toolkit of F-splittings, F-singularities and test ideals, the minimal model program for excellent surfaces and abundance for surfaces in characteristic p, the 3-fold program for p > 5 of Hacon, Xu, Birkar, Cascini and Tanaka, the 3-fold program in characteristics 5 and 3, the mixed characteristic program of Bhatt, Ma, Patakfalvi, Schwede, Tucker, Waldron and Witaszek, and the counterexamples in small characteristic
+level: advanced
+requires: [2, 4, 5, 7, 8, 9, 10]
+spine: ["Hacon and Xu, On the three dimensional minimal model program in positive characteristic (HX15)", "Cascini, Tanaka and Xu, On base point freeness in positive characteristic (CTX15)", "Tanaka, Minimal model program for excellent surfaces (Tan18)", "Bhatt, Ma, Patakfalvi, Schwede, Tucker, Waldron and Witaszek, Globally +-regular varieties and the minimal model program for threefolds in mixed characteristic (BMP23)"]
+chapters:
+  - "1. The Frobenius toolkit: the Frobenius morphism, F-splittings and the trace of Frobenius, Fedder's criterion, F-pure and strongly F-regular singularities of pairs and their relation to lc and klt singularities, the F-purity of the quotients 1/n(1,1) for p not dividing n, test ideals as the analogue of multiplier ideals, Frobenius stable sections, and the failure of Kodaira vanishing through Raynaud's counterexample (outline)"
+  - "2. Excellent surfaces: the cone theorem, the contraction theorem and the minimal model program for log surfaces over excellent bases of Tanaka, abundance for log surfaces in characteristic p, and a quasi-elliptic surface in characteristic 3 worked out"
+  - "3. 3-folds for p > 5: the existence of flips of Hacon and Xu through Frobenius stable sections and the strong F-regularity of klt surface singularities, the minimal models and Mori fibre spaces of Birkar and of Birkar and Waldron, and the base point free theorem of Cascini, Tanaka and Xu through Keel's theorem, with the structure of the proofs outlined"
+  - "4. 3-folds in small characteristic: the program for p = 5 and p > 3 of Hacon and Witaszek and of Hashizume, Nakamura and Tanaka, lc 3-folds, and a table of what is known and open"
+  - "5. Mixed characteristic: the 3-fold program of Bhatt, Ma, Patakfalvi, Schwede, Tucker, Waldron and Witaszek, +-test ideals and global +-regularity, with the perfectoid input stated as black boxes and the proofs outlined"
+  - "6. Counterexamples: counterexamples in characteristic 2 and for 1-foliations, the failure of Kawamata-Viehweg vanishing and of the klt property of plt centres, and a summary with pointers"
