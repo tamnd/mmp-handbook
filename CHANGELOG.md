@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Added
+
+- Volume 10, Chapters 1 to 3: abundance for 3-folds, termination in dimension 4 and Shokurov's reduction, Birkar's termination with scaling (#116).
+
 ## v0.0.14 - 2026-11-29
 
 ### Added
