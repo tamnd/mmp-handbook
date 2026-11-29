@@ -1,0 +1,13 @@
+number: 15
+title: "The MMP for foliations"
+subtitle: Foliations as saturated subsheaves of the tangent sheaf and their canonical divisor, Brunella's theory of foliated surfaces with the foliated cone theorem and the classification by Kodaira dimension, foliated singularities and foliated adjunction, the minimal model program for rank 1 and rank 2 foliations on 3-folds, algebraically integrable foliations and numerically trivial canonical divisors, and 1-foliations in characteristic p
+level: research
+requires: [4, 7, 8, P3, P5]
+spine: ["Cascini and Spicer, Recent progress on the Minimal Model Program for foliations (CS26, arXiv:2604.09027)", "Brunella, Birational geometry of foliations (Bru15)", "Spicer, lectures on the minimal model program for foliations (2025)"]
+chapters:
+  - "1. Foliations and K_F: foliations as saturated subsheaves of the tangent sheaf, the canonical divisor K_F, invariant subvarieties, singularities of foliations (reduced singularities on surfaces, Seidenberg), the tangency order, and the worked examples of a degree d foliation on P^2 with K_F = (d-1)H and of the Riccati foliation"
+  - "2. Surfaces: Brunella's theory, the foliated cone theorem on surfaces (Brunella, McQuillan), the contraction of an invariant (-1)-curve worked out, and the minimal model and the classification by Kodaira dimension of the foliation (McQuillan, Mendes) as statements"
+  - "3. Foliated singularities and adjunction: foliated log discrepancies, F-terminal, F-canonical and F-lc singularities, foliated adjunction (Spicer, Cascini-Spicer), non-dicritical singularities, and the role of the invariant divisors"
+  - "4. Rank 1 and rank 2 foliations on 3-folds: the cone and contraction theorems for rank 2 foliations on 3-folds (Spicer, Cascini-Spicer), the existence of foliated flips and termination (Cascini-Spicer, Spicer-Svaldi), and the rank 1 case (McQuillan, Bogomolov-McQuillan; Cascini-Spicer 2026 as claimed where the result is new)"
+  - "5. Algebraically integrable foliations: the minimal model program of Ambro, Cascini, Shokurov and Spicer and of Chen, Han, Liu and Xie as statements, the relation with lc-trivial fibrations, and numerically trivial K_F (Touzet, Loray-Pereira-Touzet) as statements"
+  - "6. Characteristic p and summary: 1-foliations in characteristic p and purely inseparable quotients (Ekedahl), the Bogomolov-McQuillan criterion and Miyaoka's theorem as statements, and a summary of the volume with pointers to Volumes 16 and 17"
