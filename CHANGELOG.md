@@ -6,6 +6,13 @@ Each release has a section. The newest release is first.
 
 ### Added
 
+- Volume 10, Chapters 4 to 6: the Liu-Xu and Han-Liu reductions, the Sarkisov program, the Sarkisov program via BCHM (#115).
+- Volume 10, Chapters 1 to 3: abundance for 3-folds, termination in dimension 4 and Shokurov's reduction, Birkar's termination with scaling (#116).
+
+## v0.0.14 - 2026-11-29
+
+### Added
+
 - Volume 9, Chapters 4 to 6: finiteness of models and nonvanishing, BCHM and finite generation, Mori dream spaces (#113).
 - Volume 9, Chapters 1 to 3: the map of the BCHM induction, pl flips and the Hacon-McKernan extension theorem, special termination and the MMP with scaling (#112).
 - Volume 8, Chapters 4 to 6: termination by difficulty, the 3-fold MMP, the semistable MMP (#110).
