@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.0.16 - 2026-11-29
+
 ### Added
 
 - Volume 15, Chapters 4 to 6: rank 1 and rank 2 foliations on 3-folds, algebraically integrable foliations, and characteristic p with a summary (#128).
