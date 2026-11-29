@@ -76,7 +76,7 @@ For the zero foliation, $T_{\mathcal{F}} = 0$ and $K_{\mathcal{F}} = 0$ on every
 
 ### Lean
 
-None of the statements of this section is in Lean. The map node MMRWTZFN7D for Theorem 15.5.15 is discussed in Chapter 5; the foliated vocabulary it needs, the tangent sheaf, saturation and $K_{\mathcal{F}}$, is not yet in mmp-lean at the pinned commit.
+None of the statements of this section is in Lean. The map node MMRWTZFN7D for Theorem 15.5.15 is discussed in Chapter 5. Its statement `MinimalModel.AlgIntFoliationMMP` is in mmp-lean at the pinned commit, with a vocabulary for algebraically integrable foliations only. The vocabulary for a general foliation, with the tangent sheaf and saturation, is not in mmp-lean.
 
 ### Notes and history
 
