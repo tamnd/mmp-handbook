@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.0.15 - 2026-11-29
+
 ### Added
 
 - Volume 12, Chapters 4 to 6: BAB, the Jordan property of Cremona groups, and coregularity (#119).
