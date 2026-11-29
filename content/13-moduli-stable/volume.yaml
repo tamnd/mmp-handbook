@@ -1,0 +1,13 @@
+number: 13
+title: "Moduli of stable varieties"
+subtitle: Demi-normal schemes and slc pairs with Kollár's gluing theory, stable curves and the Deligne-Mumford compactification, stable reduction in every dimension through semistable reduction and the minimal model program, families of stable pairs and the KSBA functor with Kollár's condition, boundedness, properness and projectivity of the moduli space, and wall crossing as the coefficients change
+level: research
+requires: [4, 9, 12, P1, P3, P4]
+spine: ["Kollár, Families of varieties of general type (Kol23)", "Kovács, Young person's guide to moduli of higher dimensional varieties (Kov09)", "Kollár, Singularities of the minimal model program, Chapter 5 (Kol13)", "Deligne and Mumford, The irreducibility of the space of curves of given genus (DM69)", "Kollár and Shepherd-Barron, Threefolds and deformations of surface singularities (KSB88)"]
+chapters:
+  - "1. slc pairs: demi-normal schemes, slc pairs, the normalization and the conductor, Kollár's gluing theory as statements, slc surface singularities, and a stable surface with a 1/4(1,1) point worked out"
+  - "2. Stable curves: stable curves as slc curves, the Deligne-Mumford compactification of M_g, stable reduction for curves worked out, and the projectivity of the moduli space of stable curves as a statement; the model case of the volume"
+  - "3. Stable reduction: stable reduction in higher dimension through the minimal model program, with semistable reduction and the relative canonical model, the existence of lc models in families of Hacon and Xu, and the uniqueness of stable limits"
+  - "4. The KSBA functor: families of stable pairs, Kollár's condition and the hull, local closedness, the KSBA functor with coefficients after Kollár 2023, and the moduli stack as an algebraic stack"
+  - "5. Boundedness, properness and projectivity: boundedness of Hacon, McKernan and Xu, properness from stable reduction, projectivity of the coarse space after Kollár, Fujino, Kovács and Patakfalvi, and the semipositivity statements used"
+  - "6. Wall crossing and examples: wall crossing as the coefficients change after Ascher, Bejleri, Inchiostro and Patakfalvi and after Meng and Zhuang, KSBA limits of plane quintics worked out, and a summary of the volume with pointers to Volumes 14, 16 and 17"
