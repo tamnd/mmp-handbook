@@ -1,7 +1,7 @@
 ---
 title: The local-global inequality
 nodes: []
-sources: [Liu18, BJ20, Fuj18, LX19, XZ21, LLX20, Xu25]
+sources: [Liu18, BJ20, Fuj18b, LX19, XZ21, LLX20, Xu25]
 reads_with: [Liu18:4, BJ20:7, Xu25:5]
 requires: [4.3, P7.7, 14.2]
 level: research
@@ -30,7 +30,7 @@ and so $S_X(E) \geq \frac{n}{n+1} \Big( \frac{V}{\operatorname{vol}(\operatornam
 
 Lean: not yet in Lean.
 
-**Corollary 14.3.24 (the volume bound).** A K-semistable Fano variety of dimension $n$ satisfies $(-K_X)^n \leq (n+1)^n$. Equality holds only for $\mathbb{P}^n$; this equality statement is cited from Fuj18 for smooth $X$ and from Liu18 and LX19 in general.
+**Corollary 14.3.24 (the volume bound).** A K-semistable Fano variety of dimension $n$ satisfies $(-K_X)^n \leq (n+1)^n$. Equality holds only for $\mathbb{P}^n$; this equality statement is cited from Fuj18b for smooth $X$ and from Liu18 and LX19 in general.
 
 Lean: not yet in Lean.
 
@@ -92,4 +92,4 @@ None of the statements of this section is in Lean.
 
 ### Notes and history
 
-Liu proved Theorem 14.3.22 for K-semistable Fano varieties (Liu18), and Blum and Jonsson gave the form with $\delta$ (BJ20). The volume bound $(-K_X)^n \leq (n+1)^n$ was first proved by Fujita for K-semistable Fano manifolds (Fuj18), and the local-global inequality extends it to singular Fano varieties and to log Fano pairs. Liu and Xu used the inequality, with the bound $\widehat{\operatorname{vol}} \leq 2(n-1)^n$ at singular threefold points, to show that every K-semistable degeneration of smooth cubic threefolds has only mild singularities (LX19). The bounds of Corollary 14.3.25 for surfaces of degree $3$ and $4$ match the GIT stable and semistable loci of cubic surfaces and of pencils of quadrics, and the examples chapter of this volume returns to cubic surfaces. Xu25, Chapter 5, treats the material of this chapter.
+Liu proved Theorem 14.3.22 for K-semistable Fano varieties (Liu18), and Blum and Jonsson gave the form with $\delta$ (BJ20). The volume bound $(-K_X)^n \leq (n+1)^n$ was first proved by Fujita for K-semistable Fano manifolds (Fuj18b), and the local-global inequality extends it to singular Fano varieties and to log Fano pairs. Liu and Xu used the inequality, with the bound $\widehat{\operatorname{vol}} \leq 2(n-1)^n$ at singular threefold points, to show that every K-semistable degeneration of smooth cubic threefolds has only mild singularities (LX19). The bounds of Corollary 14.3.25 for surfaces of degree $3$ and $4$ match the GIT stable and semistable loci of cubic surfaces and of pencils of quadrics, and the examples chapter of this volume returns to cubic surfaces. Xu25, Chapter 5, treats the material of this chapter.
