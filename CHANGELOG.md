@@ -13,6 +13,10 @@ Each release has a section. The newest release is first.
 - Volume 13, Chapters 4 to 6: the KSBA functor, boundedness, properness and projectivity, and wall crossing (#124).
 - Volume 13, Chapters 1 to 3 and the volume scaffold: slc pairs, stable curves, and stable reduction (#123).
 
+### Changed
+
+- README.md gives the state of the repository: a draft of all 27 volumes, with no chapter reviewed yet.
+
 ### Fixed
 
 - Theorem 11.6.18 gave Ekedahl's formula with the wrong sign. It now reads $K_X = \pi^* K_{X/\mathcal{F}} - (p - 1) K_{\mathcal{F}}$. The Frobenius case of Proposition 15.6.5 checks the sign (#128).

@@ -43,7 +43,7 @@ The program for surfaces and for 3-folds in characteristic 0, the cone and contr
 | 16 | The 2026 frontier: generalized pairs, Kähler spaces, 4-folds |
 | 17 | Open problems |
 
-The repository has today Volume 0 (the guide), P0 and the first chapter of Volume 1. Every section has the status `drafted`. A volume has a release when all its chapters have the status `reviewed`.
+The repository has a draft of all 27 volumes: P0 to P8 and Volumes 0 to 17. Every section has the status `drafted`, and no chapter is `reviewed` yet. Each release on GitHub has a PDF and an EPUB of each volume, and each chapter in them has a Draft mark. A volume is final when all its chapters have the status `reviewed`.
 
 ## The content format
 
