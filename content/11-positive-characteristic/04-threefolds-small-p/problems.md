@@ -1,0 +1,12 @@
+## Problems
+
+Fedder computations for the rational double points, differents, cones and the reading of the tables.
+
+1. (A) Use Fedder's criterion to decide for which primes $p$ the $D_4$ singularity $z^2 + x^2 y + y^3 = 0$ is F-split, and compare with the $E_6$ answer of Proposition 11.4.3.
+2. (A) Show that the $A_1$ singularity $xy + z^2 = 0$ is F-split in every characteristic, including $p = 2$, and that in characteristic $2$ the polynomial $x^2 + y^2 + z^2$ is the square of $x + y + z$, so that the $A_1$ singularity cannot be written in that form.
+3. (B) For $f = z^2 + x^3 + y^5$ and $p = 11$, list all triples $(i, j, l)$ with $i + j + l = 10$, $2i \le 10$, $3j \le 10$, $5l \le 10$, and compute the corresponding coefficients of $f^{10}$ modulo $11$.
+4. (B) Let $X = \mathbb{A}^2/\mu_5$ with the action $(u, v) \mapsto (\zeta u, \zeta^2 v)$ in characteristic $p \ne 5$, and let $S$ and $T$ be the images of the two axes. Compute $\operatorname{Diff}_S(0)$ and $\operatorname{Diff}_T(0)$, then $\operatorname{Diff}_S(\frac12 T) = \frac{9}{10} P$ with the formula $\frac{m - 1 + b}{m}$ for the coefficient, and show in general that $\frac{m - 1 + (1 - \frac1n)}{m} = 1 - \frac{1}{mn}$, so that standard coefficients are preserved by adjunction at a cyclic quotient point.
+5. (B) Let $X = \mathbb{P}^4 \supseteq Y$ with $Y$ a smooth quintic 3-fold, and let $\pi \colon \tilde Y \to Y$ be the blow-up of a line $L \subseteq Y$. Compute $K_{\tilde Y}$, show that $\tilde Y$ is not a minimal model, and describe the first step of the $K$-program on $\tilde Y$ in characteristic $p \ge 5$.
+6. (B) Let $C \subseteq \mathbb{P}^2$ be a smooth cubic and $X$ its cone. For $p = 2$ and $C = \{x^3 + y^3 + z^3 = 0\}$, decide by Fedder's criterion whether $X$ is F-split, and for $p = 7$ do the same. Interpret the answers through the ordinarity of $C$.
+7. (C) Let $(X, \Delta)$ be a projective lc 3-fold pair in characteristic $p > 5$ with $K_X + \Delta$ pseudo-effective. Using Theorem 11.4.12, Theorem 11.4.13 and Lemma 11.4.14, show that $(X, \Delta)$ has a log minimal model $(X', \Delta')$ with $\kappa(K_{X'} + \Delta') \ge 0$, and that abundance holds on it if $\kappa(K_{X'} + \Delta') \ge 1$.
+8. (C) Let $T \subseteq \mathbb{P}^3$ be a smooth quartic surface and $X \subseteq \mathbb{A}^4$ its cone. Show that $X$ is lc and not klt in every characteristic, find a dlt modification, and decide by Fedder's criterion for which $p$ the cone over the Fermat quartic $x^4 + y^4 + z^4 + w^4$ is F-split.
