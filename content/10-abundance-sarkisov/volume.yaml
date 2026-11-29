@@ -1,0 +1,13 @@
+number: 10
+title: "Abundance, termination and the Sarkisov program"
+subtitle: Abundance for 3-folds and for numerical dimension zero, the termination of 4-fold canonical flips, Shokurov's reduction of termination to the ACC and the semicontinuity of minimal log discrepancies, Birkar's termination from the ACC for log canonical thresholds, the reductions of Liu, Xu and Han, and the Sarkisov program of Corti and of Hacon and McKernan
+level: advanced
+requires: [1, 2, 4, 7, 8, 9]
+spine: ["Kollár et al., Flips and abundance for algebraic threefolds, Astérisque 211 (Kol92)", "Birkar, Ascending chain condition for log canonical thresholds and termination of log flips (Bir07)", "Fujino, Foundations of the minimal model program (Fuj17d)"]
+chapters:
+  - "1. Abundance for 3-folds: the abundance conjecture and the numerical dimension, abundance for surfaces recalled, abundance for 3-folds of Miyaoka, Kawamata and Keel, Matsuki and McKernan with the structure of its proof, the canonical bundle formula and abundance for an elliptic surface, and abundance for numerical dimension zero of Nakayama and Gongyo"
+  - "2. Termination in dimension 4: the termination of 4-fold canonical flips of Fujino after Kawamata, Matsuda and Matsuki, with the difficulty and the cycle classes of surfaces, and Shokurov's reduction of termination to the ACC and the lower semicontinuity of minimal log discrepancies, with a full proof"
+  - "3. Termination with scaling: Birkar's termination of flips for pairs of nonnegative Kodaira dimension from the ACC for log canonical thresholds and special termination, Moraga's termination for pseudo-effective lc 4-folds, and the effective termination of general type programs in dimension at most 5 (outline)"
+  - "4. Reductions: the reductions of termination of Liu and Xu and of Han and Liu, and a table of what is known by dimension"
+  - "5. The Sarkisov program: Mori fibre spaces, Sarkisov links of types I to IV, Corti's Sarkisov program in dimension 3 (outline), and ruled surfaces as links through the elementary transformations of the Hirzebruch surfaces, worked in charts"
+  - "6. The Sarkisov program via BCHM: the proof of Hacon and McKernan through the finiteness of models and the geography of models, the link from the blow-up of a point of the projective 3-space to the plane, and a summary with pointers to Volumes 11 to 16"
