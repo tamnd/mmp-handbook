@@ -1,0 +1,11 @@
+## Problems
+
+The problems compute thresholds, automorphism groups, moduli of weighted points on the line and degrees of the CM line bundle.
+
+1. (A) Let $\Delta = \frac12 \cdot 0 + \frac13 \cdot 1 + \frac16 \cdot \infty$ on $\mathbb{P}^1$. Compute $\delta$ and $\alpha$ with Proposition 14.5.7, and check Lemma 14.5.4 (3).
+2. (A) Let $0 < a < 1$. Show that $\operatorname{Aut}(\mathbb{P}^1, a \cdot 0)$ is the group of maps $z \mapsto \lambda z/(\gamma z + 1)$ with $\lambda \ne 0$, that its unipotent radical is $\mathbb{G}_a$, and conclude with Theorem 14.5.17 that the teardrop is not K-polystable, in agreement with Example 14.4.22.
+3. (A) Let $X = \mathbb{P}^1 \times \mathbb{P}^1$. Show that $\alpha(X) \le \frac12$ with Lemma 14.5.4 (1) and a fibre of a projection, and that $\alpha(X) \ge \frac13$ with Lemma 14.5.4 (3) and $\delta(X) = 1$ from Chapter 2. Find a divisor $D \sim -K_X$ with $\operatorname{lct}(X; D) = \frac12$.
+4. (B) Fix the weights $c_1 = c_2 = \frac13$ and $c_3 = c_4 = c_5 = \frac15$ on $\mathbb{P}^1$. Find the conditions on the points $p_1, \dots, p_5$ for $(\mathbb{P}^1, \sum_i c_i p_i)$ to be K-semistable and K-stable, show that the two conditions agree, and find the dimension of the K-moduli space.
+5. (B) Let $c \in (0, \frac12)$ and let $D = [0] + [\pi] + [-\pi] + [\infty]$ over $R = k[\pi]_{(\pi)}$. Find the special fibre, decide whether it is K-semistable for the weight $c$, and find the K-polystable filling of the generic fibre, with the base change that it needs if any.
+6. (B) Let $X_s = \{ x_0 x_1 - x_2^2 = s x_3^2 \} \subset \mathbb{P}^3$ over $\mathbb{A}^1_s$. Show that $X_s \cong \mathbb{P}^1 \times \mathbb{P}^1$ for $s \ne 0$ and $X_0 \cong \mathbb{P}(1, 1, 2)$. Find the K-polystable filling of the family over $\mathbb{A}^1 \setminus 0$ that Theorem 14.5.21 provides, and explain why its special fibre is $\mathbb{P}^1 \times \mathbb{P}^1$.
+7. (C) Let $B$ be a smooth projective curve and $D_1, \dots, D_4$ sections of $\mathbb{P}^1 \times B \to B$ such that no three meet at one point. Show with Lemma 14.5.24 and Example 14.5.25 that the classifying map $B \to \mathbb{P}^1_j$ has degree $\frac{3}{2c(1 - 2c)} \deg \lambda_{\mathrm{CM}}$, and that $\deg \lambda_{\mathrm{CM}} = 0$ if and only if the cross-ratio is constant.
