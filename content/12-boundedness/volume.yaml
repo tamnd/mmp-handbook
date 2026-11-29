@@ -1,0 +1,10 @@
+number: 12
+title: "Boundedness, complements and BAB"
+subtitle: The boundedness of epsilon-lc Fano varieties of Birkar with the bounded family of smooth del Pezzo surfaces, the unbounded cones over rational normal curves and the structure of the proof, the Jordan property of Cremona groups of Prokhorov and Shramov, and the coregularity of Fano type pairs
+level: advanced
+requires: [2, 4, 7, 8, 9, 10, P7, P8]
+spine: ["Birkar, Birational geometry of algebraic varieties, ICM 2018 (Bir18)", "Kebekus, Boundedness results for singular Fano varieties, and applications to Cremona groups, Bourbaki 1157 (Keb20)", "Prokhorov, Equivariant minimal model program (Pro21)"]
+chapters:
+  - "4. BAB: bounded families, the boundedness of epsilon-lc Fano varieties of Birkar, the bounded family of smooth del Pezzo surfaces, the unbounded family of the cones over rational normal curves with a point of type 1/n(1,1) as epsilon tends to 0, and a printed induction diagram for BAB with the structure of the proof outlined"
+  - "5. The Jordan property of Cremona groups: Jordan groups, the finite subgroups of the plane Cremona group as an example, and the Jordan property of Cremona groups of every rank of Prokhorov and Shramov, which follows from BAB"
+  - "6. Coregularity: the coregularity of Fano type pairs of Moraga and his coauthors, its relation to the index of complements, bounded lc thresholds, and a summary of the volume with pointers"
