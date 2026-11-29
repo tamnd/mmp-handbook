@@ -1,0 +1,10 @@
+number: 14
+title: "K-stability and K-moduli of Fano varieties"
+subtitle: Higher rank finite generation of Liu, Xu and Zhuang with optimal destabilization and the uniqueness of degenerations, the K-moduli of Fano varieties with openness, boundedness, the good moduli space, reductivity, properness and projectivity, and the K-moduli of cubic surfaces with the Yau-Tian-Donaldson theorem as a statement
+level: research
+requires: [4, 7, 12, 13, P1, P3, P7]
+spine: ["Xu, K-stability of Fano varieties, New Mathematical Monographs 50, Cambridge University Press, 2025 (Xu25)"]
+chapters:
+  - "4. Finite generation: filtrations and associated graded rings, the higher rank finite generation of Liu, Xu and Zhuang, optimal destabilization and the H-invariant of Blum, Liu, Xu and Zhuang, and K-semistable degenerations with the uniqueness of the K-polystable degeneration"
+  - "5. K-moduli: openness of K-semistability, boundedness of Jiang, the K-moduli stack and its good moduli space of Alper, Blum, Halpern-Leistner and Xu, the reductivity of automorphism groups, properness, and projectivity through the CM line bundle"
+  - "6. Examples and the Yau-Tian-Donaldson theorem: the K-moduli of cubic surfaces of Odaka, Spotti and Sun worked out, the Yau-Tian-Donaldson theorem as a statement, and a summary of the volume with pointers to Volumes 15, 16 and 17"
