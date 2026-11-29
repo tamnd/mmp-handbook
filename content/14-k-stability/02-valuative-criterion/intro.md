@@ -1,0 +1,11 @@
+# The valuative criterion
+
+Chapter 1 tests a Fano variety against all its degenerations. This chapter replaces the degenerations by divisors over the variety. For a prime divisor $E$ over a Fano variety $X$, the log discrepancy $A_X(E)$ measures how singular $X$ is along $E$, and the expected vanishing order $S_X(E)$ is the average order of vanishing along $E$ of the anticanonical sections. The valuative criterion of Fujita and Li says that $X$ is K-semistable if and only if $\beta_X(E) = A_X(E) - S_X(E) \geq 0$ for every $E$. Every test configuration gives such divisors, and a divisor with a finitely generated filtration gives a test configuration whose Futaki invariant is $\beta_X(E)$.
+
+Section 1 defines $A_X$, $S_X$, the pseudo-effective threshold $T_X$ and $\beta_X$, proves the bounds $\frac{T_X(E)}{n+1} \leq S_X(E) \leq \frac{n T_X(E)}{n+1}$ (the upper bound is cited), states the criterion of Fujita and Li and the relation with test configurations, and computes $\beta$ for hyperplanes of projective space, hyperplane sections of quadrics and the exceptional curve of the plane blown up in a point.
+
+Section 2 defines basis type divisors and the invariants $\delta_m$, and states the theorem of Blum and Jonsson that $\delta_m$ converges to $\delta(X) = \inf_E A_X(E)/S_X(E)$. Then $X$ is K-semistable if and only if $\delta(X) \geq 1$, and K-stable if and only if $\delta(X) > 1$. The section proves that Tian's $\alpha$-invariant is $\inf_E A_X(E)/T_X(E)$, proves the inequalities $\frac{n+1}{n}\alpha \leq \delta \leq (n+1)\alpha$, and deduces Tian's criterion. It computes $\alpha(\mathbb{P}^n) = \frac1{n+1}$.
+
+Section 3 computes $\delta$ of the toric del Pezzo surfaces with the barycentre of Chapter 1. The plane has $\delta = 1$: it is K-semistable, and with the Fubini-Study metric it is K-polystable, but it is not K-stable in the strict sense of Definition 14.1.11. The plane blown up in a point has $\delta = \frac67$, so it is not K-semistable. The section then bounds $\delta$ of smooth cubic surfaces from above by explicit divisors and from below by Cheltsov's values of $\alpha$.
+
+The problems compute expected vanishing orders and thresholds on the quadric surface, on toric surfaces and on del Pezzo surfaces of degree $3$ and $4$.

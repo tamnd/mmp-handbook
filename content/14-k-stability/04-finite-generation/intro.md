@@ -1,0 +1,11 @@
+# Finite generation
+
+A valuation $v$ on a log Fano pair $(X, \Delta)$ filters the anticanonical ring $R$, and the associated graded ring $\operatorname{gr}_v R$ is the coordinate ring of a candidate degeneration of $(X, \Delta)$. When this ring is finitely generated, the valuation gives a test configuration, and the invariants $A$, $S$ and $\beta$ of the valuative criterion of Chapter 2 become Futaki invariants of degenerations. The higher rank finite generation theorem of Liu, Xu and Zhuang says that this happens for the valuations that matter: the quasi-monomial valuations that compute the stability threshold. This chapter states the theorem and its consequences. They are the bridge from the valuative theory of Chapters 2 and 3 to the moduli theory of Chapter 5.
+
+Section 1 defines filtrations, quasi-monomial valuations, associated graded rings and the Rees algebra, and states the finite generation theorem for lc places of special complements. It deduces that the stability threshold is computed by a valuation with a finitely generated graded ring, that the degeneration of such a valuation keeps the threshold, and that K-stability is uniform K-stability. A valuation of rational rank two on the plane and the toric valuations of the plane are computed.
+
+Section 2 states the optimal destabilization theorem for pairs with $\delta < 1$, and defines the Duistermaat-Heckman measure and the H-invariant of Blum, Liu, Xu and Zhuang. It proves that the H-invariant bounds $\beta$ from above and states that its unique minimizer gives the algebraic form of the Kähler-Ricci soliton degeneration. The minimizer is found by hand for pairs on the projective line, and the destabilizing divisor of the plane blown up at a point is computed.
+
+Section 3 defines special test configurations and S-equivalence. It proves that a special test configuration of a K-semistable pair with Futaki invariant zero has a K-semistable central fibre, and states the existence and uniqueness of the K-polystable degeneration of Li, Wang, Xu and Blum, Xu. Pairs on the projective line are classified, with their K-polystable degenerations.
+
+The problems compute filtrations, Duistermaat-Heckman measures and degenerations in examples.

@@ -4,6 +4,17 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Added
+
+- Volume 14, Chapters 4 to 6: finite generation, K-moduli, and examples with the Yau-Tian-Donaldson theorem (#122).
+- Volume 14, Chapters 1 to 3 and the volume scaffold: test configurations, the valuative criterion, and the normalized volume (#125).
+- Volume 13, Chapters 4 to 6: the KSBA functor, boundedness, properness and projectivity, and wall crossing (#124).
+- Volume 13, Chapters 1 to 3 and the volume scaffold: slc pairs, stable curves, and stable reduction (#123).
+
+### Fixed
+
+- The book key Fuj18 had a merge conflict from #125. Fuj18 is again Fujino, Semipositivity theorems for moduli problems (Volume 13), and the new key Fuj18b is Fujita, Optimal bounds for the volumes of Kähler-Einstein Fano manifolds (Volume 14).
+
 ## v0.0.15 - 2026-11-29
 
 ### Added
