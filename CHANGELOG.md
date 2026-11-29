@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Added
 
+- Volume 15, Chapters 4 to 6: rank 1 and rank 2 foliations on 3-folds, algebraically integrable foliations, and characteristic p with a summary (#128).
 - Volume 15, Chapters 1 to 3 and the volume scaffold: foliations and the canonical divisor, foliated surfaces, and foliated singularities and adjunction (#127).
 - Volume 14, Chapters 4 to 6: finite generation, K-moduli, and examples with the Yau-Tian-Donaldson theorem (#122).
 - Volume 14, Chapters 1 to 3 and the volume scaffold: test configurations, the valuative criterion, and the normalized volume (#125).
@@ -14,6 +15,7 @@ Each release has a section. The newest release is first.
 
 ### Fixed
 
+- Theorem 11.6.18 gave Ekedahl's formula with the wrong sign. It now reads $K_X = \pi^* K_{X/\mathcal{F}} - (p - 1) K_{\mathcal{F}}$. The Frobenius case of Proposition 15.6.5 checks the sign (#128).
 - The book key Fuj18 had a merge conflict from #125. Fuj18 is again Fujino, Semipositivity theorems for moduli problems (Volume 13), and the new key Fuj18b is Fujita, Optimal bounds for the volumes of Kähler-Einstein Fano manifolds (Volume 14).
 
 ## v0.0.15 - 2026-11-29

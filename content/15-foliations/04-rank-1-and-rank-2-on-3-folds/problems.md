@@ -1,0 +1,10 @@
+## Problems
+
+The problems compute canonical divisors, discrepancies and extremal rays of explicit foliations on 3-folds, and compare the foliated and classical programs.
+
+1. (A) Let $\mathcal{F}$ be the foliation of $\mathbb{P}^1 \times \mathbb{P}^1 \times \mathbb{P}^1$ induced by the projection to the first factor. Compute $K_{\mathcal{F}}$, the cone of curves and the $K_{\mathcal{F}}$-negative extremal rays, and say which of them are spanned by tangent curves.
+2. (A) Let $\mathcal{F}$ be the radial foliation of $\mathbb{P}^3$ centred at $p$ and $H \subset \mathbb{P}^3$ a plane not through $p$. Show that $H$ is transverse to $\mathcal{F}$ and that the restriction of the projection from $p$ to $H$ is an isomorphism onto $\mathbb{P}^2$.
+3. (B) Let $X = \mathbb{P}^2 \times B$ for a smooth curve $B$, with the foliation induced by the projection, and let $X'$ be the blow-up of $X$ in a line $\ell$ of a fibre $S_0$. Show that the fibre of $X'$ over $0$ is reduced, compute $K_{\mathcal{F}'}$ by Proposition 15.4.22, and run the $K_{\mathcal{F}'}$-MMP over $B$.
+4. (B) Let $f \colon X \to B$ be a morphism from a smooth 3-fold to a curve with a fibre $2D$, $D$ a smooth surface. Show that $K_{\mathcal{F}}|_D \sim_{\mathbb{Q}} K_D$, using Lemma 15.4.7 and adjunction, and compare with $K_X|_D$.
+5. (B) Let $\mathcal{F}$ be the foliation of $\mathbb{P}^3$ by the planes through a line, as in Proposition 15.4.8, and $\mathcal{G}$ its transform on the blow-up $Y$ of the line. Show that $\mathcal{G}$ has no flipping contraction, and that the $K_{\mathcal{G}}$-MMP is the single step $f \colon Y \to \mathbb{P}^1$.
+6. (C) Let $\mathcal{F}$ be a foliation of degree $2$ on $\mathbb{P}^2$ and $X = \mathbb{P}^2 \times \mathbb{P}^1$. Let $\mathcal{G}_1$ be the rank one foliation of $X$ whose leaves are the curves $L \times \{t\}$, and $\mathcal{G}_2$ the rank 2 foliation whose leaves are the surfaces $L \times \mathbb{P}^1$, for the leaves $L$ of $\mathcal{F}$. Compute $K_{\mathcal{G}_1}$ and $K_{\mathcal{G}_2}$, decide whether they are nef, and find their negative extremal rays.
