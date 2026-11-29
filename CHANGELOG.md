@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Added
 
+- Volume 15, Chapters 1 to 3 and the volume scaffold: foliations and the canonical divisor, foliated surfaces, and foliated singularities and adjunction (#127).
 - Volume 14, Chapters 4 to 6: finite generation, K-moduli, and examples with the Yau-Tian-Donaldson theorem (#122).
 - Volume 14, Chapters 1 to 3 and the volume scaffold: test configurations, the valuative criterion, and the normalized volume (#125).
 - Volume 13, Chapters 4 to 6: the KSBA functor, boundedness, properness and projectivity, and wall crossing (#124).
