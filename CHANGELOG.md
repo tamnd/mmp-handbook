@@ -4,6 +4,12 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Added
+
+- Volume 14, Chapters 1 to 3 and the volume scaffold: test configurations, the valuative criterion, and the normalized volume (#125).
+- Volume 13, Chapters 4 to 6: the KSBA functor, boundedness, properness and projectivity, and wall crossing (#124).
+- Volume 13, Chapters 1 to 3 and the volume scaffold: slc pairs, stable curves, and stable reduction (#123).
+
 ## v0.0.15 - 2026-11-29
 
 ### Added
