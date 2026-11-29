@@ -1,0 +1,13 @@
+number: 12
+title: "Boundedness, complements and BAB"
+subtitle: The canonical bundle formula and generalized pairs, the ACC for log canonical thresholds and the DCC of volumes of Hacon, McKernan and Xu, the boundedness of varieties of general type with fixed volume, Shokurov's complements and their boundedness by Birkar, the boundedness of Fano varieties (BAB), the Jordan property of Cremona groups of Prokhorov and Shramov, and the coregularity of Fano type pairs
+level: advanced
+requires: [2, 4, 5, 7, 8, 9, 10, P7, P8]
+spine: ["Birkar, Birational geometry of algebraic varieties, Proceedings of the ICM 2018", "Kebekus, Boundedness results for singular Fano varieties, and applications to Cremona groups, Séminaire Bourbaki, exposé 1157", "Prokhorov, Lectures on complements on log surfaces (Pro01)", "Birkar, Anti-pluricanonical systems on Fano varieties (Bir19)", "Hacon, McKernan and Xu, ACC for log canonical thresholds (HMX14)"]
+chapters:
+  - "1. The canonical bundle formula: b-divisors, lc-trivial fibrations and their discriminant and moduli parts, the canonical bundle formula of Kawamata and Ambro after Fujino and Mori, generalized pairs of Birkar and Zhang and their minimal model program as statements, and an elliptic fibration with Kodaira's formula worked out"
+  - "2. ACC and volumes: the ACC for log canonical thresholds and the global ACC of Hacon, McKernan and Xu, thresholds of curves on surfaces, the DCC of volumes, effective birationality of Hacon and McKernan, Takayama and Tsuji, and the boundedness of varieties of general type with fixed volume"
+  - "3. Complements: n-complements of Shokurov, complements on the projective line and on del Pezzo surfaces worked out, the boundedness of complements of Birkar, and the statement for generalized pairs"
+  - "4. BAB: the boundedness of epsilon-lc Fano varieties of Birkar, the bounded family of smooth del Pezzo surfaces, the unbounded family of cones over rational normal curves as epsilon tends to 0, and the induction of the proof in a printed diagram, with the structure of the proof outlined"
+  - "5. The Jordan property of Cremona groups: the theorem of Prokhorov and Shramov from BAB, the finite subgroups of the plane Cremona group as an example, and the statement in higher rank"
+  - "6. Coregularity: the coregularity of Fano type pairs of Moraga and coauthors, its relation to the index of complements, bounded log canonical thresholds, and a summary of the volume with pointers to Volumes 13, 14 and 16"

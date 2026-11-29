@@ -1,0 +1,11 @@
+# The canonical bundle formula
+
+Let $f \colon X \to Z$ be a contraction and $(X, B)$ a pair with $K_X + B \sim_{\mathbb{Q}} f^* L$ for a $\mathbb{Q}$-Cartier divisor $L$ on $Z$. Then $Z$ inherits a structure of its own: $L$ is written as $K_Z + B_Z + M_Z$, where the discriminant $B_Z$ records the singular fibres of $f$ through log canonical thresholds, and the moduli part $M_Z$ records how the general fibre varies. For an elliptic surface this is Kodaira's canonical bundle formula of Theorem 2.5.6, in the form of Theorem 10.1.22. This chapter sets up the formula in every dimension, in the language of b-divisors, and introduces the generalized pairs of Birkar and Zhang, which are the structure that the base of such a fibration carries. Both are used through the rest of the volume: the proofs of the boundedness of complements in Chapter 3 and of BAB in Chapter 4 pass from a Mori fibre space to its base through this formula.
+
+Section 1 defines b-divisors and lc-trivial fibrations, defines the discriminant and the moduli part, and proves that they are well defined, that they form b-divisors on the base, and that the discriminant has coefficients in $[0, 1]$ when $(X, B)$ is lc. A product, a family of four points on the line with a moving cross-ratio, and a crepant blow-up are computed.
+
+Section 2 states the canonical bundle formula of Kawamata and Ambro: the moduli b-divisor is b-nef. It defines generalized pairs and their singularities, proves that the base of an lc-trivial fibration with $(X, B)$ lc is a generalized lc pair, proves that a generalized klt pair becomes a klt pair after adding an ample divisor, and states the minimal model program for generalized pairs of Birkar and Zhang. An example on the blown-up plane shows that the singularities of a generalized pair depend on the model where its nef part lives.
+
+Section 3 works out the elliptic case. It proves that a relatively minimal elliptic surface is an lc-trivial fibration whose discriminant and moduli part are those of Definition 10.1.21, and computes the formula for the isotrivial surfaces $y^2 = x^3 + b(t)$ over $\mathbb{P}^1$, with the threshold of a fibre of type $II^*$ computed by hand.
+
+The problems compute discriminants and moduli parts in examples.
