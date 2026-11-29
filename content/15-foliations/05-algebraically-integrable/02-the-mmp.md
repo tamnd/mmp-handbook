@@ -98,7 +98,7 @@ Under Property $(*)$, $f^* P$ is reduced for every prime divisor $P \not\subsete
 
 ### Lean
 
-Theorem 15.5.15 is the content of the map node MMRWTZFN7D, the minimal model program for algebraically integrable foliations, whose Lean name is `MinimalModel.AlgIntFoliationMMP`. The pinned commit of mmp-lean has no declaration of that name, so the node line records the intended name only. None of the other statements of this section is in Lean.
+Theorem 15.5.15 is the content of the map node MMRWTZFN7D, the minimal model program for algebraically integrable foliations. Its Lean statement is `MinimalModel.AlgIntFoliationMMP` (statement S60), at the pinned commit of mmp-lean. The statement is part (4) of the theorem over $U = \operatorname{Spec} k$, for an algebraically closed field $k$ of characteristic 0. It says that every MMP with scaling ends, and the existence of one such MMP follows from it. The Lean vocabulary gives a foliation by its field of first integrals, a subfield $L$ of $k(X)$ that is algebraically closed in $k(X)$, and not by a subsheaf of $T_X$. In characteristic 0 the two data determine each other, but the library does not prove this. The statement is not proved. None of the other statements of this section is in Lean.
 
 ### Notes and history
 

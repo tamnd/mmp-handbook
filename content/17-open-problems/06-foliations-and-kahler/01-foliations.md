@@ -54,7 +54,7 @@ O-R8-1 is a backup for Target T (Section 3.3), as "a surface question". Volume 1
 
 ### Lean
 
-On 2026-11-26, `MinimalModel.AlgIntFoliationMMP` (S60) is not in `records/lean.json`. The node plans it in `MinimalModel/Statements/OtherSettings.lean` for milestone S6. Its vocabulary is missing, so the node has the status unstated, with `needs` edges to the missing definitions (spec 06.2.2, row G1b). Spec 04.9 says that foliations need the tangent sheaf and saturation. The first nodes of route R8 are `foliation-def`, `foliation-canonical-class` and `cs-q23-statement`. None is a node of the map yet.
+On 2026-11-30, `MinimalModel.AlgIntFoliationMMP` (S60) is in mmp-lean, in `MinimalModel/Statements/OtherSettings.lean`, since release v0.0.17. It states the MMP with scaling for algebraically integrable foliations (Liu, Meng and Xie, Theorem 1.4) over an algebraically closed field of characteristic 0. It is stated and not proved. Its vocabulary, in `MinimalModel/Statements/Foliations.lean`, gives a foliation by its field of first integrals. The vocabulary for a general foliation is still missing. Spec 04.9 says that it needs the tangent sheaf and saturation. The first nodes of route R8 for it are `foliation-def`, `foliation-canonical-class` and `cs-q23-statement`. None is a node of the map yet.
 
 ### Notes and history
 
