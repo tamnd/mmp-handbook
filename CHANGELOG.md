@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Added
+
+- Volume 13, Chapters 1 to 3 and the volume scaffold: slc pairs, stable curves, and stable reduction (#123).
+
 ## v0.0.15 - 2026-11-29
 
 ### Added
