@@ -1,0 +1,13 @@
+number: 14
+title: "K-stability and K-moduli of Fano varieties"
+subtitle: Test configurations and the Donaldson-Futaki invariant, the valuative criterion of Fujita and Li, the delta-invariant of Fujita and Odaka and of Blum and Jonsson, the normalized volume of klt singularities, higher rank finite generation of Liu, Xu and Zhuang, and the K-moduli of Fano varieties with its openness, boundedness, properness, reductivity and projectivity, with the Yau-Tian-Donaldson theorem as a statement
+level: research
+requires: [4, 7, 12, 13, P1, P3, P7]
+spine: ["Xu, K-stability of Fano varieties (Xu25)", "Li and Xu, Special test configuration and K-stability of Fano varieties (LX14)", "Fujita, A valuative criterion for uniform K-stability of Q-Fano varieties (Fuj19)", "Blum and Jonsson, Thresholds, valuations, and K-stability (BJ20)", "Li, Liu and Xu, A guided tour to normalized volume (LLX20)", "Liu, Xu and Zhuang, Finite generation for valuations computing stability thresholds and applications to K-stability (LXZ22)"]
+chapters:
+  - "1. Test configurations: test configurations and the Donaldson-Futaki invariant, K-semistable, K-stable and K-polystable Fano varieties, special test configurations, the Ding invariant, product test configurations and the Futaki invariant, and the Futaki invariant of the plane blown up in a point worked out"
+  - "2. The valuative criterion: the beta-invariant and the criterion of Fujita and Li, the delta-invariant of Fujita and Odaka and of Blum and Jonsson, the alpha-invariant of Tian, the plane, which is K-polystable, and the plane blown up in a point, which is not, and the delta-invariants of del Pezzo surfaces"
+  - "3. The normalized volume: the normalized volume of a klt singularity of Li, its minimizer by Blum, Xu and Xu and Zhuang, the stable degeneration theorem, the local-global relation of Liu and of Li, Liu and Xu, and the normalized volume of the quotient 1/n(1,1) worked out"
+  - "4. Finite generation: higher rank finite generation of Liu, Xu and Zhuang, optimal destabilization and the uniqueness of degenerations of Blum, Liu, Xu and Zhuang, and K-semistable degenerations"
+  - "5. K-moduli: openness of Blum, Liu and Xu and of Xu, boundedness of Jiang, the K-moduli stack and its good moduli space of Alper, Blum, Halpern-Leistner and Xu, reductivity of automorphism groups, properness of Blum, Halpern-Leistner, Liu and Xu with Liu, Xu and Zhuang, and projectivity of Codogni and Patakfalvi and of Xu and Zhuang"
+  - "6. Examples and the Yau-Tian-Donaldson theorem: the K-moduli of cubic surfaces of Odaka, Spotti and Sun worked out, the Yau-Tian-Donaldson theorem of Chen, Donaldson and Sun and of Tian as a statement, and a summary of the volume with pointers to Volumes 15, 16 and 17"
