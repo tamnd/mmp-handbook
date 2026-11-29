@@ -6,6 +6,20 @@ Each release has a section. The newest release is first.
 
 ### Added
 
+- Volume 14, Chapters 1 to 3 and the volume scaffold: test configurations, the valuative criterion, and the normalized volume (#125).
+- Volume 13, Chapters 4 to 6: the KSBA functor, boundedness, properness and projectivity, and wall crossing (#124).
+- Volume 13, Chapters 1 to 3 and the volume scaffold: slc pairs, stable curves, and stable reduction (#123).
+
+### Fixed
+
+- The book key Fuj18 had a merge conflict from #125. Fuj18 is again Fujino, Semipositivity theorems for moduli problems (Volume 13), and the new key Fuj18b is Fujita, Optimal bounds for the volumes of Kähler-Einstein Fano manifolds (Volume 14).
+
+## v0.0.15 - 2026-11-29
+
+### Added
+
+- Volume 12, Chapters 4 to 6: BAB, the Jordan property of Cremona groups, and coregularity (#119).
+- Volume 12, Chapters 1 to 3 and the volume scaffold: the canonical bundle formula, ACC and volumes, and complements (#120).
 - Volume 11, Chapters 4 to 6: 3-folds in small characteristic, the mixed characteristic MMP, and counterexamples.
 - Volume 11, Chapters 1 to 3 and the volume scaffold: the Frobenius toolkit, excellent surfaces, and 3-folds for p > 5.
 - Volume 10, Chapters 4 to 6: the Liu-Xu and Han-Liu reductions, the Sarkisov program, the Sarkisov program via BCHM (#115).

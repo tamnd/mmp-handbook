@@ -1,0 +1,13 @@
+# The Jordan property of Cremona groups
+
+The Cremona group $\operatorname{Cr}_n(k)$ is the group of birational self-maps of $\mathbb{P}^n_k$. For $n = 1$ it is $\operatorname{PGL}_2(k)$, and for $n \ge 2$ it is not an algebraic group. Its finite subgroups can be large: the diagonal torus of $\operatorname{PGL}_{n+1}$ contains $(\mathbb{Z}/m)^n$ for every $m$. A theorem of Jordan from 1878 says that the finite subgroups of $\operatorname{GL}_n(\mathbb{C})$ are abelian up to a bounded index, and Popov asked whether the same holds for Cremona groups. Serre proved it for $n = 2$. Prokhorov and Shramov proved it for every $n$ under the hypothesis of BAB, and Birkar's theorem of the previous chapter removed the hypothesis.
+
+The argument is the most direct application of BAB outside the minimal model program itself. A finite group of birational maps becomes a group of automorphisms of a smooth projective model. The equivariant minimal model program turns this model into a Mori fibre space, whose general fibres and whose total space, when the base is a point, are Fano varieties with terminal singularities. These are $1$-lc, so they lie in the bounded family of Theorem 12.4.6, and a bounded family has a uniform embedding into one projective space. From there Jordan's theorem for linear groups applies.
+
+Section 1 defines Jordan groups, states Jordan's theorem, proves the group theory that the later sections use, and gives three examples: $\operatorname{PGL}_2$ with its constant $60$, the automorphisms of an elliptic curve, and Zarhin's group of birational self-maps of $E \times \mathbb{P}^1$ that is not Jordan.
+
+Section 2 is the plane Cremona group. It proves that a finite group of birational maps can be regularized, states the classification of minimal rational $G$-surfaces, proves that the automorphism groups of smooth del Pezzo surfaces are Jordan with one constant, a shadow of BAB in dimension $2$, and states the theorems of Serre and of Yasinsky. The example $(A_5 \times A_5) \rtimes \mathbb{Z}/2$ acting on $\mathbb{P}^1 \times \mathbb{P}^1$ attains the Jordan constant $7200$.
+
+Section 3 is higher rank. It proves that a finite group fixing a point acts faithfully on the tangent space and that the automorphism groups of the $\epsilon$-lc Fano varieties of a fixed dimension embed in one general linear group, states the fixed point theorem of Prokhorov and Shramov, and deduces the Jordan property of $\operatorname{Cr}_n$ and of the birational automorphism groups of rationally connected varieties.
+
+The problems compute Jordan constants of explicit groups and test the hypotheses of the theorems.

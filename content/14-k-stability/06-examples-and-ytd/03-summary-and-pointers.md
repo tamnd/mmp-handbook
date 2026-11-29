@@ -1,7 +1,7 @@
 ---
 title: Summary and pointers
 nodes: []
-sources: [Fuj18, Liu18, LX19, SS17, XZ21, Xu25]
+sources: [Fuj18b, Liu18, LX19, SS17, XZ21, Xu25]
 reads_with: []
 requires: [14.2, 14.3, 14.4, 14.5, 4.3, 17.4]
 level: research
@@ -27,7 +27,7 @@ This section summarizes the volume, proves the volume bound for K-semistable Fan
 
 The logic of the volume runs as follows. The valuative criterion of Chapter 2 turns K-stability, a condition on all test configurations, into the inequality $\delta \ge 1$ on valuations. The finite generation of Chapter 4 turns the valuations that compute $\delta$ back into test configurations, and gives the optimal and the K-polystable degenerations. Chapter 5 uses these degenerations, with the boundedness of complements of Volume 12, to build the projective K-moduli space. The normalized volume of Chapter 3 controls the singularities that appear in it, as in the proof of Proposition 14.6.5.
 
-**Corollary 14.6.20 (the volume bound; Fujita; Liu).** Let $(X, \Delta)$ be a K-semistable log Fano pair of dimension $n$. Then $\operatorname{vol}(-(K_X + \Delta)) \le (n + 1)^n$. Equality holds if and only if $(X, \Delta) \cong (\mathbb{P}^n, 0)$ (Fuj18 for smooth $X$; Liu18 and LX19 in general; cited).
+**Corollary 14.6.20 (the volume bound; Fujita; Liu).** Let $(X, \Delta)$ be a K-semistable log Fano pair of dimension $n$. Then $\operatorname{vol}(-(K_X + \Delta)) \le (n + 1)^n$. Equality holds if and only if $(X, \Delta) \cong (\mathbb{P}^n, 0)$ (Fuj18b for smooth $X$; Liu18 and LX19 in general; cited).
 
 Lean: not yet in Lean.
 
@@ -78,4 +78,4 @@ The statements of this section are not in Lean, and the map of the project has n
 
 ### Notes and history
 
-The volume bound was proved by Fujita (Fuj18) for smooth K-semistable Fano manifolds, after the bound of Kähler-Einstein Fano manifolds by Berman and Berndtsson in the toric case, and by Liu (Liu18) for singular ones through the local-global inequality. The conjecture on the volume of singular points is due to Spotti and Sun (SS17), who proved it in dimension $3$ for smoothable singularities with analytic methods; Liu and Xu (LX19) proved it in dimension $3$ in general, and applied it to the K-moduli of cubic threefolds. The finite degree formula of Xu and Zhuang (XZ21) is the input in dimension $2$. Xu25 treats all of these results in its last chapters, together with the further examples of K-moduli of del Pezzo surfaces of degrees $1$ to $4$ and of Fano threefolds.
+The volume bound was proved by Fujita (Fuj18b) for smooth K-semistable Fano manifolds, after the bound of Kähler-Einstein Fano manifolds by Berman and Berndtsson in the toric case, and by Liu (Liu18) for singular ones through the local-global inequality. The conjecture on the volume of singular points is due to Spotti and Sun (SS17), who proved it in dimension $3$ for smoothable singularities with analytic methods; Liu and Xu (LX19) proved it in dimension $3$ in general, and applied it to the K-moduli of cubic threefolds. The finite degree formula of Xu and Zhuang (XZ21) is the input in dimension $2$. Xu25 treats all of these results in its last chapters, together with the further examples of K-moduli of del Pezzo surfaces of degrees $1$ to $4$ and of Fano threefolds.
