@@ -1,0 +1,13 @@
+number: 11
+title: "The MMP in positive and mixed characteristic"
+subtitle: Frobenius and F-singularities, the MMP for excellent surfaces, the 3-fold MMP in characteristic p > 5 and p = 5, log canonical 3-folds, the mixed characteristic MMP of Bhatt, Ma, Patakfalvi, Schwede, Tucker, Waldron and Witaszek, and the counterexamples in small characteristic
+level: advanced
+requires: [5, 7, 8, 9, 10]
+spine: ["Hacon and Xu, On the three dimensional minimal model program in positive characteristic (HX15)", "Cascini, Tanaka and Xu, On base point freeness in positive characteristic (CTX15)", "Tanaka, Minimal models and abundance for positive characteristic log surfaces (Tan14)", "Bhatt, Ma, Patakfalvi, Schwede, Tucker, Waldron and Witaszek, Globally +-regular varieties and the minimal model program for threefolds in mixed characteristic (BMP23)"]
+chapters:
+  - "1. The toolkit: Frobenius, F-splitting, F-singularities and test ideals"
+  - "2. Surfaces: the MMP for excellent surfaces and abundance"
+  - "3. Threefolds for p > 5"
+  - "4. Threefolds in small characteristic: the program in characteristic 5, log canonical 3-folds and a table of what is known"
+  - "5. The mixed characteristic MMP: splinters and plus closure, +-test ideals, and the theorem of Bhatt, Ma, Patakfalvi, Schwede, Tucker, Waldron and Witaszek"
+  - "6. Counterexamples: Kawamata-Viehweg vanishing, plt centres and klt singularities, 1-foliations, and pointers"

@@ -1,0 +1,12 @@
+## Problems
+
+Splinters, root covers, +-regularity and the first steps of the arithmetic program.
+
+1. (A) Let $R = \mathbb{Z}_p[x]_{(p, x)}$. Show that $R$ is a splinter, using the direct summand theorem, Theorem 11.5.5, and that $R \to R[p^{1/p}]$ splits as a map of $R$-modules.
+2. (A) Let $R$ be a discrete valuation ring of mixed characteristic with uniformizer $\pi$. Using Proposition 11.5.14, decide for which $c \in [0, 1]$ the pair $(\operatorname{Spec} R, c \operatorname{div}(\pi))$ is +-regular in the sense of Definition 11.5.10.
+3. (B) Let $R = \mathbb{Z}_p[x, y]_{(p, x, y)}/(xy - p)$. Show that $R$ is a regular local ring of dimension $2$, and that $\operatorname{div}(x)$ and $\operatorname{div}(y)$ are regular divisors with $\operatorname{div}(x) + \operatorname{div}(y) = \operatorname{div}(p)$.
+4. (B) Let $R = \mathbb{Z}_p[x, y]_{(p, x, y)}/(xy - p^2)$. Show that $R$ is normal and not regular, find a resolution of $\operatorname{Spec} R$ by one blow-up, and compute the discrepancy of the exceptional curve.
+5. (B) Let $X = \mathbb{P}^2_{\mathbb{Z}_p}$ and $Y$ the blow-up of two distinct closed points $x_1, x_2$ of the special fibre. Find the $K_Y$-negative extremal rays of $\overline{NE}(Y / \mathbb{Z}_p)$ spanned by lines in the exceptional divisors, and run the $K_Y$-program to its end.
+6. (B) Show that the image of the trace map $\operatorname{Tr} \colon \mathbb{Z}_p[p^{1/n}] \to \mathbb{Z}_p$ is $n \mathbb{Z}_p$, and conclude that $\mathbb{Z}_p \to \mathbb{Z}_p[p^{1/n}]$ splits for every $n$ by a map other than $\frac{1}{n} \operatorname{Tr}$ when $p \mid n$.
+7. (C) Let $R$ be an excellent normal local domain of mixed characteristic and dimension $2$. Assuming Theorem 11.5.6, show that $H^1_{\mathfrak{m}}(R^+) = 0$, and deduce, using that local cohomology commutes with filtered colimits, that every class $\eta \in H^1_{\mathfrak{m}}(R)$ maps to zero in $H^1_{\mathfrak{m}}(S)$ for some finite extension of domains $R \subseteq S$.
+8. (C) Let $X$ be a regular 3-dimensional scheme, projective and flat over $\mathbb{Z}_p$ with $p > 5$, and $C$ a regular curve in the special fibre, isomorphic to $\mathbb{P}^1_{\mathbb{F}_p}$, along which $X$ is regular. Let $Y$ be the blow-up of $C$, with exceptional divisor $E$, a $\mathbb{P}^1$-bundle over $C$. Compute $K_Y \cdot f$ for a fibre $f$ of $E \to C$, and decide whether $\mathbb{R}_{\ge 0}[f]$ is a $K_Y$-negative extremal ray whose contraction is the blow-up.
