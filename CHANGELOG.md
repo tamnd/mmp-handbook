@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.0.18 - 2026-11-30
+
 ### Changed
 
 - Volumes 15 and 17 give the Lean statement `MinimalModel.AlgIntFoliationMMP` (S60) of Theorem 15.5.15, which is in mmp-lean since v0.0.17, with the difference of its vocabulary from the source.
