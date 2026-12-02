@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- Volume 0, Chapter 1 is revised for students: the first section shows with computed examples what the program does, the reading paths have corrected page counts and point to Birkar's lectures (new record `Bir12a`), and the levels section matches the release rules.
+
 ## v0.0.20 - 2026-11-30
 
 ## v0.0.19 - 2026-11-30
