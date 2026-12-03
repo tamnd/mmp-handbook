@@ -1,3 +1,3 @@
 # Sections, nodes and Lean
 
-Each section of the handbook has the same parts, and each statement with a node has a line that links it to the map of tamnd/mmp and to the Lean code of tamnd/mmp-lean. This chapter tells how to read the parts, the line and a Lean statement.
+Each section of the handbook has the same parts, and each statement with a node has a line that links it to the map of tamnd/mmp and to the Lean code of tamnd/mmp-lean. This chapter shows how to read the parts, the line and a Lean statement. One theorem runs through the chapter: Castelnuovo's contraction theorem for a $(-1)$-curve on a smooth projective surface. Section 4.1 reads its section in P5, Section 4.2 reads its node line, and Section 4.3 reads its Lean statement and the checks that the statement passed. The geometric exercises use P5 Chapters 5 to 7. No exercise needs a Lean installation.
