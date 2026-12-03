@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- Volume 0, Chapter 3 is revised for students: each section opens with worked examples (one surface over three bases, three discrepancy computations, the notation on the plane blown up at a point, how to read a number and a front matter), the notation table has a column with the Lean names of mmp-lean, the discrepancy box has a table of the four classes and the Lean form of the conditions, and each section has graded exercises.
+
 ## v0.0.21 - 2026-12-02
 
 ### Changed
