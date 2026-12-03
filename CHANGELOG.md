@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- Volume 0, Chapter 4 is revised for students: one theorem, Castelnuovo's contraction theorem, runs through the chapter. Section 4.1 reads the six parts on P5 Section 7.1, Section 4.2 gives the Lean status with `refuted` and real nodes for each state, and Section 4.3 gives the current Lean statement with the condition on the fibre, the field of the statement and the fidelity checks F1 to F7. Each section has graded exercises.
+
 ## v0.0.21 - 2026-12-02
 
 ### Changed
