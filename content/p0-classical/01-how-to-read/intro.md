@@ -1,3 +1,3 @@
 # How to read the handbook
 
-This chapter is for a reader who starts the handbook at P0. It says what P0 assumes, how a section of the handbook is built, which path to take through the volumes, and which results the handbook uses without proof. It has no proofs. Volume 0 gives the same material at more length, for a reader who starts at the program volumes.
+This chapter is for a reader who starts the handbook at P0. Section 1.1 opens with the circle $x^2 + y^2 = 1$, an example that touches each chapter of P0. Then it says what P0 assumes, how a section of the handbook is built, and which path to take through the volumes. Section 1.2 resolves the cusp $y^2 = x^3$ by three blow-ups, and then lists the results that the handbook uses without proof, with their place in the Lean code. The chapter proves no theorem, but each section has graded exercises. Volume 0 gives the same material at more length, for a reader who starts at the program volumes.
