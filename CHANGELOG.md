@@ -9,6 +9,7 @@ Each release has a section. The newest release is first.
 ### Changed
 
 - Volume 0, Chapter 1 is revised for students: the first section shows with computed examples what the program does, the reading paths have corrected page counts and point to Birkar's lectures (new record `Bir12a`), and the levels section matches the release rules.
+- Volume 0, Chapter 2 is revised for students: the table of needs matches the `volume.yaml` files, the program in one paragraph opens with a worked example on the plane blown up at a point, the status table is dated December 2026 with the Lean statements of the 3-fold results and the ACC for lct, and each section has graded exercises.
 
 ## v0.0.20 - 2026-11-30
 
