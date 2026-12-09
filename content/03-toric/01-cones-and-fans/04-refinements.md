@@ -12,11 +12,25 @@ reviewed_by: []
 ---
 ## Refinements, star subdivisions and smooth fans
 
+A singular toric variety becomes smooth after a toric blow-up, and on the side of fans a blow-up is a subdivision. This section answers the question: how does one subdivide a fan into smooth cones, and in the plane, what is the best way to do it?
+
+### A worked example
+
+Let $\sigma = \operatorname{Cone}(e_2, 3e_1 - 2e_2)$, the cone of the worked example of Section 1.2. Its multiplicity is $|\det(e_2, 3e_1 - 2e_2)| = 3$. A point $\lambda_1 e_2 + \lambda_2 (3e_1 - 2e_2) = (3\lambda_2, \lambda_1 - 2\lambda_2)$ of the half-open box is a lattice point when $\lambda_2 \in \{0, \frac13, \frac23\}$ and $\lambda_1 - 2\lambda_2 \in \mathbb{Z}$. So the box has the three lattice points $0$,
+
+$$e_1 = \tfrac23 e_2 + \tfrac13 (3e_1 - 2e_2) \quad \text{and} \quad (2,-1) = \tfrac13 e_2 + \tfrac23 (3e_1 - 2e_2).$$
+
+The star subdivision at $e_1$ replaces $\sigma$ by $\operatorname{Cone}(e_2, e_1)$, of multiplicity $\frac13 \cdot 3 = 1$, and $\operatorname{Cone}(e_1, 3e_1 - 2e_2)$, of multiplicity $\frac23 \cdot 3 = 2$, as Exercise 6 predicts. In the second cone, $(2,-1) = \frac12 e_1 + \frac12 (3e_1 - 2e_2)$ is the box point, and the star subdivision there gives $\operatorname{Cone}(e_1, (2,-1))$ and $\operatorname{Cone}((2,-1), (3,-2))$, both of determinant $-1$. The result is the smooth fan with the rays
+
+$$v_0 = (0,1), \quad v_1 = (1,0), \quad v_2 = (2,-1), \quad v_3 = (3,-2).$$
+
+All four points lie on the line $x + y = 1$, so they are the lattice points on the one bounded edge of $P$ in Proposition 3.1.30, and the refinement is the minimal one. The relations are $v_0 + v_2 = (2,0) = 2v_1$ and $v_1 + v_3 = (4,-2) = 2v_2$, so $(b_1, b_2) = (2,2)$, and $3/2 = 2 - 1/2$ as Exercise 3 says. In Chapter 3 these are two curves of self-intersection $-2$: the minimal resolution of the singularity $A_2$ of Section 1.2. Starting with the box point $(2,-1)$ instead gives the same fan.
+
 ### Statement
 
 **Definition 3.1.28.** A fan $\Sigma'$ *refines* a fan $\Sigma$ in the same $N_{\mathbb{R}}$ if every cone of $\Sigma'$ lies in a cone of $\Sigma$ and $|\Sigma'| = |\Sigma|$. Let $v \in |\Sigma| \cap N$ be primitive. The *star subdivision* $\Sigma^*(v)$ of $\Sigma$ at $v$ is the set of the cones $\sigma \in \Sigma$ with $v \notin \sigma$, together with the cones $\operatorname{Cone}(\tau, v)$, where $\tau \in \Sigma$, $v \notin \tau$, and $\tau$ and $v$ lie in a common cone of $\Sigma$. It is a fan that refines $\Sigma$, and its rays are the rays of $\Sigma$ and the ray of $v$ (Cox-Little-Schenck, Chapters 3 and 11).
 
-Lean: not yet in Lean.
+Lean: refinement is `MinimalModel.Toric.Fan.Refines` (in `MinimalModel/Toric/Program.lean`), and `MinimalModel.Toric.Fan.Refines.support_eq` and `MinimalModel.Toric.Fan.Refines.rays_subset` (in `MinimalModel/Toric/Termination.lean`) say that a refinement has the same support and keeps every ray. Star subdivisions in general are not yet in Lean.
 
 **Theorem 3.1.29 (smooth refinements).** Let $\Sigma$ be a fan.
 
@@ -43,7 +57,7 @@ In dimension 2 there is a canonical choice. The boundary of the convex hull $P$ 
 
 ### Examples
 
-**Example 3.1.31 (the resolution of $\frac1n(1,1)$).** Let $\sigma = \operatorname{Cone}(e_2, n e_1 - e_2)$ with $n \ge 2$; this is the cone $\sigma_n$ of Example 3.1.6. A lattice point $(a, b)$ lies in $\sigma$ if and only if $a \ge 0$ and $a + nb \ge 0$. The bounded edges of $P$ are the segments from $e_2$ to $e_1$ and from $e_1$ to $(n, -1)$; neither segment has other lattice points. So $v_0 = e_2$, $v_1 = e_1$, $v_2 = n e_1 - e_2$, and $v_0 + v_2 = n v_1$, so $b_1 = n$. The smooth refinement has the two cones $\operatorname{Cone}(e_2, e_1)$ and $\operatorname{Cone}(e_1, n e_1 - e_2)$. It is the star subdivision of $\sigma$ at $e_1$. Chapter 2 shows that it is the minimal resolution of the cone over the rational normal curve, with one exceptional curve of self-intersection $-n$. For $n = 2$ it resolves the quadric cone.
+**Example 3.1.31 (the resolution of $\frac1n(1,1)$).** Let $\sigma = \operatorname{Cone}(e_2, n e_1 - e_2)$ with $n \ge 2$; this is the cone $\sigma_n$ of Example 3.1.6. A lattice point $(a, b)$ lies in $\sigma$ if and only if $a \ge 0$ and $a + nb \ge 0$. For $n \ge 3$ the bounded edges of $P$ are the segments from $e_2$ to $e_1$ and from $e_1$ to $(n, -1)$, and neither segment has other lattice points. For $n = 2$ the two segments form one edge from $e_2$ to $(2,-1)$, with $e_1$ as its midpoint. In both cases the lattice points on the bounded edges are $e_2$, $e_1$ and $(n,-1)$. So $v_0 = e_2$, $v_1 = e_1$, $v_2 = n e_1 - e_2$, and $v_0 + v_2 = n v_1$, so $b_1 = n$. The smooth refinement has the two cones $\operatorname{Cone}(e_2, e_1)$ and $\operatorname{Cone}(e_1, n e_1 - e_2)$. It is the star subdivision of $\sigma$ at $e_1$. Chapter 2 shows that it is the minimal resolution of the cone over the rational normal curve, with one exceptional curve of self-intersection $-n$. For $n = 2$ it resolves the quadric cone.
 
 **Example 3.1.32 (the cone of $\frac15(1,2)$).** Let $\sigma = \operatorname{Cone}(e_2, 5 e_1 - 2 e_2)$. A point $(a, b)$ lies in $\sigma$ if and only if $a \ge 0$ and $2a + 5b \ge 0$. The lattice points on the bounded part of the boundary of $P$ are
 
@@ -79,11 +93,13 @@ For part 3, both $(v_{i-1}, v_i)$ and $(v_i, v_{i+1})$ are bases with the same o
 4. (B) Show that the star subdivision of the orthant $\operatorname{Cone}(e_1, \dots, e_n)$ at $e_1 + \dots + e_n$ is a smooth fan with $n$ maximal cones.
 5. (B) Show that every simplicial refinement of the cone over a square with no new rays is $\Sigma_+$ or $\Sigma_-$.
 6. (B) Let $\sigma = \operatorname{Cone}(u_1, \dots, u_k)$ be simplicial and $v = \sum \lambda_i u_i$ with $0 \le \lambda_i < 1$. Show that $\operatorname{mult}(\operatorname{Cone}(u_1, \dots, u_{i-1}, v, u_{i+1}, \dots, u_k)) = \lambda_i \operatorname{mult}(\sigma)$ when $\lambda_i > 0$.
+7. (B) Let $n \ge 2$ and $\sigma = \operatorname{Cone}(e_2, n e_1 - (n-1) e_2)$. Show that the lattice points on the bounded edges of $P$ are $v_i = (i, 1 - i)$ for $0 \le i \le n$, that $\det(v_i, v_{i+1}) = -1$, and that $b_1 = \dots = b_{n-1} = 2$. This is the singularity $A_{n-1}$, and $n/(n-1)$ is the continued fraction with $n - 1$ entries equal to $2$. (Hint: $\sigma \cap N$ is cut out by $a \ge 0$ and $(n-1)a + nb \ge 0$, and the $v_i$ lie on the line $a + b = 1$.)
+8. (B) Let $\sigma = \operatorname{Cone}(u_1, u_2, u_3)$ with $u_1 = e_1$, $u_2 = e_2$, $u_3 = (1,1,2)$, the cone of the worked example of Section 1.1. Show that $\operatorname{mult}(\sigma) = 2$ and that the only nonzero lattice point of the half-open box is $(1,1,1) = \frac12(u_1 + u_2 + u_3)$. Show that the star subdivision at $(1,1,1)$ is smooth, with three maximal cones. Show that the linear map with $u_i \mapsto e_i$ carries $\mathbb{Z}^3$ onto the lattice $N$ of Example 3.1.34, so that $\sigma$ is the cone of $\frac12(1,1,1)$ in another basis. (Hint: $\mathbb{Z}^3$ is spanned by $u_1, u_2, u_3$ and $(1,1,1)$.)
 
 ### Lean
 
-- Status: the Lean library proves that faces of simplicial cones are simplicial, `MinimalModel.Toric.IsSimplicial.of_isFaceOf`, and so that the fan of a simplicial cone is simplicial, `MinimalModel.Toric.Fan.isSimplicialFan_ofCone`. It proves that the zero cone, a ray and the orthant are simplicial (`MinimalModel.Toric.isSimplicial_bot`, `MinimalModel.Toric.isSimplicial_latticeCone_singleton`, `MinimalModel.Toric.isSimplicial_orthant`), and so that the fan of $\mathbb{A}^n$ is simplicial, `MinimalModel.Toric.Fan.isSimplicialFan_affine`. Refinements, star subdivisions and Theorem 3.1.29 are not yet in Lean.
-- Fidelity: the Lean library has no smooth cones yet, so a smooth fan is not yet a Lean notion.
+- Status: the Lean library proves that faces of simplicial cones are simplicial, `MinimalModel.Toric.IsSimplicial.of_isFaceOf`, and so that the fan of a simplicial cone is simplicial, `MinimalModel.Toric.Fan.isSimplicialFan_ofCone`. It proves that the zero cone, a ray and the orthant are simplicial (`MinimalModel.Toric.isSimplicial_bot`, `MinimalModel.Toric.isSimplicial_latticeCone_singleton`, `MinimalModel.Toric.isSimplicial_orthant`), and so that the fan of $\mathbb{A}^n$ is simplicial, `MinimalModel.Toric.Fan.isSimplicialFan_affine`. Refinements are `MinimalModel.Toric.Fan.Refines`, as above. A smooth cone of dimension $n$ is the cone on a family with `MinimalModel.Toric.IsLatticeBasis` (in `MinimalModel/Toric/Wall.lean`). The fan of $\mathbb{F}_1$, `MinimalModel.Toric.BlowUpP2.fan` (in `MinimalModel/Fidelity/ToricBlowUpPlane.lean`), is built as the star subdivision of `MinimalModel.Toric.P2.fan` at $e_1 + e_2$, but the general star subdivision, Theorem 3.1.29 and Proposition 3.1.30 are not yet in Lean.
+- Fidelity: `MinimalModel.Toric.Fan.Refines` asks that each cone of $\Sigma'$ lie in a cone of $\Sigma$ and that each cone of $\Sigma$ be the union of the cones of $\Sigma'$ in it. For fans this is equivalent to Definition 3.1.28: a point $x$ of $\sigma \in \Sigma$ lies in the relative interior of some cone $\gamma$ of $\Sigma'$, and $\gamma$ lies in a cone $\sigma''$ of $\Sigma$. Then $x$ lies in the face $\sigma \cap \sigma''$ of $\sigma''$, so $\gamma$ does too, and $\gamma \subseteq \sigma$. Smooth cones of smaller dimension and the multiplicity are not yet Lean notions.
 - No node of the map covers this section. Toric resolution enters the map through the toric MMP node of the later chapters.
 
 ### Notes and history
