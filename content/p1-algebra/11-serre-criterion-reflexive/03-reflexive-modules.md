@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Reflexive modules
 
+Which modules over a normal domain are determined by their behaviour at the prime divisors, and what are they in rank one? This section shows that they are the reflexive modules, and that the reflexive modules of rank one are the divisorial ideals $A(D)$, one for each divisor class.
+
+### A worked example
+
+Let $A = k[s^3, s^2t, st^2, t^3]$, the cone over the twisted cubic, which is normal by the worked example of Section 11.2. For $j = 0, 1, 2$ let $M_j \subseteq k[s, t]$ be the span of the monomials $s^at^b$ with $a + b \equiv j \pmod 3$. Then $M_0 = A$, each $M_j$ is an $A$-module, and $k[s, t] = M_0 \oplus M_1 \oplus M_2$.
+
+1. Let $L$ be the line $V(\mathfrak{p}_L)$ of the cone where $s = 0$, with prime ideal $\mathfrak{p}_L = (s^3, s^2t, st^2)$. Put $T = t^3$ and $w = st^2/t^3 = s/t$. As in Section 11.2, $A_{t^3} = k[T, T^{-1}, w]$, and $s^at^b = w^a T^{(a + b)/3}$. So $\mathfrak{p}_L A_{t^3} = (w)$, the element $w$ is a uniformizer at $L$, and $v_L(s^at^b) = a$. For a sum $f$ of monomials, $v_L(f)$ is the least exponent $a$ that occurs.
+2. For $n \geq 0$, a function $f \in K$ with $\operatorname{div}(f) \geq nL \geq 0$ lies in $A$, since $A$ is normal (Corollary P1.8.3). So $A(-nL)$ is the span of the monomials of $A$ with $a \geq n$. Every such monomial with $n = 1$ is $s$ times a monomial of degree $\equiv 2$, and with $n = 2$ it is $s^2$ times a monomial of degree $\equiv 1$. So
+$$
+A(-L) = sM_2, \qquad A(-2L) = s^2M_1, \qquad A(-3L) = s^3A .
+$$
+Hence $M_2 \cong A(-L)$ and $M_1 \cong A(-2L)$ are reflexive of rank one, and $3L = \operatorname{div}(s^3)$ is principal.
+3. Every monomial of degree $\equiv 1$ is divisible by $s$ or by $t$, and every monomial of degree $\equiv 2$ by $s^2$, $st$ or $t^2$. So $M_1 = (s, t)$ and $M_2 = (s^2, st, t^2)$ as $A$-modules. The elements of $\mathfrak{m}M_j$ have degree at least $j + 3$, so $M_1/\mathfrak{m}M_1$ has dimension $2$ and $M_2/\mathfrak{m}M_2$ has dimension $3$, where $\mathfrak{m}$ is the ideal of the vertex. A free module of rank one would give dimension $1$. So neither $M_1$ nor $M_2$ is free, $L$ and $2L$ are not principal, and $[L]$ has order $3$ in $\operatorname{Cl}(A)$ by the theorem on divisorial ideals.
+
+By the corollary below, $M_1$ and $M_2$ have depth $2$ at the vertex, so they are maximal Cohen-Macaulay modules that are not free. If $\operatorname{char} k \neq 3$, the group of cube roots of unity acts on $k[s, t]$ by $\zeta \cdot s = \zeta s$, $\zeta \cdot t = \zeta t$, the ring $A$ is the invariant ring, and $M_j$ is the part where $\zeta$ acts as $\zeta^j$. A form $f \, ds \wedge dt$ is invariant when $f \in M_1$, since $ds \wedge dt$ is multiplied by $\zeta^2$, and the canonical module of $A$ is $M_1 \cong A(-2L) \cong A(L)$ (Volume 4). So $K_X \sim L$ has order $3$ in the class group, as Example P1.11.27 says. This is the quotient singularity $\frac13(1,1)$, whose canonical divisor is $\mathbb{Q}$-Cartier of index $3$.
+
 ### Statement
 
 Throughout, $A$ is a Noetherian normal domain with fraction field $K$, and $M$ is a finitely generated $A$-module. For a prime $\mathfrak{p}$ of height one, $A_\mathfrak{p}$ is a DVR by Krull's theorem (Theorem P1.8.2), with valuation $v_\mathfrak{p}$.
@@ -92,17 +108,20 @@ A module over a normal domain is reflexive when it is determined by its behaviou
 
 ### Exercises
 
-1. (A) Show that a finitely generated projective module over $A$ is reflexive.
+1. (A) In the worked example, show that $M_1$ is free over $k[s^3, t^3]$ with basis $s, t, s^2t^2$, and $M_2$ with basis $s^2, t^2, st$. Deduce directly that $s^3, t^3$ is a regular sequence on $M_1$ and on $M_2$, so that both have depth $2$ at the vertex. (Hint: sort the monomials $s^at^b$ by the residues of $a$ and $b$ modulo $3$.)
 2. (A) Show that $\operatorname{Hom}_A(M, N)$ is reflexive when $N$ is reflexive. (Hint: use the characterization by localizations at primes of height one.)
 3. (A) Let $A$ be a Dedekind domain. Show that every finitely generated torsion-free $A$-module is reflexive.
 4. (B) Let $A = k[x, y, z, w]/(xw - yz)$ and $\mathfrak{p} = (x, y)$, as in Example P1.8.15. Show that $\mathfrak{p}$ is reflexive and that the reflexive hull of $\mathfrak{p}^n$ is the symbolic power $\mathfrak{p}^{(n)}$. Show that $\mathfrak{p}^{(n)}$ is not principal for $n \geq 1$, and relate this to Example P1.8.23.
 5. (B) Show that $(A(D) \otimes_A A(E))^{**} \cong A(D + E)$ and that $A(D)^* \cong A(-D)$. (Hint: compute both sides at the primes of height one.)
 6. (C) Let $M$ be a finitely generated torsion-free module with $\operatorname{depth} M_\mathfrak{p} \geq 2$ for every prime $\mathfrak{p}$ of height at least $2$. Show that $M$ is reflexive. (Hint: let $w \in \bigcap M_\mathfrak{p}$ and $I = \{a \in A : aw \in M\}$; show that every prime containing $I$ has height at least $2$, show that $\operatorname{depth}_I(M) \geq 2$ as in the proof of the proposition on codimension two in Section 11.1, and conclude as in the proposition on depth two and extension, with $M$ in place of $A$.)
 7. (C) Let $A$ be a normal local domain of dimension $2$ with maximal ideal $\mathfrak{m}$. Show that $\mathfrak{m}$ is not reflexive, and that $\mathfrak{m}^* = A$. Deduce that for every reflexive $M$ the module $\operatorname{Hom}_A(\mathfrak{m}, M)$ equals $M$.
+8. (B) In the worked example, show that inside $k[s, t]$ the products of modules are $M_1M_1 = M_2$, $M_1M_2 = \mathfrak{m}$ and $M_2M_2 = \mathfrak{m}M_1$, the span of the monomials of degree $\equiv 1$ and at least $4$. Show that the reflexive hulls are $M_2$, $A$ and $M_1$, and check that this matches the group law $[A(D)] + [A(E)] = [A(D + E)]$ of Exercise 5 with $M_2 \cong A(-L)$ and $M_1 \cong A(-2L)$. (Hint: a monomial of degree $3m + 1 \geq 4$ is a product of two monomials of degrees $2$ and $3m - 1$.)
 
 ### Lean
 
-Mathlib defines the dual `Module.Dual`, the evaluation map `Module.Dual.eval` and reflexive modules `Module.IsReflexive`, and it proves that finitely generated projective modules are reflexive. The characterization over a normal domain by localizations at height one primes, the depth of reflexive modules and the description of the class group by reflexive modules of rank one are not in Mathlib. The handbook adds no `MinimalModel` node here.
+Mathlib defines the dual `Module.Dual`, the evaluation map `Module.Dual.eval` and reflexive modules `Module.IsReflexive`, in `Mathlib/LinearAlgebra/Dual/Defs.lean`, and it proves that finitely generated free modules are reflexive, the instance `Module.IsReflexive.of_finite_of_free`, and that finitely generated projective modules are reflexive, in `Mathlib/LinearAlgebra/Dual/Lemmas.lean`. The characterization over a normal domain by localizations at height one primes, the depth of reflexive modules and the description of the class group by reflexive modules of rank one are not in Mathlib.
+
+mmp-lean works with the divisorial ideals directly, as spaces of rational functions. In `MinimalModel/Statements/Basic.lean`, `MinimalModel.PrimeDivisor` and `MinimalModel.Divisor` are the prime and Weil divisors of a normal variety, `MinimalModel.sections` is $H^0(X, \mathcal{O}_X(D))$, the span of the $\varphi$ with $D + \operatorname{div}(\varphi) \geq 0$, which is $A(D)$ when $X = \operatorname{Spec} A$, and `MinimalModel.IsCartier`, `MinimalModel.IsQCartier` and `MinimalModel.IsQFactorial` are the conditions of Theorem P1.11.24 and the remark after it. `MinimalModel.sectionsOn` in `MinimalModel/Statements/BasicRelative.lean` gives the sections on an open set. In `MinimalModel/Surface/Sections.lean`, `MinimalModel.mem_sections_iff` is the definition of $A(D)$, and `MinimalModel.sectionsSubEquiv` is the isomorphism $A(D) \cong A(D - \operatorname{div}(f))$ given by multiplication by $f$, from part (3) of the theorem. `MinimalModel.ReducedComplexSpace.HasInvertibleCanonicalPower` in `MinimalModel/Kahler/ComplexLineBundle.lean` says that a reflexive power $\omega_X^{[m]}$ is invertible, as in Example P1.11.27.
 
 ### Notes and history
 
