@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## Multiplicity and the tangent cone of a hypersurface
 
+A singular point can be more or less singular. This section gives the first measure: the multiplicity, the degree of the lowest terms of the equation at the point. The lowest terms also give the tangent cone, the lines that touch the hypersurface at the point. The section computes both on one curve first, at two of its points.
+
+### A worked example
+
+Let $\operatorname{char} k \neq 2$, and let $C = V(f)$ with $f = y^2 - x^2 - x^3$, the nodal cubic of Example P0.6.20.
+
+**At the origin.** The homogeneous parts of $f$ are $f_2 = y^2 - x^2$ and $f_3 = -x^3$. The lowest degree is $2$, so the origin is a double point. The tangent cone is $V(y^2 - x^2) = V((y - x)(y + x))$, the two lines $y = x$ and $y = -x$. Test the lines through $0$ one by one. The line with direction $v = (1, \lambda)$ gives
+$$ g(\tau) = f(\tau, \lambda \tau) = (\lambda^2 - 1) \tau^2 - \tau^3. $$
+For $\lambda \neq \pm 1$ the order at $\tau = 0$ is $2$. For $\lambda = \pm 1$ the term $\tau^2$ goes away, and the order is $3$. The vertical line, with $v = (0, 1)$, gives $g(\tau) = \tau^2$, of order $2$. So a general line meets $C$ at $0$ with multiplicity $2$, and the two lines of the tangent cone meet it with multiplicity $3$.
+
+**At the point $P = (-1, 0)$.** Move $P$ to the origin with $x = x' - 1$. Then
+$$ f = y^2 - (x' - 1)^2 - (x' - 1)^3 = -x' + 2x'^2 - x'^3 + y^2, $$
+because $(x' - 1)^2 + (x' - 1)^3 = (x' - 1)^2 x' = x' - 2x'^2 + x'^3$. The lowest part is $-x'$, of degree $1$. So $P$ has multiplicity $1$, and the tangent cone is the line $x' = 0$, that is, the vertical line $x = -1$. This agrees with Example P0.6.20, where the Jacobian criterion found that $P$ is a nonsingular point, and with Theorem P0.6.37 below.
+
 ### Statement
 
 Let $X = V(f) \subset \mathbb{A}^n$ be a hypersurface with $f$ nonconstant and irreducible, so that $I(X) = (f)$. Let $P \in X$, and choose coordinates with $P = 0$ by a translation. Write $f = f_m + f_{m+1} + \dots + f_d$ with $f_j$ homogeneous of degree $j$ and $f_m \neq 0$. Then $m \geq 1$, because $f(0) = 0$.
@@ -24,7 +38,7 @@ Let $M$ be the maximal ideal of $P$ in $k[x_1, \dots, x_n]$. Then $\operatorname
 
 **Example P0.6.32.** The nodal cubic $y^2 = x^2 + x^3$ has $f = (y^2 - x^2) - x^3$, so $\operatorname{mult}_0 = 2$ and the tangent cone is $V(y^2 - x^2) = \{y = x\} \cup \{y = -x\}$ when $\operatorname{char} k \neq 2$. A double point whose tangent cone is two distinct lines is a *node*.
 
-**Example P0.6.33.** The cusp $y^2 = x^3$ has $\operatorname{mult}_0 = 2$ and tangent cone $V(y^2)$, the line $y = 0$ counted twice. The tacnode $y^2 = x^4$ has the same multiplicity and the same tangent cone. So the multiplicity and the tangent cone do not distinguish the cusp from the tacnode.
+**Example P0.6.33.** The cusp $y^2 = x^3$ has $\operatorname{mult}_0 = 2$ and tangent cone $V(y^2)$, the line $y = 0$ counted twice. The tacnode $y^2 = x^4 + x^5$ has the same multiplicity and the same tangent cone. (Its equation is irreducible, because $x^4 (1 + x)$ is not a square in $k[x]$. The simpler equation $y^2 = x^4$ gives the two parabolas $y = \pm x^2$, so it is not irreducible.) So the multiplicity and the tangent cone do not distinguish the cusp from the tacnode. A blow-up does: Section 5.3 and Exercise 4 below.
 
 **Definition P0.6.34.** Let $\ell = \{\tau v : \tau \in k\}$ be a line through $P = 0$ with direction $v \in k^n \setminus \{0\}$, and suppose that $\ell \not\subset X$. The *intersection multiplicity* of $\ell$ and $X$ at $P$ is the order of vanishing at $\tau = 0$ of the polynomial $g(\tau) = f(\tau v)$.
 
@@ -67,13 +81,16 @@ Everything comes from the expansion of $f$ into homogeneous parts at $P$. The li
 1. (A) Find the multiplicity and the tangent cone at $0$ of the curves $y^3 = x^5$, $x^3 + y^3 = xy$, and $(x^2 + y^2)^2 = x^2 - y^2$ (with $\operatorname{char} k \neq 2$).
 2. (A) Show that the quadric cone $Q = V(uw - v^2)$ of Section 6.3 has multiplicity $2$ at $0$ and that its tangent cone at $0$ is $Q$ itself.
 3. (A) Show that $\operatorname{mult}_P X \leq \deg f$, and that equality at some point $P$ implies that $X$ is a cone with vertex $P$. Deduce that a plane curve of degree $d \geq 2$ with a point of multiplicity $d$ is not irreducible.
-4. (B) Let $C$ be the cusp, and let $\widetilde{C} \subset \operatorname{Bl}_0 \mathbb{A}^2$ be its strict transform (Section 5.3). Show that the point of $\widetilde{C}$ over $0$ has multiplicity $1$, and that the curves $\widetilde{C}$ and $E$ meet there with intersection multiplicity $2$ in the sense of $\dim_k \mathcal{O}_{\operatorname{Bl}, Q}/(\widetilde{f}, x)$.
-5. (B) Let $\operatorname{char} k = p > 0$ and $f = y^p - x^{p+1}$. Show that $\operatorname{mult}_0 V(f) = p$, that the tangent cone is the line $y = 0$, and that every other line through $0$ meets $V(f)$ with multiplicity $p$.
+4. (B) Let $C$ be the cusp, and let $\widetilde{C} \subset \operatorname{Bl}_0 \mathbb{A}^2$ be its strict transform (Section 5.3). Show that the point of $\widetilde{C}$ over $0$ has multiplicity $1$, and that the curves $\widetilde{C}$ and $E$ meet there with intersection multiplicity $2$ in the sense of $\dim_k \mathcal{O}_{\operatorname{Bl}, R}/(\widetilde{f}, x)$, where $R$ is the point of $\widetilde{C}$ over $0$.
+5. (B) Let $\operatorname{char} k = p > 0$ and $f = y^p - x^{p+1}$. Show that $\operatorname{mult}_0 V(f) = p$, that the tangent cone is the line $y = 0$, and that every other line through $0$ meets $V(f)$ with multiplicity $p$. Show that $\partial f/\partial y = 0$, and use $\partial f/\partial x$ to show that $\operatorname{Sing} V(f) = \{0\}$.
+6. (A) Let $\operatorname{char} k \neq 2$. Find the multiplicity and the tangent cone at $0$ of the surfaces $V(xy - z^3)$ and $V(x^2 + y^3 + z^5)$ in $\mathbb{A}^3$.
+7. (B) Show that $\operatorname{mult}_P X$ is the smallest intersection multiplicity at $P$ of a line through $P$ that is not contained in $X$. Then let $C$ be an irreducible plane cubic. Show that $C$ has at most one singular point. (Hint: if $P \neq P'$ are singular, the line through them meets $C$ with total multiplicity at least $4$, but $f$ restricted to the line has degree at most $3$.)
+8. (B) Let $C = V(f) \subset \mathbb{A}^2$ have a point $P = 0$ of multiplicity $m$ whose tangent cone is $m$ distinct lines (an *ordinary $m$-fold point*). Use Section 5.3 to show that the strict transform $\widetilde{C}$ meets $E$ in $m$ points, and that $\widetilde{C}$ is nonsingular at each of them. Check this for the node, and show that for the cusp $\widetilde{C}$ meets $E$ in only one point.
 
 ### Lean
 
-Not in Lean. Mathlib has the homogeneous components of a multivariate polynomial, `MvPolynomial.homogeneousComponent`, and `Polynomial.rootMultiplicity` for the order of a polynomial in one variable, but no multiplicity or tangent cone of a variety.
+Not in Lean. Mathlib has the homogeneous components of a multivariate polynomial, `MvPolynomial.homogeneousComponent`, and `Polynomial.rootMultiplicity` for the order of a polynomial in one variable, but no multiplicity or tangent cone of a variety. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
-The study of multiple points of plane curves goes back to Newton and Cramer in the eighteenth century, and to Plücker in the nineteenth. Fulton's book treats them in Chapter 3, and Harris treats tangent cones and their degrees in his lectures on singular points. For a general variety the tangent cone is $\operatorname{Spec}$ of the graded ring $\bigoplus_j \mathfrak{m}^j/\mathfrak{m}^{j+1}$, and the multiplicity is its degree (the Hilbert-Samuel multiplicity, P1 Ch. 13 and P4 Ch. 3). The literature state is theorem. The cusp returns in P0 Ch. 7, P8 Ch. 4 resolves it by three blow-ups to a normal crossing divisor, and Volume 4 computes its log canonical threshold $\frac56$. Volume 4 also shows that a point of multiplicity $m$ on a hypersurface in $\mathbb{A}^n$ has log canonical threshold between $\frac1m$ and $\frac nm$, so the multiplicity is a first bound on how singular the point is.
+The study of multiple points of plane curves goes back to Newton and Cramer in the eighteenth century, and to Plücker in the nineteenth. Fulton's book treats them in Chapter 3, and Harris treats tangent cones and their degrees in his lectures on singular points. For a general variety the tangent cone is $\operatorname{Spec}$ of the graded ring $\bigoplus_j \mathfrak{m}^j/\mathfrak{m}^{j+1}$, and the multiplicity is its degree (the Hilbert-Samuel multiplicity, P1 Ch. 13 and P4 Ch. 3). The literature state is theorem. The cusp returns in P0 Ch. 7, P8 Ch. 4 resolves it by three blow-ups to a normal crossing divisor, and Volume 4 computes its log canonical threshold $\frac56$. Volume 4, Proposition 4.6.5, shows that a point of multiplicity $m$ on a hypersurface in $\mathbb{A}^n$ has log canonical threshold at most $\frac nm$. The threshold is also at least $\frac1m$ (Laz04, Chapter 9). So the multiplicity is a first bound on how singular the point is.

@@ -12,9 +12,19 @@ reviewed_by: []
 ---
 ## The quadric cone as a quotient of the plane
 
-### Statement
+The quadric cone $uw = v^2$ is the first singular surface of the handbook. This section shows that it is the plane with each point $P$ glued to $-P$. It computes a few points and the tangent space at the vertex by hand first, and then proves the theorem.
 
 In this section $\operatorname{char} k \neq 2$.
+
+### A worked example
+
+Let $q \colon \mathbb{A}^2 \to \mathbb{A}^3$ be the map $q(s, t) = (s^2, st, t^2)$. Its image lies in the cone $Q = V(uw - v^2)$, because $s^2 \cdot t^2 = (st)^2$.
+
+**Points and fibres.** Take the point $(1, 2, 4)$ of $Q$. A preimage $(s, t)$ has $s^2 = 1$, so $s = \pm 1$, and then $t = 2/s$. So the fibre is $\{(1, 2), (-1, -2)\}$: one point and its negative. Take the point $(0, 0, 9)$. Then $s^2 = 0$ and $t^2 = 9$, so the fibre is $\{(0, 3), (0, -3)\}$, again a pair $\pm P$. The fibre over the vertex $(0, 0, 0)$ is the single point $(0, 0)$, the only point with $P = -P$.
+
+**The tangent space at the vertex.** In $k[Q]$ the maximal ideal of the vertex is $\mathfrak{m} = (u, v, w)$, and $\mathfrak{m}^2$ is spanned by the products of two of these and their multiples. The equation $uw - v^2$ is itself a product of two elements of $\mathfrak{m}$. So it gives no linear relation between $\bar{u}$, $\bar{v}$ and $\bar{w}$ in $\mathfrak{m}/\mathfrak{m}^2$. The same thing is visible in $k[s, t]$. Under $q$, the ring $k[Q]$ becomes the ring of polynomials in $s, t$ with only even degree terms. Its element $u$ is $s^2$, $v$ is $st$ and $w$ is $t^2$, all of degree $2$, and $\mathfrak{m}^2$ consists of the even polynomials with all terms of degree at least $4$. So $\mathfrak{m}/\mathfrak{m}^2$ is the space of quadratic forms in $s, t$, with basis $s^2, st, t^2$. It has dimension $3$, and $Q$ has dimension $2$. So the vertex is a singular point. Theorem P0.6.28 below proves all of this.
+
+### Statement
 
 **Definition P0.6.22.** The *quadric cone* is the surface $Q = V(uw - v^2) \subset \mathbb{A}^3$. The linear change of coordinates $u = z + x$, $w = z - x$, $v = y$ turns $uw - v^2$ into $z^2 - x^2 - y^2$, so $Q$ is isomorphic to the cone $V(x^2 + y^2 - z^2)$. Its singular point at the origin is called the $A_1$ singularity, or the quotient singularity $\frac12(1,1)$.
 
@@ -26,7 +36,7 @@ Lean: not in Lean.
 
 **Definition P0.6.25.** Let a finite group $G$ act on $\mathbb{A}^n$ by linear maps. Then $G$ acts on $k[x_1, \dots, x_n]$ by $(g \cdot h)(P) = h(g^{-1} P)$. The *ring of invariants* is $k[x_1, \dots, x_n]^G = \{h : g \cdot h = h \text{ for all } g \in G\}$. The quotient $\mathbb{A}^n/G$ is the affine variety with coordinate ring $k[x_1, \dots, x_n]^G$ (it is of finite type by a theorem of Emmy Noether, and P8 Ch. 9 treats such quotients). For $G = \{\pm 1\}$ acting on $\mathbb{A}^2$ by $(s, t) \mapsto (-s, -t)$, the quotient is the $\frac12(1,1)$ singularity: the weights $(1, 1)$ are the exponents of $-1$ on the two coordinates.
 
-Lean: Mathlib `FixedPoints.subalgebra` (the subalgebra of elements fixed by a group action).
+Lean: Mathlib `FixedPoints.subalgebra` (the subalgebra of elements fixed by a group action). mmp-lean builds affine toric varieties such as $Q$ as $\operatorname{Spec}$ of a monoid algebra, `MinimalModel.Toric.affineToric`.
 
 **Example P0.6.26.** The group $\{\pm 1\}$ acts on $k[s]$ by $s \mapsto -s$. A polynomial is invariant if and only if it is even, so $k[s]^{\pm 1} = k[s^2]$, a polynomial ring. The quotient $\mathbb{A}^1/\{\pm 1\}$ is $\mathbb{A}^1$, and the quotient map is $s \mapsto s^2$.
 
@@ -67,10 +77,15 @@ The invariants of $-1$ are the polynomials of even degree, and the even degree m
 3. (A) Show that the quotient in Exercise 2 is the affine cone over the twisted cubic in $\mathbb{P}^3$, and that its tangent space at $0$ has dimension $4$.
 4. (B) Show that the quotient map $q$ maps each line through $0$ in $\mathbb{A}^2$ onto a ruling of $Q$, and that the map from lines in $\mathbb{A}^2$ through $0$ to rulings of $Q$ is a bijection.
 5. (B) Let $\widetilde{Q} \subset \operatorname{Bl}_0 \mathbb{A}^3$ be the strict transform of $Q$ (Exercise 4 of Section 5.3 defines the blow-up of $\mathbb{A}^3$). Show that $\widetilde{Q}$ is nonsingular and that it meets the exceptional $\mathbb{P}^2$ in the conic $uw = v^2$.
+6. (A) Find the fibre of $q$ over each of the points $(4, -2, 1)$ and $(0, 0, 1)$ of $Q$, and check that each fibre is an orbit of $G$.
+7. (B) Let $L = V(u, v) \subset Q$, a ruling. Show that $V(u) \cap Q = L$ as sets, but that the ideal $(u, v)$ of $k[Q]$ is not principal. (Hint: give $u, v, w$ degree $1$. The relation $uw - v^2$ has degree $2$, so $u, v, w$ are linearly independent in degree $1$. If $(u, v) = (g)$, compare the parts of degree $1$ of $u = h g$ and $v = h' g$.) So $L$ is not cut out by one equation, although $2L$ is, as Volume 3, Example 3.3.16 says in the language of divisors.
+8. (C) Let $n \geq 2$ with $\operatorname{char} k \nmid n$, let $\zeta$ be a primitive $n$-th root of $1$, and let $\mathbb{Z}/n$ act on $\mathbb{A}^2$ by $(s, t) \mapsto (\zeta s, \zeta^{-1} t)$. Show that the ring of invariants is $k[s^n, st, t^n]$, that it is isomorphic to $k[u, v, w]/(uw - v^n)$, and that the surface $V(uw - v^n)$ has exactly one singular point, with a tangent space of dimension $3$. This is the $A_{n-1}$ singularity, and $n = 2$ is Theorem P0.6.28.
 
 ### Lean
 
 Not in Lean. Mathlib has `FixedPoints.subalgebra` for the invariant subalgebra and `MvPolynomial` for the polynomial rings, but no theorem that identifies $k[s, t]^{\pm 1}$ with $k[u, v, w]/(uw - v^2)$, and no quotient varieties.
+
+The proof of Part 1 shows that $k[Q]$ has a basis of monomials $s^i t^j$ with $i + j$ even, so $k[Q]$ is the monoid algebra of the monoid $\{(i, j) \in \mathbb{N}^2 : i + j \text{ even}\}$. This is how mmp-lean writes such cones. Its affine toric variety `MinimalModel.Toric.affineToric` of a cone $\sigma$ is $\operatorname{Spec}$ of the monoid algebra of the dual monoid of $\sigma$. The file `MinimalModel/Fidelity/Conifold.lean` treats the cone of one dimension more, the conifold $ab = cd$ over the smooth quadric surface, in this way. Its ring `MinimalModel.ConifoldRing` is the monoid algebra of the monoid `MinimalModel.conifoldMonoid` of the vectors $v \in \mathbb{N}^4$ with $v_0 + v_2 = v_1 + v_3$, the instance `MinimalModel.isIntegrallyClosed_conifoldRing` says that it is normal, and `MinimalModel.ringKrullDim_conifoldRing_le` bounds its dimension by $3$.
 
 ### Notes and history
 
