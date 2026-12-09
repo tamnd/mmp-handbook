@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## Properties of separated morphisms
 
+This section answers the question of how far a morphism into a separated scheme is determined by its values on a dense open set. The answer is Theorem P3.4.11: if the source is reduced, it is determined completely, and so a rational map extends in at most one way.
+
+### A worked example
+
+Let $k$ be a field, let $U = \mathbb{A}^2_k \setminus \{0\}$ in $\mathbb{A}^2_k = \operatorname{Spec} k[a, b]$, and let $\varphi \colon U \to \mathbb{P}^1_k$ be the morphism $(a, b) \mapsto [a : b]$. On $D(a)$ it is the morphism $(a, b) \mapsto [1 : b/a]$ into the chart $s \neq 0$ of $\mathbb{P}^1_k$ with coordinates $[s : t]$, and on $D(b)$ it is $(a, b) \mapsto [a/b : 1]$ into the chart $t \neq 0$. The two agree on $D(ab)$, so they glue to $\varphi$. We show that $\varphi$ extends to the blow-up of the plane, but not to the plane.
+
+Let $\pi \colon \tilde X \to \mathbb{A}^2_k$ be the blow-up of Section 2.1, with charts $X_1 = \operatorname{Spec} k[x, u]$, $X_2 = \operatorname{Spec} k[y, v]$ and $\pi(x, u) = (x, xu)$, $\pi(y, v) = (yv, y)$. Away from the exceptional curve $E = \pi^{-1}(0)$, the composite $\varphi \pi$ is $[x : xu] = [1 : u]$ on $X_1$ and $[yv : y] = [v : 1]$ on $X_2$. The formulas
+$$\tilde\varphi(x, u) = [1 : u] \text{ on } X_1, \qquad \tilde\varphi(y, v) = [v : 1] \text{ on } X_2$$
+define morphisms on all of $X_1$ and $X_2$, and they agree on $X_1 \cap X_2$, where $v = u^{-1}$ and $[1 : u] = [u^{-1} : 1]$. So they glue to a morphism $\tilde\varphi \colon \tilde X \to \mathbb{P}^1_k$ with $\tilde\varphi = \varphi \pi$ on $\pi^{-1}(U)$. On $E$, which is $V(x) \subseteq X_1$ and $V(y) \subseteq X_2$, the morphism $\tilde\varphi$ is the isomorphism $u \mapsto [1 : u]$, $v \mapsto [v : 1]$ from $E \cong \mathbb{P}^1_k$ onto $\mathbb{P}^1_k$.
+
+The extension is unique. The scheme $\tilde X$ is reduced, $\mathbb{P}^1_k$ is separated over $k$ by Example P3.4.6, and $\pi^{-1}(U)$ is dense in the irreducible scheme $\tilde X$. So by Theorem P3.4.11 any two morphisms $\tilde X \to \mathbb{P}^1_k$ that agree with $\varphi \pi$ on $\pi^{-1}(U)$ are equal.
+
+The map $\varphi$ does not extend to the plane. Suppose $\psi \colon \mathbb{A}^2_k \to \mathbb{P}^1_k$ is a morphism with $\psi|_U = \varphi$. Then $\psi \pi$ and $\tilde\varphi$ agree on the dense open set $\pi^{-1}(U)$, so $\psi \pi = \tilde\varphi$ by Theorem P3.4.11. But $\psi \pi$ maps all of $E$ to the single point $\psi(0)$, while $\tilde\varphi$ maps $E$ onto $\mathbb{P}^1_k$. So no such $\psi$ exists, and the largest open set on which the rational map $\varphi$ is defined (Exercise 6) is $U$. Without separatedness this argument fails: Example P3.4.13 shows two different extensions of one morphism.
+
 ### Statement
 
 **Proposition P3.4.9 (stability of separated morphisms).** Let $f \colon X \to Y$ and $g \colon Y \to Z$ be morphisms of schemes.
@@ -22,7 +36,7 @@ reviewed_by: []
 4. If $g f$ is separated, then $f$ is separated.
 5. If $X$ and $Y$ are separated over a scheme $S$, then $X \times_S Y$ is separated over $S$.
 
-Lean: Mathlib `AlgebraicGeometry.isSeparated_of_mono`, the instances `IsStableUnderComposition @IsSeparated` and `IsStableUnderBaseChange @IsSeparated`, and `AlgebraicGeometry.IsSeparated.of_comp` (proved in Mathlib).
+Lean: Mathlib `AlgebraicGeometry.IsSeparated.isSeparated_of_mono`, the instances `IsStableUnderComposition @IsSeparated` and `IsStableUnderBaseChange @IsSeparated`, and `AlgebraicGeometry.IsSeparated.of_comp` (proved in Mathlib).
 
 **Proposition P3.4.10 (equalizers and graphs).** Let $Y$ be separated over a scheme $S$, and let $f, g \colon X \to Y$ be morphisms over $S$.
 
@@ -88,10 +102,11 @@ Part 2. The square with $\Gamma_f$, $\Delta_{Y/S}$, the morphism $f \times \math
 5. (B) Let $X$ be separated over $S$ and $\sigma \colon S \to X$ a section of the structure morphism $\pi$, that is, $\pi \sigma = \mathrm{id}_S$. Show that $\sigma$ is a closed immersion. (Apply part 2 of Proposition P3.4.10 to $\sigma$, or use part 4 of Proposition P3.4.9.)
 6. (B) Let $X$ be a reduced scheme and $Y$ a separated scheme. A *rational map* $X \dashrightarrow Y$ is an equivalence class of morphisms $U \to Y$ from dense open sets, where two are equivalent if they agree on a dense open subset of the intersection. Show that a rational map has a largest open set on which it is defined by a morphism.
 7. (C) Let $k$ be a field and $X$, $Y$ schemes of finite type over $k$, with $X$ reduced and $Y$ separated. Let $f, g \colon X \to Y$ be morphisms over $k$ such that $f \circ x = g \circ x$ for every closed point $x \colon \operatorname{Spec} \kappa(x) \to X$. Show that $f = g$. (Use Proposition P3.4.10 and the density of closed points of Proposition P3.1.35.) Show by an example that the conclusion fails if only $f(x) = g(x)$ is known for every closed point.
+8. (B) Let $\varphi \colon \mathbb{P}^2_k \dashrightarrow \mathbb{P}^1_k$ be the rational map $[x_0 : x_1 : x_2] \mapsto [x_0 : x_1]$. Show that the largest open set on which $\varphi$ is defined by a morphism is $\mathbb{P}^2_k \setminus \{[0 : 0 : 1]\}$. (On $D(x_0) \cup D(x_1)$ write the morphism down. On the chart $x_2 \neq 0$, with $a = x_0/x_2$ and $b = x_1/x_2$, the map is the map $\varphi$ of the worked example.)
 
 ### Lean
 
-Mathlib proves that monomorphisms are separated (`AlgebraicGeometry.isSeparated_of_mono`), the stability under composition and base change as instances, and the cancellation `AlgebraicGeometry.IsSeparated.of_comp`. The equalizer of two morphisms into a separated scheme over $S$ is a closed immersion, `AlgebraicGeometry.isClosedImmersion_equalizer_ι_left`. The reduced-to-separated theorem is `AlgebraicGeometry.ext_of_isDominant_of_isSeparated'`, with the variant `AlgebraicGeometry.ext_of_isDominant` over $\operatorname{Spec} \mathbb{Z}$. The handbook adds no `MinimalModel` node here.
+Mathlib proves that monomorphisms are separated (`AlgebraicGeometry.IsSeparated.isSeparated_of_mono`), the stability under composition and base change as instances, and the cancellation `AlgebraicGeometry.IsSeparated.of_comp`. The equalizer of two morphisms into a separated scheme over $S$ is a closed immersion, `AlgebraicGeometry.isClosedImmersion_equalizer_ι_left`. The reduced-to-separated theorem is `AlgebraicGeometry.ext_of_isDominant_of_isSeparated'`, with the variant `AlgebraicGeometry.ext_of_isDominant` over $\operatorname{Spec} \mathbb{Z}$. The rational maps of Exercise 6 and of the worked example are `AlgebraicGeometry.Scheme.RationalMap`, the classes of `AlgebraicGeometry.Scheme.PartialMap` (a morphism on a dense open set) that agree on a dense open set. For a reduced source and a separated target, `AlgebraicGeometry.Scheme.PartialMap.equiv_iff_of_isSeparated` says that two partial maps are equivalent exactly when they agree on the intersection of their domains, which is Theorem P3.4.11 in this language. The largest domain of definition of Exercise 6 is `AlgebraicGeometry.Scheme.RationalMap.domain`, and `AlgebraicGeometry.Scheme.RationalMap.toPartialMap` is the morphism on it. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
