@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Algebraic sets and the Zariski topology
 
+This section starts with one computation: the common zeros of two polynomials, and the ideal of all polynomials that vanish there. Then it gives the definitions and the Zariski topology.
+
+### A worked example
+
+Let $k$ be algebraically closed with $\operatorname{char} k \neq 3$, and find the common zeros in $\mathbb{A}^2$ of
+$$f = y - x^2, \qquad g = xy - 1.$$
+At a common zero $y = x^2$, so $g = x^3 - 1 = 0$. Let $\omega$ be a primitive cube root of $1$. Then $x \in \{1, \omega, \omega^2\}$, and $y = x^2$ gives
+$$V(f, g) = \{(1, 1), \ (\omega, \omega^2), \ (\omega^2, \omega)\}.$$
+So two curves, a parabola and a hyperbola, meet in three points.
+
+The algebra follows the same steps. Modulo $f$ we can replace $y$ by $x^2$, and $g = xy - 1 = x(y - x^2) + x^3 - 1$. So the ideal $J = (f, g)$ is also $J = (y - x^2, x^3 - 1)$, and
+$$k[x, y]/J \cong k[x]/(x^3 - 1) \cong k \times k \times k,$$
+by the Chinese remainder theorem, because $1, \omega, \omega^2$ are distinct. The three factors are the values at the three points.
+
+Now find $I(V(f, g))$, the ideal of all polynomials that vanish at the three points. Let $h$ vanish there. Divide by $y - x^2$: $h = q \cdot (y - x^2) + r(x)$ with $r \in k[x]$. Then $r(1) = r(\omega) = r(\omega^2) = 0$, so $x^3 - 1$ divides $r$, and $h \in J$. So $I(V(J)) = J$: here the ideal of the zero set is the ideal of the equations. Exercise 6 shows that this fails in characteristic 3, and Section 3.2 says exactly when it holds.
+
 ### Statement
 
 **Definition P0.3.1.** The *affine space* of dimension $n$ over $k$ is the set $\mathbb{A}^n = k^n$ of $n$-tuples $a = (a_1, \dots, a_n)$. A polynomial $f \in k[x_1, \dots, x_n]$ is a function $\mathbb{A}^n \to k$, $a \mapsto f(a)$.
@@ -76,10 +92,13 @@ A failure of the hypothesis on $k$: over $\mathbb{R}$ the polynomial $x^2 + y^2 
 3. (A) Show that every proper closed subset of $\mathbb{A}^1$ is finite, and that every map $\mathbb{A}^1 \to \mathbb{A}^1$ that is injective is continuous for the Zariski topology.
 4. (B) Show that $V(J_1) \cup V(J_2) = V(J_1 J_2)$ can fail for infinite unions: find algebraic sets $Z_1, Z_2, \dots$ in $\mathbb{A}^1$ whose union is not algebraic.
 5. (B) Show that $I(V(x^2 + y^2)) = (x^2 + y^2)$ over $\mathbb{C}$, and that over $\mathbb{R}$ the set $V(x^2 + y^2)$ is one point with ideal $(x, y)$.
+6. (B) Let $\operatorname{char} k = 3$. Find $V(y - x^2, xy - 1)$, and show that $I(V(y - x^2, xy - 1)) \neq (y - x^2, xy - 1)$. (Hint: $x^3 - 1 = (x - 1)^3$.)
+7. (B) Find the image of the map $\mathbb{A}^2 \to \mathbb{A}^2$, $(x, y) \mapsto (x, xy)$. Show that the image is neither open nor closed, and find its Zariski closure.
+8. (C) Let $C = V(y^2 - x^3 + x) \subset \mathbb{A}^2_{\mathbb{C}}$, and let $S \subseteq C$ be an infinite set. Show that the Zariski closure of $S$ is $C$. (Hint: if $h$ vanishes on $S$ and not on $C$, reduce $h$ modulo $y^2 - x^3 + x$ to $a(x) y + b(x)$, and show that $a(x)^2 (x^3 - x) - b(x)^2$ is a nonzero polynomial in $x$ with infinitely many roots.)
 
 ### Lean
 
-Mathlib has the zero locus and the vanishing ideal for any field extension $k \subseteq K$ as `MvPolynomial.zeroLocus` and `MvPolynomial.vanishingIdeal`, with points in `σ → K`. It does not put the Zariski topology on this set of points. The scheme-theoretic Zariski topology lives on `PrimeSpectrum`, which P3 uses. The handbook does not state these classical sets in `MinimalModel`.
+Mathlib has the zero locus and the vanishing ideal for any field extension $k \subseteq K$ as `MvPolynomial.zeroLocus` and `MvPolynomial.vanishingIdeal`, with points in `σ → K`. It does not put the Zariski topology on this set of points. The scheme-theoretic Zariski topology lives on `PrimeSpectrum`, which P3 uses. The handbook does not state these classical sets in `MinimalModel`. mmp-lean works with schemes, and its affine space is `MinimalModel.affineSpace`, the scheme $\operatorname{Spec} k[T_0, \dots, T_{n-1}]$ as a normal variety over $k$. Its points are the prime ideals of the polynomial ring. Its closed points are the maximal ideals, and by Corollary P0.3.23 they correspond to the points of $\mathbb{A}^n$ of this section.
 
 ### Notes and history
 
