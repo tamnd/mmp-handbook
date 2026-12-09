@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## Adjoint functors
 
+This section answers the question: when is one functor the best approximation, from one side, of an inverse of another? The answer is an adjunction. The worked example is the adjunction behind the restriction of a module, and later of a sheaf, to an open set.
+
+### A worked example
+
+Let $k$ be a field, $A = k[t]$ and $B = k[t, t^{-1}]$, with the inclusion $\varphi: A \to B$. Geometrically, $\operatorname{Spec} B$ is the line with the origin removed, an open subset of $\operatorname{Spec} A$. Restriction of scalars sees a $B$-module $P$ as an $A$-module. Extension of scalars sends an $A$-module $M$ to $B \otimes_A M = M_t$, the localization at the powers of $t$. Example P2.1.36 below shows that these two functors form an adjunction:
+$$\operatorname{Hom}_B(M_t, P) \cong \operatorname{Hom}_A(M, P), \qquad g \mapsto \big(m \mapsto g(m/1)\big).$$
+Check it on three modules, for a $B$-module $P$.
+
+- $M = A$. Here $M_t = B$. A $B$-linear map $B \to P$ is given by the image of $1$, and so is an $A$-linear map $A \to P$. Both sides are $P$.
+- $M = A/(t^2)$. In $M_t$ every element is $m/t^n = t^2 m/t^{n+2} = 0$, so $M_t = 0$ and the left side is $0$. On the right, an $A$-linear map $A/(t^2) \to P$ sends $1$ to some $p$ with $t^2 p = 0$. Since $t$ acts invertibly on $P$, $p = 0$. Both sides are $0$.
+- $M = A/(t - 1)$. Here $t$ acts as $1$ on $M$, so $M_t = M = B/(t - 1)$. Both sides are $\{p \in P : t p = p\}$.
+
+The unit of the adjunction is $\eta_M: M \to M_t$, $m \mapsto m/1$. Its kernel is the set of elements killed by a power of $t$, the part of $M$ that lives at the origin. For $M = A/(t^2) \oplus A$ the kernel is $A/(t^2)$. The counit is $\varepsilon_P: P_t \to P$, $p/t^n \mapsto t^{-n} p$. It is an isomorphism for every $B$-module $P$, because $t$ already acts invertibly on $P$. By Exercise 6 this says that restriction of scalars from $B$-modules to $A$-modules is fully faithful. In the language of Chapter 6, for the open immersion $j: \operatorname{Spec} B \to \operatorname{Spec} A$ this is the adjunction $j^* \dashv j_*$, with $j^* j_* \cong 1$: a module on the open set is recovered from its pushforward.
+
 ### Statement
 
 **Definition P2.1.29 (adjunction).** Let $F: \mathcal{C} \to \mathcal{D}$ and $G: \mathcal{D} \to \mathcal{C}$ be functors. An *adjunction* $F \dashv G$ is a bijection
@@ -88,10 +102,12 @@ By the covariant Yoneda lemma this composite is induced by a unique isomorphism 
 4. (B) Let $\varphi: A \to B$ be a ring map. Prove that $\operatorname{Hom}_A(B, -)$ is right adjoint to restriction of scalars.
 5. (B) Let $U$ be the forgetful functor $\mathsf{Top} \to \mathsf{Set}$. Show that $U$ has a left adjoint (the discrete topology) and a right adjoint (the indiscrete topology).
 6. (B) Let $F \dashv G$. Show that $G$ is fully faithful if and only if the counit $\varepsilon$ is an isomorphism. Apply this to the inclusion of $\mathsf{Ab}$ into $\mathsf{Grp}$ and to the inclusion of sheaves into presheaves (Chapter 5).
+7. (A) Let $A = k[t]$ and $B = A/(t) = k$, with the quotient map. Compute $B \otimes_A M$ for $M = A/(t^2)$ and for $M = A/(t - 1)$, and check the bijection $\operatorname{Hom}_k(B \otimes_A M, k) \cong \operatorname{Hom}_A(M, k)$ in both cases.
+8. (B) In the worked example, show that the unit $\eta_M: M \to M_t$ is injective if and only if no nonzero element of $M$ is killed by a power of $t$, and that it is an isomorphism if and only if $t$ acts bijectively on $M$.
 
 ### Lean
 
-Mathlib defines `CategoryTheory.Adjunction` by a unit and a counit with the triangle identities, and gives the bijection `Adjunction.homEquiv` and the constructors `Adjunction.mkOfHomEquiv` and `Adjunction.mkOfUnitCounit`. The uniqueness of adjoints is `Adjunction.leftAdjointUniq` and `Adjunction.rightAdjointUniq`. The free and forgetful adjunction for modules is `ModuleCat.adj`. The handbook adds no `MinimalModel` node here.
+Mathlib defines `CategoryTheory.Adjunction` by a unit and a counit with the triangle identities, and gives the bijection `Adjunction.homEquiv` and the constructors `Adjunction.mkOfHomEquiv` and `Adjunction.mkOfUnitCounit`. The uniqueness of adjoints is `Adjunction.leftAdjointUniq` and `Adjunction.rightAdjointUniq`. The free and forgetful adjunction for modules is `ModuleCat.adj`. The adjunction of the worked example, between extension and restriction of scalars along a ring map, is `ModuleCat.extendRestrictScalarsAdj`, with the functors `ModuleCat.extendScalars` and `ModuleCat.restrictScalars`. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

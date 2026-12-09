@@ -12,6 +12,26 @@ reviewed_by: []
 ---
 ## Regular rings and factoriality
 
+This section asks which local rings let every module be resolved by finitely many free modules. Serre's answer is the regular ones, and it gives two facts that a definition by counting generators does not show: regularity passes to localizations, and a regular local ring is factorial, so every Weil divisor on a smooth variety is Cartier.
+
+### A worked example
+
+Let $A = k[x, y, z]/(xy - z^2)$ be the quadric cone, identified with $k[u^2, uv, v^2] \subseteq k[u, v]$ by $x = u^2$, $y = v^2$, $z = uv$ (Example P1.8.14), so that $A$ is spanned by the monomials of even degree. Let $\mathfrak{p} = (x, z)$ be the line $x = z = 0$ and $\mathfrak{m} = (x, y, z)$ the vertex. Compute a free resolution of the module $\mathfrak{p}$.
+
+Map $F_0 = A^2 \to \mathfrak{p}$ by $(a, b) \mapsto ax + bz$. If $ax + bz = 0$, then $u(au + bv) = 0$ in $k[u, v]$, so $au = -bv$. Since $u$ and $v$ are coprime, $a = vc$ and $b = -uc$ for some $c \in k[u, v]$. All homogeneous parts of $a$ have even degree, so all those of $c$ have odd degree, and a monomial of odd degree is $u$ or $v$ times a monomial of even degree. So $c = ug + vh$ with $g, h \in A$, and
+$$
+(a, b) = g\,(uv, -u^2) + h\,(v^2, -uv) = g\,(z, -x) + h\,(y, -z) .
+$$
+Conversely both vectors are relations, since $zx - xz = 0$ and $yx - z^2 = 0$. So the kernel is the image of $\varphi : A^2 \to A^2$, $(g, h) \mapsto (gz + hy, -gx - hz)$, the matrix $\varphi = \begin{pmatrix} z & y \\ -x & -z \end{pmatrix}$.
+
+Next, $\varphi(g, h) = 0$ means $gz + hy = 0$ and $gx + hz = 0$. The first equation says $v(gu + hv) = 0$, that is $gu = -hv$, the same equation as before, so $(g, h)$ lies in the image of $\varphi$, and then the second equation holds too. So $\ker \varphi = \operatorname{im} \varphi$. The inclusion $\operatorname{im} \varphi \subseteq \ker \varphi$ is also visible from $\varphi^2 = (z^2 - xy) \cdot 1 = 0$ in $A$. The resolution is periodic:
+$$
+\dots \xrightarrow{\ \varphi\ } A^2 \xrightarrow{\ \varphi\ } A^2 \xrightarrow{\ \varphi\ } A^2 \xrightarrow{(x \ z)} \mathfrak{p} \to 0 .
+$$
+After localizing at $\mathfrak{m}$ it is minimal in the sense of Lemma P1.9.19: every entry of $\varphi$ lies in $\mathfrak{m}$, and $x, z$ are minimal generators of $\mathfrak{p}A_\mathfrak{m}$, since their classes in $\mathfrak{m}/\mathfrak{m}^2$ are independent. So $\operatorname{Tor}^{A_\mathfrak{m}}_i(\mathfrak{p}A_\mathfrak{m}, k) \cong k^2$ for every $i \geq 0$, and $\operatorname{pd} \mathfrak{p}A_\mathfrak{m} = \infty$.
+
+This is Serre's theorem at work. The local ring $A_\mathfrak{m}$ has dimension $2$ and embedding dimension $3$, so it is not regular, and a module of infinite projective dimension must exist. The matrix $\varphi$ squares to $(z^2 - xy) \cdot 1$, a factorization of the equation of the cone. The module $\mathfrak{p}A_\mathfrak{m}$ needs two generators, so the line is not principal at the vertex, which agrees with its nonzero class in the local class group $\mathbb{Z}/2$. Away from the vertex it is principal: $\mathfrak{p}A_y = zA_y$ since $x = y^{-1}z^2$, and $\mathfrak{p}A_x = A_x$. The theorem of Auslander and Buchsbaum below explains why such a computation can never give an infinite resolution over a regular local ring.
+
 ### Statement
 
 Throughout, $(A, \mathfrak{m}, k)$ is a Noetherian local ring of dimension $d$, and all modules are finitely generated unless stated otherwise. The section uses the functors $\operatorname{Tor}^A_i$, the derived functors of the tensor product, computed from a projective resolution of either variable, as in the appendix on homological algebra in Eisenbud. A finitely generated projective module over $A$ is flat (Proposition P1.1.45) and finitely presented, so it is free by Theorem P1.1.50.
@@ -111,7 +131,7 @@ A regular system of parameters is a regular sequence, and its Koszul complex is 
 
 **Example P1.9.28 (nonzero local class groups detect singular points).** The local class group of the quadric cone at the vertex is $\mathbb{Z}/2$, and that of the cone $xw = yz$ is $\mathbb{Z}$, by Section 8.3. By the theorem of Auslander and Buchsbaum, neither local ring is regular, which agrees with the computation of the embedding dimensions in Section 9.1. The converse fails: for $k = \mathbb{C}$, the local ring of the surface $x^2 + y^3 + z^5 = 0$ at the origin is factorial but not regular, a classical result that this handbook does not prove. This $E_8$ singularity is a Du Val singularity of Volume 4.
 
-**Example P1.9.29 (the singular locus of a normal variety).** Let $X = \operatorname{Spec} A$ be a normal affine variety over a perfect field. By Section 8.1, $A_\mathfrak{p}$ is a discrete valuation ring, hence regular, for every prime $\mathfrak{p}$ of height one. With the corollary on localization, the singular locus contains no prime of height at most one, so it has codimension at least two. For the cone $xy = z^n$ it is the vertex, of codimension two. The Whitney umbrella of Section 9.2 has a singular line in a surface, so it is not normal.
+**Example P1.9.29 (the singular locus of a normal variety).** Let $X = \operatorname{Spec} A$ be a normal affine variety over a perfect field. By Section 8.1, $A_\mathfrak{p}$ is a discrete valuation ring, hence regular, for every prime $\mathfrak{p}$ of height one. With the corollary on localization, the singular locus contains no prime of height at most one, so it has codimension at least two. For the cone $xy = z^n$ with $n \geq 2$ it is the vertex, of codimension two. The Whitney umbrella of Section 9.2 has a singular line in a surface, so it is not normal.
 
 **Example P1.9.30 (the residue field of a non-regular ring).** Let $A = k[x]/(x^2)$. The minimal resolution of $k$ is
 $$
@@ -123,16 +143,18 @@ with every $b_i = 1$, so $\operatorname{pd}_A k = \infty$, as Serre's theorem pr
 
 1. (A) For $A = k[[x, y]]$, write out the Koszul complex $0 \to A \to A^2 \to A \to k \to 0$ of $x, y$ and check its exactness directly.
 2. (A) Let $A$ be a regular local ring and $M$ a finitely generated module with $\operatorname{Tor}^A_1(M, k) = 0$. Show that $M$ is free.
-3. (A) Use the theorem of Auslander and Buchsbaum and Section 8.3 to show again that the vertex of the cone $xy = z^n$, $n \geq 2$, is not a regular point.
+3. (A) In the worked example, show that $\mathfrak{p}A_\mathfrak{q}$ is principal for every prime $\mathfrak{q} \neq \mathfrak{m}$ of $A$, and that $\mathfrak{p}^2 = x\mathfrak{m}$ is not principal at $\mathfrak{m}$ but $\mathfrak{p}^{(2)} = xA$ is. Explain why, after localizing at such a $\mathfrak{q}$, the periodic resolution of $\mathfrak{p}$ is split exact and $\mathfrak{p}A_\mathfrak{q}$ has projective dimension $0$. (Hint: a prime $\mathfrak{q} \neq \mathfrak{m}$ misses $x$ or $y$.)
 4. (B) Verify the minimal resolution of $k$ over $k[x]/(x^2)$ and compute $\operatorname{Tor}^A_i(k, k)$ for all $i$. Do the same for $A = k[x, y]/(xy)$ localized at the origin.
-5. (B) Let $R = k[x_1, \dots, x_n]$ and let $M$ be a maximal ideal. Show that every finitely generated $R_M$-module has a free resolution of length at most $n$ by finitely generated free modules, a local form of Hilbert's syzygy theorem.
+5. (B) Let $A = k[x, y, z, w]/(xw - yz) \cong k[su, sv, tu, tv]$ as in Example P1.8.15, with $x = su$, $y = sv$, $z = tu$, $w = tv$, and let $\mathfrak{p} = (x, y)$. Show that the relations of $x, y$ are generated by $(y, -x)$ and $(w, -z)$, that the relations among these two are generated by $(z, -x)$ and $(w, -y)$, and that the resolution of $\mathfrak{p}$ is periodic of period $2$, with the matrices $\begin{pmatrix} y & w \\ -x & -z \end{pmatrix}$ and $\begin{pmatrix} z & w \\ -x & -y \end{pmatrix}$, whose products in both orders are $(yz - xw) \cdot 1$. (Hint: argue as in the worked example with the grading by $\deg s = \deg t = 1$ and $\deg u = \deg v = -1$.)
 6. (B) Let $A$ be a regular local ring and $\mathfrak{p}$ a prime with $A/\mathfrak{p}$ regular. Using Exercise 7 of Section 9.1, show that $A_\mathfrak{p}$ is regular without Serre's theorem.
 7. (C) Let $A$ be a regular ring. Show that $A[x]$ is regular. (Hint: for a maximal ideal $\mathfrak{n}$ of $A[x]$ put $\mathfrak{p} = \mathfrak{n} \cap A$. Show that $\mathfrak{n}A_\mathfrak{p}[x] = \mathfrak{p}A_\mathfrak{p}[x] + gA_\mathfrak{p}[x]$ for one polynomial $g$, and compute $\dim A[x]_\mathfrak{n} = \operatorname{ht}\mathfrak{p} + 1$ with Theorem P1.5.45, since $A[x]$ is flat over $A$.)
 8. (B) Let $X$ be a normal affine surface over an algebraically closed field. Show that the singular locus of $X$ is a finite set of closed points. Compute the singular locus of the surfaces $xy = z^n$ and $x^2 + y^3 + z^5 = 0$ in characteristic $0$.
 
 ### Lean
 
-Mathlib defines `IsRegularRing` and proves `IsRegularLocalRing.of_isRegularRing_of_isLocalRing`. It has an instance that a Dedekind domain is a regular ring, and the instances `Polynomial.isRegularRing_of_isRegularRing` and `MvPolynomial.isRegularRing_of_isRegularRing` for polynomial rings over a regular ring. Regular sequences are `RingTheory.Sequence.IsRegular`, projective dimension is `CategoryTheory.projectiveDimension`, and `ModuleCat.projectiveDimension_quotient_eq_length` computes the projective dimension of the quotient by a regular sequence. Serre's characterization, the localization theorem, which Mathlib lists as a TODO, and the theorem of Auslander and Buchsbaum are not in Mathlib. The handbook adds no `MinimalModel` node here.
+Mathlib defines `IsRegularRing` and proves `IsRegularLocalRing.of_isRegularRing_of_isLocalRing`. It has an instance that a Dedekind domain is a regular ring, and the instances `Polynomial.isRegularRing_of_isRegularRing` and `MvPolynomial.isRegularRing_of_isRegularRing` for polynomial rings over a regular ring. Regular sequences are `RingTheory.Sequence.IsRegular`, projective dimension is `CategoryTheory.projectiveDimension`, and `ModuleCat.projectiveDimension_quotient_eq_length` computes the projective dimension of the quotient by a regular sequence. The characterization `isRegularRing_iff` unfolds the definition of a regular ring, and `Polynomial.isRegularLocalRing_localization_atPrime_of_comap_eq_maximalIdeal` is the main step of Exercise 7. Serre's characterization, the localization theorem, which Mathlib lists as a TODO, and the theorem of Auslander and Buchsbaum are not in Mathlib.
+
+mmp-lean does not prove the theorem of Auslander and Buchsbaum for schemes. It states the consequence it needs for surfaces as the first part of the named hypothesis `MinimalModel.RegularSurfacePoints` in `MinimalModel/Statements/Hypotheses.lean`: on a smooth surface over an algebraically closed field every Weil divisor is Cartier. In `MinimalModel/Fidelity/SurfaceHypotheses.lean`, `MinimalModel.regularSurfacePointsAt_of_isSmooth` checks this conclusion for a smooth surface whose divisors are known to be Cartier, and `MinimalModel.not_regularSurfacePointsPrincipal` shows that "Cartier" cannot be replaced by "principal", since a line in $\mathbb{P}^2$ is not principal: a smooth variety is locally factorial, not factorial, as in Example P1.9.27. For complex spaces mmp-lean proves the analytic form, that the local ring at a regular point is factorial, as `MinimalModel.ReducedComplexSpace.IsRegularAt.uniqueFactorizationMonoid` in `MinimalModel/Kahler/ComplexRegularStalk.lean`, where the local ring is a ring of convergent power series.
 
 ### Notes and history
 

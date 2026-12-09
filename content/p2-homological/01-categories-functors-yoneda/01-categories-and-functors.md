@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Categories and functors
 
+This section answers two questions: what is a category, and what is a map between categories? It starts with one functor that the later volumes use all the time, the spectrum of a ring map, computed on a small example, and then gives the definitions.
+
+### A worked example
+
+Let $k$ be an algebraically closed field with $\operatorname{char} k \neq 2$, and let $\varphi: k[t] \to k[s]$ be the ring map with $\varphi(t) = s^2$. The prime ideals of $k[s]$ are $(0)$ and the maximal ideals $(s - a)$ with $a \in k$ (P1 Ch. 2). The spectrum turns $\varphi$ into a map in the other direction,
+$$\operatorname{Spec}\varphi: \operatorname{Spec} k[s] \to \operatorname{Spec} k[t], \qquad \mathfrak{q} \mapsto \varphi^{-1}(\mathfrak{q}).$$
+Compute it on the closed points. The polynomial $t - a^2$ maps to $s^2 - a^2 = (s - a)(s + a)$, which lies in $(s - a)$. So $(t - a^2) \subseteq \varphi^{-1}((s - a))$. The right side is a proper ideal and the left side is maximal, so they are equal:
+$$\operatorname{Spec}\varphi\big((s - a)\big) = (t - a^2).$$
+On closed points this is the map $a \mapsto a^2$ from $k$ to $k$. It is onto, a point $b \neq 0$ has the two preimages $\pm\sqrt{b}$, and $0$ has one. Since $\varphi$ is injective, $\varphi^{-1}((0)) = (0)$.
+
+Now compose. Let $\psi: k[s] \to k[u]$ have $\psi(s) = u^3$. Then $\psi \circ \varphi$ sends $t$ to $u^6$, and the same computation shows that $\operatorname{Spec}(\psi \circ \varphi)$ sends $(u - c)$ to $(t - c^6)$. One step at a time, $\operatorname{Spec}\psi$ sends $(u - c)$ to $(s - c^3)$, and $\operatorname{Spec}\varphi$ sends this to $(t - c^6)$. So
+$$\operatorname{Spec}(\psi \circ \varphi) = \operatorname{Spec}\varphi \circ \operatorname{Spec}\psi.$$
+The order of composition is reversed: $\operatorname{Spec}$ is a contravariant functor (Example P2.1.11 below).
+
+Finally, look at $\varphi$ as a morphism of the category of rings (Definition P2.1.4 below). It is a monomorphism, since it is injective. It is not an epimorphism: the identity of $k[s]$ and the map $\sigma$ with $\sigma(s) = -s$ agree after $\varphi$, since $\sigma(s^2) = s^2$, but they are different maps. Compare Example P2.1.6, where $\mathbb{Z} \to \mathbb{Q}$ is an epimorphism. Geometrically, $\sigma$ is the reflection $a \mapsto -a$ of the line, and $\operatorname{Spec}\varphi$ cannot tell a point from its reflection.
+
 ### Statement
 
 **Definition P2.1.1 (category).** A *category* $\mathcal{C}$ consists of the following data.
@@ -41,7 +57,7 @@ The inverse is unique because $g = g \circ (f \circ g') = (g \circ f) \circ g' =
 
 **Definition P2.1.7 (opposite category).** The *opposite* $\mathcal{C}^{\mathrm{op}}$ of $\mathcal{C}$ has the same objects and $\operatorname{Hom}_{\mathcal{C}^{\mathrm{op}}}(A, B) = \operatorname{Hom}_{\mathcal{C}}(B, A)$, with the composition reversed.
 
-Lean: Mathlib `CategoryTheory.Opposite` (written `Cᵒᵖ`).
+Lean: Mathlib `Opposite` (written `Cᵒᵖ`).
 
 Every notion has a dual, obtained by passing to $\mathcal{C}^{\mathrm{op}}$. A monomorphism of $\mathcal{C}^{\mathrm{op}}$ is an epimorphism of $\mathcal{C}$. A theorem proved for all categories gives its dual for free.
 
@@ -83,10 +99,12 @@ Lean: Mathlib `CategoryTheory.Functor.FullyFaithful.isIso_of_isIso_map` (proved 
 4. (B) Show that for every multiplicative set $S$ of a ring $A$, the map $A \to S^{-1}A$ is an epimorphism in $\mathsf{Ring}$. Deduce that the epimorphisms of $\mathsf{Ring}$ need not be surjective even for Noetherian rings.
 5. (B) Show that the inclusion $\mathbb{Q} \to \mathbb{R}$ is a monomorphism and an epimorphism in the category of Hausdorff spaces, and that it is not an isomorphism.
 6. (B) Let $k$ be a field. Show that $V \mapsto V^{**}$ is a covariant functor on $\mathsf{Vect}_k$, and that $V \mapsto V^*$ is a contravariant functor. Show that the second is faithful.
+7. (A) Let $X$ be a topological space. Show that $U \mapsto C(U, \mathbb{R})$, the continuous real functions on $U$, with the restriction $C(V, \mathbb{R}) \to C(U, \mathbb{R})$ for $U \subseteq V$, is a functor $\operatorname{Op}(X)^{\mathrm{op}} \to \mathsf{Ab}$, that is, a presheaf. Which axiom of a functor says that restricting in two steps is the same as restricting in one step?
+8. (B) Let $\mathbb{Q}[\varepsilon] = \mathbb{Q}[x]/(x^2)$, and let $\alpha, \beta: \mathbb{Z}[x] \to \mathbb{Q}[\varepsilon]$ be the ring maps with $\alpha(x) = 0$ and $\beta(x) = \varepsilon$. Show that $\alpha \neq \beta$ and $\operatorname{Spec}\alpha = \operatorname{Spec}\beta$. Deduce that the functor $\operatorname{Spec}: \mathsf{Ring}^{\mathrm{op}} \to \mathsf{Top}$ is not faithful. (Hint: $\operatorname{Spec} \mathbb{Q}[\varepsilon]$ has one point, and both maps send it to $(x)$. P3 adds the structure sheaf, which repairs this.)
 
 ### Lean
 
-Mathlib builds category theory on `CategoryTheory.Category`, with objects a type and morphisms a family of types. The opposite category is `Cᵒᵖ`, built on `Opposite`. Functors are `CategoryTheory.Functor`, and the properties of this section are the classes `Functor.Faithful`, `Functor.Full` and `Functor.EssSurj`, with the structure `Functor.FullyFaithful` for the data of the inverse maps. The categories of the examples are `ModuleCat R`, `AddCommGrpCat`, `TopCat` and `TopologicalSpace.Opens X`. The handbook adds no `MinimalModel` node here.
+Mathlib builds category theory on `CategoryTheory.Category`, with objects a type and morphisms a family of types. The opposite category is `Cᵒᵖ`, built on `Opposite`. Functors are `CategoryTheory.Functor`, and the properties of this section are the classes `Functor.Faithful`, `Functor.Full` and `Functor.EssSurj`, with the structure `Functor.FullyFaithful` for the data of the inverse maps. The categories of the examples are `ModuleCat R`, `AddCommGrpCat`, `TopCat` and `TopologicalSpace.Opens X`. The spectrum of the worked example is the functor `AlgebraicGeometry.Spec.toTop` from the opposite of `CommRingCat` to `TopCat`, whose value on a ring map is the continuous map `AlgebraicGeometry.Spec.topMap`. On points this map is `PrimeSpectrum.comap`, which sends a prime ideal to its preimage. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
