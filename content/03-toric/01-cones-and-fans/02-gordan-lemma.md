@@ -12,28 +12,44 @@ reviewed_by: []
 ---
 ## Gordan's lemma and the semigroup of a cone
 
+The ring of functions of an affine toric variety is spanned by the lattice points of a dual cone. This section answers the question that comes first: is that ring finitely generated, and how does one find generators and relations?
+
+### A worked example
+
+Let $\sigma = \operatorname{Cone}(e_2, 3e_1 - 2e_2) \subset \mathbb{R}^2$. This is the cone of Exercise 3 below with $(n, q) = (3, 2)$, and Section 1.4 resolves it. A form $(a, b)$ lies in $\sigma^\vee$ if and only if $b \ge 0$ and $3a - 2b \ge 0$, so
+
+$$\sigma^\vee = \operatorname{Cone}(m_1, m_2), \quad m_1 = (1, 0), \quad m_2 = (2, 3), \quad S_\sigma = \{(a, b) \in \mathbb{Z}^2 : 0 \le 2b \le 3a\}.$$
+
+The proof of Theorem 3.1.10 below uses the half-open box $K = \{\lambda_1 m_1 + \lambda_2 m_2 : 0 \le \lambda_1, \lambda_2 < 1\}$. A lattice point $(a, b)$ of $K$ has $\lambda_2 = b/3 \in \{0, \frac13, \frac23\}$ and $\lambda_1 = a - 2b/3 \in [0, 1)$. This gives $(0,0)$, then $(1,1)$ with $\lambda = (\frac13, \frac13)$, then $(2,2)$ with $\lambda = (\frac23, \frac23)$. The box has $3 = \det(m_1, m_2)$ lattice points, and the proof gives the generators $(1,0)$, $(2,3)$, $(1,1)$, $(2,2)$ of $S_\sigma$.
+
+The generator $(2,2) = 2 \cdot (1,1)$ is not needed. To find the Hilbert basis, use the degree $\deg(a, b) = a$, the pairing with the interior point $e_1 = \frac13(3e_1 - 2e_2) + \frac23 e_2$ of $\sigma$. The elements of degree $1$ are $(1,0)$ and $(1,1)$, since $b \le \frac32$; they are irreducible. In degree $2$, the element $(2,3)$ is irreducible, since a sum of two elements of degree $1$ has $b \le 2$. Every other element of degree $a \ge 2$ is reducible: if $b \ge 3$, subtract $(2,3)$; if $1 \le b \le 2$, subtract $(1,1)$; if $b = 0$, subtract $(1,0)$. In each case the difference is a nonzero element of $S_\sigma$. So the Hilbert basis is
+
+$$\mathcal{H} = \{(1,0), (1,1), (2,3)\}.$$
+
+Put $u = \chi^{(1,0)} = x$, $v = \chi^{(1,1)} = xy$ and $w = \chi^{(2,3)} = x^2y^3$. Then $uw = x^3y^3 = v^3$, and Exercise 8 shows that this is the only relation: $k[S_\sigma] \cong k[u, v, w]/(uw - v^3)$. This is the surface singularity $A_2$. It has three generators, while the cone $\sigma_3$ of Example 3.1.14, with the same determinant $3$, needs four.
+
 ### Statement
 
 **Definition 3.1.9.** An *affine semigroup* is a finitely generated subsemigroup $S \subseteq M$ with $0 \in S$. Its *semigroup algebra* $k[S]$ is the $k$-vector space with basis $\{\chi^m : m \in S\}$ and the product $\chi^m \chi^{m'} = \chi^{m + m'}$. It is a subalgebra of the Laurent polynomial ring $k[M]$. A subsemigroup $S \subseteq M$ is *saturated* if $km \in S$ with $k \ge 1$ and $m \in M$ gives $m \in S$. For a rational polyhedral cone $\sigma \subset N_{\mathbb{R}}$, put
 
 $$S_\sigma = \sigma^\vee \cap M.$$
 
-Lean: not yet in Lean.
+Lean: $S_\sigma$ is `MinimalModel.Toric.dualMonoid`, an additive submonoid of $M = \mathbb{Z}^n$, and `MinimalModel.Toric.mem_dualMonoid_latticeCone` tests membership on the generators of $\sigma$ (both in `MinimalModel/Toric/DualMonoid.lean`). The semigroup algebra $k[S_\sigma]$ is the Mathlib monoid algebra `AddMonoidAlgebra k (dualMonoid σ)`, and it is a domain by the instance `MinimalModel.Toric.isDomain_dualMonoid` (in `MinimalModel/Toric/DualMonoidAlgebra.lean`).
 
 **Theorem 3.1.10 (Gordan's lemma).** Let $\sigma \subset N_{\mathbb{R}}$ be a rational polyhedral cone. Then $S_\sigma$ is a finitely generated semigroup.
 
-Lean: not yet in Lean.
+Lean: `MinimalModel.Toric.IsRationalPolyhedral.fg_dualMonoid`, with the forms `MinimalModel.Toric.IsRationalPolyhedral.addMonoidFG_dualMonoid` and `MinimalModel.Toric.Fan.fg_dualMonoid`. The consequence that $k[S_\sigma]$ is a finitely generated algebra is `MinimalModel.Toric.IsRationalPolyhedral.finiteType_dualMonoid`. All are in `MinimalModel/Toric/DualMonoid.lean`.
 
 **Proposition 3.1.11.** Let $\sigma$ be a rational polyhedral cone.
 
 1. $S_\sigma$ is saturated.
 2. $S_\sigma$ generates $M$ as a group if and only if $\sigma$ is strongly convex.
 
-Lean: not yet in Lean.
+Lean: part 1 is `MinimalModel.Toric.nsmul_mem_dualMonoid_iff` (in `MinimalModel/Toric/DualMonoid.lean`). The direction "if" of part 2 is `MinimalModel.Toric.IsRationalPolyhedral.closure_dualMonoid`, through `MinimalModel.Toric.IsRationalPolyhedral.exists_add_nsmul_mem_dualMonoid`, which is the step $m + km_0 \in S_\sigma$ of the proof below (both in `MinimalModel/Toric/DualMonoidAlgebra.lean`). The direction "only if" is not yet in Lean.
 
 **Proposition 3.1.12 (Hilbert basis).** Let $\sigma$ be a rational polyhedral cone of dimension $n$. Call $m \in S_\sigma \setminus \{0\}$ *irreducible* if $m = m' + m''$ with $m', m'' \in S_\sigma$ gives $m' = 0$ or $m'' = 0$. Then the set $\mathcal{H}$ of irreducible elements is finite, it generates $S_\sigma$, and it is contained in every generating set of $S_\sigma$. It is the *Hilbert basis* of $S_\sigma$.
 
-Lean: not yet in Lean.
+Lean: not yet in Lean. The Hilbert basis of a cone is in neither Mathlib nor mmp-lean.
 
 The same results hold for $\sigma \cap N$ in place of $\sigma^\vee \cap M$, since $\sigma = (\sigma^\vee)^\vee$ is itself the dual of a rational cone. Section 4 uses the Hilbert basis of $\sigma \cap N$ to resolve surface singularities.
 
@@ -75,13 +91,20 @@ The semigroup algebra has a presentation by binomials. If $m_1, \dots, m_s$ gene
 4. (B) For the cone of Exercise 3 with $(n, q) = (5, 2)$, find the Hilbert basis of $S_\sigma$. Compare its size with the case $(n, q) = (5, 1)$ of Example 3.1.14.
 5. (B) Show that the toric ideal of the Hilbert basis of Example 3.1.14 is generated by the $2 \times 2$ minors of the matrix with rows $(z_0, z_1, \dots, z_{n-1})$ and $(z_1, z_2, \dots, z_n)$, with $z_j = xy^j$.
 6. (B) Let $\sigma$ be a rational polyhedral cone that is not of full dimension. Show that $S_\sigma \cong S' \times \mathbb{Z}^{n - \dim \sigma}$ for a semigroup $S'$ that has a Hilbert basis.
+7. (A) For the cone $\sigma_n$ of Example 3.1.14, list the lattice points of the half-open box of $(1,0)$ and $(1,n)$, and check that the generators given by the proof of Theorem 3.1.10 are the Hilbert basis together with $0$. (Answer: the box points are $(0,0)$ and $(1,j)$ for $1 \le j \le n-1$, with $\lambda = (1 - \frac jn, \frac jn)$.)
+8. (B) Show that the kernel of $k[u, v, w] \to k[S_\sigma]$ in the worked example is $(uw - v^3)$. (Hint: modulo $uw - v^3$ every monomial equals one of the form $u^i v^j w^k$ with $j \le 2$. Such a monomial maps to $\chi^{(i + j + 2k,\, j + 3k)}$, and $j$ is the residue of $j + 3k$ modulo $3$, so the map is injective on these monomials.)
 
 ### Lean
 
-There is no Lean form of the dual semigroup or of Gordan's lemma yet. The Lean cones of this volume live in $\mathbb{R}^n$, and the semigroup algebra $k[S_\sigma]$ needs the dual lattice and the monoid algebra of Mathlib.
+The Lean library takes $M = \mathbb{Z}^n$ with the pairing $\langle m, v \rangle = \sum_i m_i v_i$, so the dual lattice is the same $\mathbb{Z}^n$ as $N$. The dual semigroup is a submonoid of it:
 
-- Status: not yet in Lean.
-- Fidelity: none to record.
+```lean
+def dualMonoid (σ : PointedCone ℝ (NR n)) : AddSubmonoid (Fin n → ℤ) where
+  carrier := {m | ∀ v ∈ σ, 0 ≤ toNR m ⬝ᵥ v}
+```
+
+- Status: Theorem 3.1.10 is `MinimalModel.Toric.IsRationalPolyhedral.fg_dualMonoid` (in `MinimalModel/Toric/DualMonoid.lean`). Its proof reduces to `AddSubmonoid.fg_nonnegLocus` (in `MinimalModel/ForMathlib/Gordan.lean`): the lattice points where finitely many integral forms are nonnegative form a finitely generated monoid. That lemma in turn comes from the form of Gordan's lemma in Mathlib, `AddSubmonoid.fg_eqLocusM` (in `Mathlib/GroupTheory/Finiteness.lean`): in $\mathbb{N}^k$ the points where two additive maps agree form a finitely generated monoid. Part 1 and half of part 2 of Proposition 3.1.11 are proved, as listed above, and the library proves more: $k[S_\sigma]$ is a normal domain, `MinimalModel.Toric.IsRationalPolyhedral.isIntegrallyClosed` (in `MinimalModel/Toric/DualMonoidAlgebra.lean`), which Chapter 2 uses. The Hilbert basis and the binomial presentation are not yet in Lean.
+- Fidelity: the Lean proof of Gordan's lemma does not use the half-open box. It writes $m = p - q$ with $p, q \in \mathbb{N}^n$ and applies Dickson's lemma through `AddSubmonoid.fg_eqLocusM`. So it works with the inequalities $\langle m, u \rangle \ge 0$ for the generators $u$ of $\sigma$ directly and does not need Theorem 3.1.3.
 - No node of the map covers this section.
 
 ### Notes and history
