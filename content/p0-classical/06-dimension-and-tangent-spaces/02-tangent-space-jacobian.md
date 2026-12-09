@@ -12,6 +12,18 @@ reviewed_by: []
 ---
 ## The tangent space and the Jacobian criterion
 
+A smooth curve has a tangent line at each point, and a smooth surface has a tangent plane. At a singular point the tangent space is too big. This section defines the tangent space by algebra, as the dual of $\mathfrak{m}/\mathfrak{m}^2$, and proves the Jacobian criterion, which computes it with partial derivatives. It starts with two computations, one by the definition and one by the criterion.
+
+### Two worked examples
+
+**A parabola, by the definition.** Let $C = V(y - x^2) \subset \mathbb{A}^2$ and $P = 0$. The map $k[x, y] \to k[x]$, $y \mapsto x^2$, gives $k[C] \cong k[x]$, and the maximal ideal of $P$ is $\mathfrak{m} = (x, y) = (x)$, because $y = x^2$ in $k[C]$. So $\mathfrak{m}^2 = (x^2)$, and $\mathfrak{m}/\mathfrak{m}^2$ has the basis $\bar{x}$. The class $\bar{y}$ is $0$, because $y = x^2 \in \mathfrak{m}^2$. So $\dim \mathfrak{m}/\mathfrak{m}^2 = 1 = \dim C$, and $P$ is a nonsingular point. The tangent line is the dual line: the linear part of $y - x^2$ at $0$ is $y$, so the tangent line is $y = 0$, the $x$-axis.
+
+The Jacobian criterion below gives the same answer in one line. The matrix of $f = y - x^2$ is $(\partial f/\partial x, \partial f/\partial y) = (-2x, 1)$, which is $(0, 1)$ at $0$. Its rank is $1$, and $2 - 1 = 1$.
+
+**The Whitney umbrella, by the criterion.** Let $\operatorname{char} k \neq 2$, and let $X = V(f) \subset \mathbb{A}^3$ with $f = x^2 - y^2 z$. As a polynomial in $z$, $f$ has degree $1$, and its coefficients $-y^2$ and $x^2$ have no common factor. So $f$ is irreducible, $I(X) = (f)$, and $X$ is a surface (Section 6.1). The partial derivatives are
+$$ \frac{\partial f}{\partial x} = 2x, \qquad \frac{\partial f}{\partial y} = -2yz, \qquad \frac{\partial f}{\partial z} = -y^2. $$
+All three vanish exactly when $x = 0$ and $y = 0$, and every point $(0, 0, c)$ lies on $X$. So $\operatorname{Sing} X$ is the whole $z$-axis, and $\dim T_P X = 3$ at each of its points. At every other point of $X$ the rank is $1$, and $\dim T_P X = 2$. So the singular locus of a surface can be a curve. Theorem P0.6.19 says only that it is a proper closed subset.
+
 ### Statement
 
 Let $X$ be a variety and $P \in X$. The local ring $\mathcal{O}_{X,P}$ (Section 5.1) has the maximal ideal $\mathfrak{m}_P$ of functions that vanish at $P$, and $\mathcal{O}_{X,P}/\mathfrak{m}_P = k$. The quotient $\mathfrak{m}_P/\mathfrak{m}_P^2$ is a $k$-vector space of finite dimension, because $\mathfrak{m}_P$ is a finitely generated ideal.
@@ -28,9 +40,11 @@ P1 Ch. 9 proves that a Noetherian local ring $A$ with maximal ideal $\mathfrak{m
 
 **Definition P0.6.14.** A point $P$ of a variety $X$ is *nonsingular* if $\dim_k \mathfrak{m}_P/\mathfrak{m}_P^2 = \dim X$, that is, if $\mathcal{O}_{X,P}$ is a regular local ring. Otherwise $P$ is *singular*. The set of singular points is $\operatorname{Sing} X$. The variety $X$ is *nonsingular* if $\operatorname{Sing} X = \emptyset$.
 
-Lean: Mathlib `IsRegularLocalRing`.
+Lean: Mathlib `IsRegularLocalRing` (a Noetherian local ring whose maximal ideal has $\dim A$ generators, which is equivalent). mmp-lean uses smoothness over $k$ instead: `MinimalModel.NormalVariety.IsSmooth` and `MinimalModel.NormalVariety.IsSmoothAt`. Over an algebraically closed field the two notions agree at closed points.
 
 **Example P0.6.15.** Every point of $\mathbb{A}^n$ is nonsingular, by the first example above and a translation. Every point of $\mathbb{P}^n$ is nonsingular, because it has an open neighbourhood isomorphic to $\mathbb{A}^n$.
+
+Lean: mmp-lean `MinimalModel.isSmooth_affineSpace` and `MinimalModel.isSmooth_projectiveSpace`.
 
 **Example P0.6.16.** The origin is a singular point of the cusp, because $\dim T_0 C = 2 > 1$.
 
@@ -91,11 +105,14 @@ For the density of nonsingular points, the hypersurface case is a degree argumen
 3. (A) Let $X \subset \mathbb{A}^n$ be an affine variety and $P \in X$. Show that $T_P X$ is isomorphic to the linear subspace $\{v \in k^n : \theta(g) \cdot v = 0 \text{ for all } g \in I(X)\}$, with $\theta$ as in the proof.
 4. (B) Let $p = \operatorname{char} k > 0$ and $f = x^p - y$. Show that $f$ is irreducible, that $\partial f/\partial x = 0$, and that $V(f)$ is nonsingular.
 5. (B) Let $d \geq 1$ and $\operatorname{char} k \nmid d$. Show that the Fermat curve $V(x^d + y^d + z^d) \subset \mathbb{P}^2$ is nonsingular. Use the affine charts and the Jacobian criterion in each.
+6. (B) Let $\operatorname{char} k \neq 2$ and $C = V(y^2 - x^3 - ax - b) \subset \mathbb{A}^2$ with $a, b \in k$. Show that $C$ is singular if and only if $x^3 + ax + b$ has a repeated root, and that this happens if and only if $4a^3 + 27b^2 = 0$. Find the singular point for $a = -3$, $b = 2$.
+7. (B) Let $X \subset \mathbb{A}^n$ be an affine variety and $e \geq 0$. Show that $\{P \in X : \dim T_P X \geq e\}$ is closed in $X$. For the Whitney umbrella of the worked example, find this set for $e = 2$ and $e = 3$.
+8. (C) Show that the morphism $\mathbb{A}^2 \to \mathbb{A}^3$, $(u, v) \mapsto (uv, u, v^2)$, maps onto the Whitney umbrella $X = V(x^2 - y^2 z)$ when $\operatorname{char} k \neq 2$. Find the points of $X$ with more than one preimage, and the points of $X$ that are not in the image of the open set $u \neq 0$. Compare with $\operatorname{Sing} X$.
 
 ### Lean
 
-Mathlib has `IsLocalRing.CotangentSpace`, `Ideal.Cotangent` and `IsRegularLocalRing`. The Jacobian criterion and the density of nonsingular points are not in Mathlib in this form.
+Mathlib has `IsLocalRing.CotangentSpace`, `Ideal.Cotangent` and `IsRegularLocalRing`. The Jacobian criterion and the density of nonsingular points are not in Mathlib in this form. mmp-lean works with smoothness over $k$, `MinimalModel.NormalVariety.IsSmooth`, a property of the structure morphism to $\operatorname{Spec} k$, and it proves that $\mathbb{A}^n$ and $\mathbb{P}^n$ are smooth (`MinimalModel.isSmooth_affineSpace`, `MinimalModel.isSmooth_projectiveSpace`).
 
 ### Notes and history
 
-The definition of nonsingularity by the local ring is due to Zariski (1947), who also proved that it agrees with the Jacobian definition over a perfect field. Hartshorne proves the criterion as Theorem I.5.1 and the density of nonsingular points in Section I.5. Over a non-perfect field the two notions differ: regular points need not be smooth. The literature state is theorem. Section 6.4 uses the criterion for hypersurfaces. P3 Ch. 7 extends smoothness to schemes. Resolution of singularities (P8 Ch. 4 and 5) replaces a variety by a nonsingular one, birational to it.
+The definition of nonsingularity by the local ring is due to Zariski (1947), who also proved that it agrees with the Jacobian definition over a perfect field. Hartshorne defines nonsingularity by the Jacobian matrix, proves that it agrees with the regularity of the local ring as Theorem I.5.1, and proves the density of nonsingular points as Theorem I.5.3. Over a non-perfect field the two notions differ: regular points need not be smooth. The literature state is theorem. Section 6.4 uses the criterion for hypersurfaces. P3 Ch. 7 extends smoothness to schemes. Resolution of singularities (P8 Ch. 4 and 5) replaces a variety by a nonsingular one, birational to it.
