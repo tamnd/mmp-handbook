@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## Limits and colimits
 
+This section answers the question: how does one build new objects, such as products, kernels, fibre products and stalks, from a diagram of old ones, by a universal property? The worked example computes one fibre product of points and the colimit of rings that stands behind it.
+
+### A worked example
+
+Let $k$ be an algebraically closed field with $\operatorname{char} k \neq 2$, and let $q: k \to k$, $a \mapsto a^2$, be the squaring map of the worked example of Section 1.1. Which pairs of points have the same image? In $\mathsf{Set}$ the answer is the fibre product of $q$ with itself (Example P2.1.41 below):
+$$k \times_k k = \{(a, b) \in k^2 : a^2 = b^2\} = \{(a, a)\} \cup \{(a, -a)\},$$
+because $a^2 - b^2 = (a - b)(a + b)$. These are two lines through the origin: the diagonal, and the graph of the reflection $a \mapsto -a$. Since $\operatorname{char} k \neq 2$ they meet only at $(0, 0)$, the one point over which $q$ is not two to one.
+
+Now compute the same object with rings. The map $q$ comes from $\varphi: k[t] \to k[x]$, $t \mapsto x^2$, and a second copy is $k[t] \to k[y]$, $t \mapsto y^2$. The colimit of the diagram $k[x] \leftarrow k[t] \to k[y]$ in commutative $k$-algebras, the *pushout*, is
+$$k[x] \otimes_{k[t]} k[y] \cong k[x, y]/(x^2 - y^2).$$
+To see this, check the universal property. A $k$-algebra map $k[x, y]/(x^2 - y^2) \to R$ is a pair $(a, b) \in R^2$ with $a^2 = b^2$. That is a pair of maps $k[x] \to R$ and $k[y] \to R$, sending $x \mapsto a$ and $y \mapsto b$, that agree on $k[t]$. So
+$$\operatorname{Hom}\big(k[x, y]/(x^2 - y^2), R\big) \cong \operatorname{Hom}(k[x], R) \times_{\operatorname{Hom}(k[t], R)} \operatorname{Hom}(k[y], R),$$
+which is the formula $\operatorname{Hom}(\operatorname{colim} D, R) \cong \lim \operatorname{Hom}(D(i), R)$, the dual of the formula after Definition P2.1.39. For $R = k$ the right side is the set $k \times_k k$ of the first paragraph. The ring sees more than the points: $x - y$ and $x + y$ are distinct primes of $k[x, y]$, so $(x^2 - y^2) = (x - y) \cap (x + y)$, one prime ideal for each line. In P3 the spectrum turns this pushout of rings into the fibre product of schemes $\mathbb{A}^1 \times_{\mathbb{A}^1} \mathbb{A}^1$.
+
 ### Statement
 
 **Definition P2.1.39 (limit).** Let $I$ be a small category and $D: I \to \mathcal{C}$ a functor, called a *diagram* of shape $I$. A *cone* over $D$ is an object $L$ with maps $\pi_i: L \to D(i)$, one for each $i$, such that $D(u) \circ \pi_i = \pi_j$ for every $u: i \to j$. A *limit* of $D$ is a cone $(L, \pi)$ such that for every cone $(T, \tau)$ there is a unique $f: T \to L$ with $\pi_i \circ f = \tau_i$ for all $i$. It is written $\varprojlim D$ or $\lim_I D$. A *colimit* is a limit in $\mathcal{C}^{\mathrm{op}}$: a *cocone* $\iota_i: D(i) \to C$ with $\iota_j \circ D(u) = \iota_i$ through which every cocone factors uniquely. It is written $\varinjlim D$ or $\operatorname{colim}_I D$.
@@ -83,18 +97,18 @@ Now let $f: D' \to D$ and $g: D \to D''$ be maps of diagrams, with $D'(i) \to D(
 
 ### Exercises
 
-1. (A) Show that a limit of a diagram is unique up to a unique isomorphism that respects the cones, directly from the definition.
-2. (A) Show that in $\mathsf{Top}$ the fibre product of $f: X \to Z$ and $g: Y \to Z$ is the subspace $\{(x, y) : f(x) = g(y)\}$ of $X \times Y$. Show that for $g$ the inclusion of a subspace, it is $f^{-1}(Y)$.
-3. (A) Show that the forgetful functor $\mathsf{Mod}_A \to \mathsf{Set}$ preserves limits and does not preserve coproducts. Use Section 1.3 to explain both facts.
-4. (B) Let $A$ be a ring, $f \in A$, and let $D: \mathbb{N} \to \mathsf{Mod}_A$ be the diagram $A \xrightarrow{f} A \xrightarrow{f} A \to \cdots$. Show that $\varinjlim D \cong A_f$. Generalize to $M_f$ for a module $M$.
-5. (B) Show that for every $A$-module $M$, $M \cong \varinjlim M_\lambda$, the filtered colimit of its finitely generated submodules. Deduce from the theorem and Section 1.3 that $M \otimes_A N \cong \varinjlim M_\lambda \otimes_A N$, and that $N$ is flat if $- \otimes_A N$ is exact on finitely generated modules.
-6. (B) Show that $\operatorname{Hom}_A(N, -)$ need not preserve filtered colimits. (Hint: take $N = \bigoplus_{n \geq 1} A$ and the colimit of the submodules $\bigoplus_{n \leq m} A$.) Show that it does when $N$ is finitely presented.
-7. (B) A diagram $\cdots \to M_2 \to M_1$ of modules satisfies the *Mittag-Leffler condition* if all its maps are surjective. Show that then $\varprojlim$ is exact on short exact sequences $0 \to M'_n \to M_n \to M''_n \to 0$ of such diagrams.
-8. (C) Let $I$ be filtered and $J$ finite. Show that for a functor $D: I \times J \to \mathsf{Set}$ the natural map $\operatorname{colim}_I \lim_J D \to \lim_J \operatorname{colim}_I D$ is a bijection. Explain why the theorem of this section is the case of a kernel.
+1. (A) Show that in $\mathsf{Top}$ the fibre product of $f: X \to Z$ and $g: Y \to Z$ is the subspace $\{(x, y) : f(x) = g(y)\}$ of $X \times Y$. Show that for $g$ the inclusion of a subspace, it is $f^{-1}(Y)$.
+2. (A) Show that the forgetful functor $\mathsf{Mod}_A \to \mathsf{Set}$ preserves limits and does not preserve coproducts. Use Section 1.3 to explain both facts.
+3. (B) Let $A$ be a ring, $f \in A$, and let $D: \mathbb{N} \to \mathsf{Mod}_A$ be the diagram $A \xrightarrow{f} A \xrightarrow{f} A \to \cdots$. Show that $\varinjlim D \cong A_f$. Generalize to $M_f$ for a module $M$.
+4. (B) Show that for every $A$-module $M$, $M \cong \varinjlim M_\lambda$, the filtered colimit of its finitely generated submodules. Deduce from the theorem and Section 1.3 that $M \otimes_A N \cong \varinjlim M_\lambda \otimes_A N$, and that $N$ is flat if $- \otimes_A N$ is exact on finitely generated modules.
+5. (B) Show that $\operatorname{Hom}_A(N, -)$ need not preserve filtered colimits. (Hint: take $N = \bigoplus_{n \geq 1} A$ and the colimit of the submodules $\bigoplus_{n \leq m} A$.) Show that it does when $N$ is finitely presented.
+6. (B) A diagram $\cdots \to M_2 \to M_1$ of modules satisfies the *Mittag-Leffler condition* if all its maps are surjective. Show that then $\varprojlim$ is exact on short exact sequences $0 \to M'_n \to M_n \to M''_n \to 0$ of such diagrams.
+7. (C) Let $I$ be filtered and $J$ finite. Show that for a functor $D: I \times J \to \mathsf{Set}$ the natural map $\operatorname{colim}_I \lim_J D \to \lim_J \operatorname{colim}_I D$ is a bijection. Explain why the theorem of this section is the case of a kernel.
+8. (A) Show that the pushout of $k[x] \leftarrow k[t] \to k[y]$, with $t \mapsto x^2$ and $t \mapsto y^3$, in commutative $k$-algebras is $k[x, y]/(x^2 - y^3)$, and describe the set of $k$-algebra maps from it to $k$.
 
 ### Lean
 
-Mathlib has the general theory in `CategoryTheory.Limits`: cones `Cone`, the property `IsLimit`, the classes `HasLimits` and `HasColimits`, and the chosen objects `limit` and `colimit`. The construction from products and equalizers is `has_limits_of_hasEqualizers_and_products`. The preservation of limits by right adjoints is `Adjunction.rightAdjoint_preservesLimits`, and its dual is `Adjunction.leftAdjoint_preservesColimits`. Filtered categories are `CategoryTheory.IsFiltered`. The exactness of filtered colimits in $\mathsf{Mod}_A$ is the Grothendieck axiom `AB5`, with an instance for `ModuleCat R` in `Mathlib.Algebra.Category.ModuleCat.AB`. The commutation of filtered colimits with finite limits in sets is `colimitLimitToLimitColimit_isIso`. The handbook adds no `MinimalModel` node here.
+Mathlib has the general theory in `CategoryTheory.Limits`: cones `Cone`, the property `IsLimit`, the classes `HasLimits` and `HasColimits`, and the chosen objects `limit` and `colimit`. The construction from products and equalizers is `has_limits_of_hasEqualizers_and_products`. Fibre products and pushouts are `CategoryTheory.Limits.pullback` and `CategoryTheory.Limits.pushout`. In commutative rings the pushout of the worked example is the tensor product: `CommRingCat.pushoutCocone` is the cocone with vertex $B \otimes_A C$, and `CommRingCat.pushoutCoconeIsColimit` proves that it is a colimit. The preservation of limits by right adjoints is `Adjunction.rightAdjoint_preservesLimits`, and its dual is `Adjunction.leftAdjoint_preservesColimits`. Filtered categories are `CategoryTheory.IsFiltered`. The exactness of filtered colimits in $\mathsf{Mod}_A$ is the Grothendieck axiom `AB5`, with an instance for `ModuleCat R` in `Mathlib.Algebra.Category.ModuleCat.AB`. The commutation of filtered colimits with finite limits in sets is `colimitLimitToLimitColimit_isIso`. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
