@@ -12,11 +12,29 @@ reviewed_by: []
 ---
 ## The cuspidal and the nodal cubic
 
+A cubic with a double point can be written with rational functions of one parameter. This section first does this for the folium of Descartes, from Section 7.1. Then it gives the cusp and the node in detail and proves that every irreducible cubic with a singular point is rational.
+
+### A worked example
+
+Let $\operatorname{char} k = 0$, and let $F$ be the folium $f = x^3 + y^3 - xy$. Section 7.1 shows that the origin is its only singular point in $\mathbb{A}^2$, and that it is a node with the tangent lines $x = 0$ and $y = 0$.
+
+**Lines through the node.** Put $y = tx$ in $f$:
+$$f(x, tx) = x^3 (1 + t^3) - t x^2 = x^2 \bigl( (1 + t^3) x - t \bigr).$$
+The factor $x^2$ is the node, which every line through the origin meets twice. The other factor gives one more point when $1 + t^3 \neq 0$:
+$$\psi(t) = \left( \frac{t}{1 + t^3}, \ \frac{t^2}{1 + t^3} \right).$$
+Check: $x^3 + y^3 = \frac{t^3 + t^6}{(1 + t^3)^3} = \frac{t^3}{(1 + t^3)^2} = xy$. So $\psi$ maps into $F$. For example $\psi(1) = (\frac12, \frac12)$, the point of $F$ on the line $y = x$.
+
+**The inverse.** On $F$ the slope $t = y/x$ is a rational function, and $\psi(y/x) = (x, y)$ at each point of $F$ with $x \neq 0$ and $x^3 + y^3 \neq 0$. So $\psi$ and $(x, y) \mapsto y/x$ are inverse rational maps, and $F$ is rational.
+
+**The whole curve.** Write $t = T/S$ and clear denominators. This gives the morphism
+$$\mathbb{P}^1 \to F, \qquad [S : T] \mapsto [S^2 T : S T^2 : S^3 + T^3].$$
+The three roots of $S^3 + T^3 = 0$ go to the three points $[1 : t : 0]$ with $t^3 = -1$, which are the points of $F$ at infinity (Exercise 3 of Section 7.1). The two points $[1 : 0]$ and $[0 : 1]$ both go to the node $[0 : 0 : 1]$. They are the slopes $t = 0$ and $t = \infty$ of the two tangent lines at the node. Every other point of $F$ has exactly one preimage. So the map is surjective, and it is injective except over the node, where the two branches of the curve come together.
+
 ### Statement
 
 **Definition P0.7.18.** An irreducible curve $C$ is *rational* if there is a birational map $\mathbb{P}^1 \dashrightarrow C$, that is, if $k(C) \cong k(t)$ as extensions of $k$.
 
-Lean: not in Lean.
+Lean: mmp-lean `MinimalModel.Curve.IsRational`, for a curve on a normal variety.
 
 **Example P0.7.19.** A line is rational. A smooth conic is rational: projection from a point $P$ of the conic sends a point $Q \neq P$ to the line $PQ$, and each line through $P$ meets the conic in one more point, by Bézout's theorem (Section 7.2).
 
@@ -67,11 +85,16 @@ A hypothesis that fails: no singular point. Let $E$ be the smooth cubic $y^2 = x
 3. (A) Show that $t = y/x$ is integral over $k[x, y]/(y^2 - x^3)$, and that $k[t]$ is the integral closure of $k[t^2, t^3]$ in $k(t)$.
 4. (B) Let $F$ be an irreducible plane curve of degree $d$ with a point of multiplicity $d - 1$. Prove that $F$ is rational. Find a parametrization of $y^3 = x^4$.
 5. (B) Let $\operatorname{char} k = 0$. Show that an irreducible cubic with a cusp is projectively equivalent to $Y^2 Z = X^3$, and an irreducible cubic with a node is projectively equivalent to $Y^2 Z = X^2 (X + Z)$.
+6. (A) Find the point of the folium $x^3 + y^3 = xy$ on the line $y = 2x$, other than the origin, and check that it is $\psi(2)$ for the map $\psi$ of the worked example.
+7. (B) Let $\operatorname{char} k = 0$. Show that $t \mapsto \left( \frac{t + t^3}{1 + t^4}, \frac{t - t^3}{1 + t^4} \right)$ maps into the lemniscate $(x^2 + y^2)^2 = x^2 - y^2$ of Section 7.1, and that $t = \frac{x - y}{x^2 + y^2}$ on the image. Deduce that the lemniscate is rational.
+8. (C) Let $F$ be an irreducible plane quartic with three double points $P_1, P_2, P_3$, and let $P_4$ be a smooth point of $F$. Show that the conics through $P_1, P_2, P_3, P_4$ form a family with one parameter, that each of them meets $F$ in at most one more point, and deduce that $F$ is rational. (Hint: show first that $P_1, P_2, P_3$ are not on a line, with Proposition P0.7.14. Then count with Bézout's theorem: $2 + 2 + 2 + 1 = 7$ of the $8$ intersections are at the four given points.)
 
 ### Lean
 
-Not in Lean. Mathlib has `WeierstrassCurve` with discriminant `WeierstrassCurve.Δ`, which is 0 for the cusp and the node, but no rational parametrization of a singular cubic. A formal version would state the Theorem as an isomorphism of function fields.
+Mathlib has `WeierstrassCurve` with discriminant `WeierstrassCurve.Δ`, which is 0 for the cusp and the node, but no rational parametrization of a singular cubic.
+
+mmp-lean has Definition P0.7.18 for a curve on a normal variety: `MinimalModel.Curve.IsRational` says that the function field of the curve is $k(t)$ for an element $t$ that is transcendental over $k$. The theorem `MinimalModel.lineCurve_isRational` proves the first claim of Example P0.7.19 for the line $X_1 = 0$ of `MinimalModel.projectivePlane`. Over $\mathbb{C}$ and in the analytic setting of Volume 16, `MinimalModel.cuspParam` is the map $t \mapsto (t^2, t^3)$ of Proposition P0.7.21, and `MinimalModel.cuspNormalization` is this map as a morphism of locally ringed spaces from the complex line to the cusp $z_1^2 = z_0^3$. The Theorem on singular cubics is not in mmp-lean. A formal version would state it with `MinimalModel.Curve.IsRational` for a cubic curve of `MinimalModel.projectivePlane`.
 
 ### Notes and history
 
-Newton classified real plane cubics in 1704, and the singular ones appear in that classification. The parametrization by lines through a double point is classical (Reid, Ch. 2). The literature state is "theorem". The cuspidal cubic is a running example of the handbook. P8 Ch. 4 resolves its singularity by blow-ups, and Volume 4 computes its log canonical threshold $\frac56$. Section 7.4 shows that the smooth points of the cusp form the additive group $\mathbb{G}_a$.
+Newton classified real plane cubics in 1704, and the singular ones appear in that classification. The parametrization by lines through a double point is classical (Reid, Ch. 2). Descartes proposed the folium in 1638 as a challenge to Fermat's method of tangents. The literature state is "theorem". The cuspidal cubic is a running example of the handbook. P8 Ch. 4 resolves its singularity by blow-ups, and Volume 4 computes its log canonical threshold $\frac56$. Section 7.4 shows that the smooth points of the cusp form the additive group $\mathbb{G}_a$.
