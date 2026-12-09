@@ -12,6 +12,27 @@ reviewed_by: []
 ---
 ## The MMP on weighted blow-ups of P^3
 
+What does the toric MMP do, step by step, on an explicit threefold, and how does the kind of each step change with the centre and the weights of the blow-up? This section answers that for blow-ups of $\mathbb{P}^3$, where a fibre type, a divisorial and a small extremal ray all occur.
+
+### A worked example
+
+Take the blow-up $X$ of $\mathbb{P}^3$ along the torus-invariant line $V(\operatorname{Cone}(e_1, e_2))$, the star subdivision at $v = e_1 + e_2$, with the fan of $\mathbb{P}^3$ and the coordinates $(e_0, e_1, e_2, e_3, v)$ fixed below. The two cones of $\mathbb{P}^3$ that contain $\operatorname{Cone}(e_1, e_2)$ split, and $X$ has the six maximal cones
+
+$$\operatorname{Cone}(e_0, e_1, v), \ \operatorname{Cone}(e_0, v, e_2), \ \operatorname{Cone}(e_1, v, e_3), \ \operatorname{Cone}(v, e_2, e_3), \ \operatorname{Cone}(e_0, e_1, e_3), \ \operatorname{Cone}(e_0, e_2, e_3),$$
+
+all smooth. The relations are spanned by $r_1 = (1, 1, 1, 1, 0)$, from $e_0 + e_1 + e_2 + e_3 = 0$, and $r_2 = (0, -1, -1, 0, 1)$, from $v - e_1 - e_2 = 0$. Since every cone is smooth, the class of a wall curve is the relation among the four rays of its two maximal cones with coefficient $1$ at the two rays off the wall. The nine walls give three classes:
+
+- $\operatorname{Cone}(e_0, v)$ and $\operatorname{Cone}(v, e_3)$ have the class $-r_2 = (0, 1, 1, 0, -1)$, the relation $e_1 + e_2 - v = 0$;
+- $\operatorname{Cone}(e_0, e_1)$, $\operatorname{Cone}(e_1, e_3)$, $\operatorname{Cone}(e_1, v)$, $\operatorname{Cone}(e_0, e_2)$, $\operatorname{Cone}(e_2, e_3)$ and $\operatorname{Cone}(v, e_2)$ have the class $r_1 + r_2 = (1, 0, 0, 1, 1)$, the relation $e_0 + e_3 + v = 0$;
+- $\operatorname{Cone}(e_0, e_3)$ has the class $r_1$.
+
+Since $r_1 = (r_1 + r_2) + (-r_2)$, the cone of curves is $NE(X) = \operatorname{Cone}(r_1 + r_2, -r_2)$, and $K \cdot (r_1 + r_2) = -3$, $K \cdot (-r_2) = -(1 + 1 - 1) = -1$. Both rays are $K$-negative.
+
+- The ray of $-r_2$ has the one negative entry at $v$, so $J_- = \{v\}$ and it is divisorial with exceptional divisor $E = D_v$. Here $Z = \{e_1, e_2, v\}$, so $E$ maps onto $V(\operatorname{Cone}(e_1, e_2))$, of dimension $3 - 3 + 1 = 1$ (Theorem 3.5.15, part 3), and the target fan has the rays $e_0, e_1, e_2, e_3$: this is the blow-down $X \to \mathbb{P}^3$.
+- The ray of $r_1 + r_2$ has no negative entry, so $J_- = \emptyset$ and it is of fibre type (Theorem 3.5.6, part 5). Its relation $e_0 + e_3 + v = 0$ spans the plane $L = \operatorname{span}(e_3, v)$, and $N / (N \cap L) \cong \mathbb{Z}$ with $e_1 \mapsto 1$ and $e_2 \mapsto -1$. So the contraction is $X \to \mathbb{P}^1$, the map that sends a point to the plane through it and the line, and its fibres are planes.
+
+So $X$ has two toric $K$-MMPs, $X \to \mathbb{P}^3 \to \mathrm{pt}$ and the Mori fibre space $X \to \mathbb{P}^1$, which end over bases of different dimensions. The blow-up of a point behaves in the same way (Problem 1). For the weighted blow-ups of a point below, the ray other than the blow-down is divisorial for the weights $(1, 1, 2)$ (Proposition 3.6.14) and small for the weights $(1, 2, 3)$ (Proposition 3.6.15).
+
 ### Statement
 
 This section runs the toric MMP by hand on two threefolds, the weighted blow-ups of $\mathbb{P}^3$ at a fixed point with weights $(1, 1, 2)$ and $(1, 2, 3)$. Every step is a computation with the wall relations of Chapter 4 and the circuits of Chapter 5. The first example has two $K$-MMPs that end at different Mori fibre spaces. The second has a $K$-positive small ray; its flip is a new projective threefold with $-K$ ample, which is a weighted blow-up of a different weighted projective space, and it carries a $D$-MMP with a flip followed by a divisorial contraction.
@@ -128,11 +149,15 @@ with the four vectors generating $\mathbb{Z}^3$ identifies it with $\mathbb{P}(3
 3. (B) Find all toric $D$-MMPs of the $(1, 2, 3)$ blow-up for $D = E$ and for $D = D_1$, and identify their outcomes.
 4. (B) Show that the contraction $X^+ \to \mathbb{P}(1,1,2,3)$ of Proposition 3.6.15 has discrepancy $3$ at $D^+_3$, and that this agrees with $K_{X^+} \cdot C^+_{13} = -\frac32$ and $D^+_3 \cdot C^+_{13} = -\frac12$.
 5. (C) Let $X$ be the weighted blow-up of $\mathbb{P}^3$ at a fixed point with weights $(1, a, b)$, $1 \le a \le b$ coprime. Find the classes of the walls $C_{23}$ and $\operatorname{Cone}(v, e_i)$, and decide for which $(a, b)$ the ray of $C_{23}$ is $K$-negative, $K$-trivial or $K$-positive.
+6. (A) In the worked example, show that $P = D_{e_1}$ is a supporting divisor of the fibre type ray: compute its linear forms on the six maximal cones, show that $\varphi_P(x) = \min(0, x_2 - x_1)$, and recover $L = \operatorname{span}(e_3, v)$ and the contraction to $\mathbb{P}^1$. (Hint: the form is $(-1, 1, 0)$ on the three cones that contain $e_1$ and $0$ on the other three; $P \cdot (r_1 + r_2) = 0$ and $P \cdot (-r_2) = 1$.)
+7. (A) In the worked example, run the toric $D$-MMP for $D = E$ and for $D = -E$. (Hint: $E \cdot (r_1 + r_2) = 1$ and $E \cdot (-r_2) = -1$. For $D = E$ the program contracts $E$ and ends with the minimal model $(\mathbb{P}^3, 0)$; for $D = -E$ it ends with the Mori fibre space $X \to \mathbb{P}^1$.)
+8. (B) In Example 3.6.17 the map $X^+ \dashrightarrow X$ is a $K$-flip. Let $w = e_2 + e_3$. Show that $w = \frac12 (e_0 + v + e_2)$, so that $w$ lies in $\operatorname{Cone}(e_0, v, e_2)$ of $X^+$, and that $a(E_w, X^+) = \frac12$ and $a(E_w, X) = 1$. Check the difference with part 3 of Proposition 3.6.1. (Hint: the discrepancy of $E_w$ is $\varphi_K(w) - 1$. The flipped ray is that of $C^+$, with $b^R = \frac12 (-1, 0, 1, 2, -1)$ and $\sum_\rho b^R_\rho = \frac12$; the nonnegative expressions of $w$ in $\{e_0, v, e_2, e_3\}$ are $(0, 0, 1, 1) + t \cdot \frac12 (-1, -1, 1, 2)$ with $t \in [-1, 0]$, an interval of length $1$.)
 
 ### Lean
 
-- Status: not yet in Lean. The library has no fans of weighted projective spaces or of weighted blow-ups as named objects, and no computation of wall classes for them.
-- Fidelity: each step above is a step `MinimalModel.Toric.IsToricStep` on fans in the sense of `MinimalModel/Toric/Program.lean`, and the final contractions to a point are `MinimalModel.Toric.IsToricMoriFibreSpace` with the base the quasi-fan with one cone, all of $N_{\mathbb{R}}$. Checking these instances in Lean would need the support functions of the specific divisors, which are not formalized.
+- Status: not yet in Lean. The library has no fans of weighted projective spaces or of blow-ups of $\mathbb{P}^3$ as named objects, and no computation of wall classes for them. Its only named complete fans are those of $\mathbb{P}^1$ and $\mathbb{P}^2$, `MinimalModel.Toric.P1.fan` and `MinimalModel.Toric.P2.fan` in `MinimalModel/Toric/Examples.lean`, and of $\mathbb{F}_1$, `MinimalModel.Toric.BlowUpP2.fan` in `MinimalModel/Fidelity/ToricBlowUpPlane.lean`.
+- The local model of each step is in Lean. The wall relation of a wall curve is a `MinimalModel.Toric.Circuit`, with the sets `MinimalModel.Toric.Circuit.jPlus` and `MinimalModel.Toric.Circuit.jMinus` that decide the kind of the step, and the two sides of a flip are `MinimalModel.Toric.Circuit.fan` and the fan of `MinimalModel.Toric.Circuit.neg`, all in `MinimalModel/Toric/Flip.lean`. For a wall of a simplicial fan the circuit is `MinimalModel.Toric.Fan.WallData.circuit`, and `MinimalModel.Toric.Fan.WallData.degree_eq_sum` in `MinimalModel/Toric/FlipFan.lean` computes the degree of a divisor on the wall curve from it, as the computations above do. The file `MinimalModel/Fidelity/ToricMMPInstances.lean` checks the steps of random toric $K$-MMPs on threefolds in this way, one circuit per step, without building the whole fans.
+- Fidelity: each step above is a step `MinimalModel.Toric.IsToricStep` on fans in the sense of `MinimalModel/Toric/Program.lean`, and the final contractions to a point are `MinimalModel.Toric.IsToricMoriFibreSpace` with the base the quasi-fan with one cone, all of $N_{\mathbb{R}}$. Checking these instances in Lean would need the fans of this section as `Fan 3`, with their walls and the support functions of the specific divisors, which are not formalized.
 - No node of the map covers this section. The examples illustrate the node MMAWP4SA44 (toric-mmp) of Section 2.
 
 ### Notes and history
