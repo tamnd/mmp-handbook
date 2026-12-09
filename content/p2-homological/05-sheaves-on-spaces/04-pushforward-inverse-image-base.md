@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Direct image, inverse image, sheaves on a base and gluing
 
+This section answers the question: how do sheaves move along a continuous map, and how is a sheaf put together from its restrictions to an open set and to the closed complement? It starts with the origin of the affine line, where the direct image, the extension by zero and the inverse image to the point are computed for the sheaf of regular functions.
+
+### A worked example
+
+Let $X = \mathbb{A}^1$ over an algebraically closed field $k$, with the Zariski topology and the sheaf $\mathcal{O} = \mathcal{O}_X$. Let $Z = \{0\}$ with inclusion $i: Z \to X$, and $U = X \setminus \{0\}$ with inclusion $j: U \to X$. As in the worked example of Section 5.1, the nonempty open sets of $X$ are the complements of finite sets $F$, and $\mathcal{O}(X \setminus F) = k[t][1/h]$ with $h = \prod_{a \in F} (t - a)$, a subring of $k(t)$.
+
+*Direct image.* By Definition P2.5.27 below, $(j_* \mathcal{O}_U)(V) = \mathcal{O}(V \setminus \{0\})$. So $\Gamma(X, j_* \mathcal{O}_U) = \mathcal{O}(U) = k[t, t^{-1}]$. The stalk at $0$ is the union of the rings $k[t][1/(t h)]$ with $h(0) \neq 0$, which is all of $k(t)$: a rational function can be written $g/(t^n h)$ with $h(0) \neq 0$. So on the stalk at $0$ the unit $\mathcal{O} \to j_* j^{-1} \mathcal{O}$ is the inclusion $k[t]_{(t)} \subseteq k(t)$, which is not onto. Functions on $U$ may have poles at $0$.
+
+*Inverse image to the point.* By Exercise 2, $i^{-1} \mathcal{O}$ is the stalk $\mathcal{O}_{X,0} = k[t]_{(t)}$, as a sheaf on the point $Z$. It is not the field $k$ of functions on the point, which is the quotient $\mathcal{O}_{X,0}/(t)$. The inverse image keeps the whole local ring. The pullback of modules of Section 6.3 tensors with the functions on $Z$ and gives $k$.
+
+*Extension by zero.* By Proposition P2.5.32 below, the stalk of $j_! \mathcal{O}_U$ is $0$ at the origin and $\mathcal{O}_{X,x}$ at $x \neq 0$. Let $\sigma$ be a global section. Its germ at $0$ is $0$, so $\sigma$ has germ $0$ at every point of some open $W \ni 0$. Near a point $x \neq 0$, $\sigma$ is given by a regular function $s$ on an open $V \ni x$ inside $U$, and $s$ has germ $0$ on the nonempty open $V \cap W$. A regular function that vanishes on a nonempty open subset of the line is $0$, so the germ of $\sigma$ at $x$ is $0$. Hence $\Gamma(X, j_! \mathcal{O}_U) = 0$, although $\Gamma(U, \mathcal{O}_U) = k[t, t^{-1}]$.
+
+*The sequence of the two pieces.* Part 3 of Proposition P2.5.32 gives the exact sequence of sheaves
+$$0 \to j_! \mathcal{O}_U \to \mathcal{O} \to i_* (k[t]_{(t)}) \to 0,$$
+whose third term is the skyscraper sheaf $k[t]_{(t)}$ at the origin. On global sections it becomes $0 \to 0 \to k[t] \to k[t]_{(t)}$, the inclusion, which is not onto: $1/(t - 1)$ is a germ at $0$ that is not a polynomial. By the long exact sequence of Chapter 7, the quotient $k[t]_{(t)}/k[t]$ injects into $H^1(X, j_! \mathcal{O}_U)$.
+
 ### Statement
 
 Let $f: X \to Y$ be a continuous map. Sheaves are sheaves of abelian groups unless stated otherwise.
@@ -117,7 +133,7 @@ For uniqueness and part 2, let $\mathcal{G}$ be any sheaf on $X$. The same argum
 
 *Proof of the theorem on gluing.* First, $\varphi_{ii} = 1$ and the cocycle condition with $k = i$ give $\varphi_{ij} \varphi_{ji} = 1$, so $\varphi_{ji} = \varphi_{ij}^{-1}$. For an open $U \subseteq X$, let
 $$\mathcal{F}(U) = \Big\{ (s_i) \in \prod_i \mathcal{F}_i(U \cap U_i) : s_i|_{U \cap U_{ij}} = \varphi_{ij}(s_j|_{U \cap U_{ij}}) \text{ for all } i, j \Big\}.$$
-This is the kernel of a morphism between products of the sheaves $u_{i*} \mathcal{F}_i$, where $u_i: U_i \to X$ is the inclusion. Products and kernels of sheaves are sheaves (Section 5.3), so $\mathcal{F}$ is a sheaf.
+This is the kernel of the difference of two morphisms from the product of the sheaves $u_{i*} \mathcal{F}_i$ to the product of the sheaves $u_{ij*} (\mathcal{F}_i|_{U_{ij}})$, sending $(s_k)$ to $(s_i|_{U \cap U_{ij}})$ and to $(\varphi_{ij}(s_j|_{U \cap U_{ij}}))$, where $u_i: U_i \to X$ and $u_{ij}: U_{ij} \to X$ are the inclusions. Products and kernels of sheaves are sheaves (Section 5.3), so $\mathcal{F}$ is a sheaf.
 
 Define $\psi_i: \mathcal{F}|_{U_i} \to \mathcal{F}_i$ by $(s_k) \mapsto s_i$, for $U \subseteq U_i$. It is bijective. Given $t \in \mathcal{F}_i(U)$ with $U \subseteq U_i$, set $s_k = \varphi_{ki}(t|_{U \cap U_k})$. Then on $U \cap U_{kl}$, $\varphi_{kl}(s_l) = \varphi_{kl} \varphi_{li}(t) = \varphi_{ki}(t) = s_k$ by the cocycle condition, so $(s_k) \in \mathcal{F}(U)$, and $s_i = t$ since $\varphi_{ii} = 1$. Every $(s_k) \in \mathcal{F}(U)$ has this form with $t = s_i$, since $s_k = \varphi_{ki}(s_i)$ on $U \cap U_k = U \cap U_{ki}$. So $\psi_i$ is an isomorphism. By definition of $\mathcal{F}$, $\psi_i = \varphi_{ij} \psi_j$ on $U_{ij}$.
 
@@ -136,7 +152,7 @@ Uniqueness. Let $(\mathcal{F}', (\psi'_i))$ be a second solution. The isomorphis
 
 ### Lean
 
-Mathlib defines direct image and inverse image of presheaves and of sheaves (`TopCat.Presheaf.pushforward`, `TopCat.Presheaf.pullback`, `TopCat.Sheaf.pushforward`, `TopCat.Sheaf.pullback`), proves the adjunction (`TopCat.Sheaf.pullbackPushforwardAdjunction`) and computes stalks of the inverse image (`TopCat.Presheaf.stalkPullbackIso`). For a basis of the topology, `TopCat.Sheaf.restrictHomEquivHom` is part 2 of the theorem on sheaves on a base. The comparison lemma `CategoryTheory.Functor.IsDenseSubsite.sheafEquiv` gives an equivalence of sheaf categories for a dense subsite, which covers sheaves on a basis with the induced topology. Extension by zero, the exact sequence of part 3 and the gluing of sheaves are not in Lean as stated. The handbook adds no `MinimalModel` node here.
+Mathlib defines direct image and inverse image of presheaves and of sheaves (`TopCat.Presheaf.pushforward`, `TopCat.Presheaf.pullback`, `TopCat.Sheaf.pushforward`, `TopCat.Sheaf.pullback`), proves the adjunction (`TopCat.Sheaf.pullbackPushforwardAdjunction`) and computes stalks of the inverse image (`TopCat.Presheaf.stalkPullbackIso`). When $f(U)$ is open, `TopCat.Presheaf.pullbackObjObjOfImageOpen` identifies $(f^{-1} \mathcal{G})(U)$ with $\mathcal{G}(f(U))$, which gives $j^{-1} \mathcal{F} = \mathcal{F}|_U$ for an open inclusion. The map of stalks $(f_* \mathcal{F})_{f(x)} \to \mathcal{F}_x$, induced by the maps $\mathcal{F}(f^{-1}(V)) \to \mathcal{F}_x$ for the open sets $V \ni f(x)$, is `TopCat.Presheaf.stalkPushforward`. For a basis of the topology, `TopCat.Sheaf.restrictHomEquivHom` is part 2 of the theorem on sheaves on a base. The comparison lemma `CategoryTheory.Functor.IsDenseSubsite.sheafEquiv` gives an equivalence of sheaf categories for a dense subsite, which covers sheaves on a basis with the induced topology. Extension by zero, the exact sequence of part 3 and the gluing of sheaves are not in Lean as stated. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## Fibres and finiteness conditions on morphisms
 
+This section answers two questions: what the fibre of a morphism over a point is as a scheme, and which finiteness conditions a morphism can satisfy. The worked example computes all the fibres of one morphism and tests it against each condition.
+
+### A worked example
+
+Let $\pi \colon \widetilde{X} \to \mathbb{A}^2_k = \operatorname{Spec} k[a, b]$ be the blow-up of the worked example of Section 3.2, given by $a \mapsto x$, $b \mapsto xu$ on $X_1 = \operatorname{Spec} k[x, u]$ and by $a \mapsto yv$, $b \mapsto y$ on $X_2 = \operatorname{Spec} k[y, v]$. By part 1 of Proposition P3.3.20 the fibre over a point is covered by the fibres of the two charts, and Proposition P3.3.28 computes these from the rings.
+
+The fibre over the origin. On $X_1$ it is $\operatorname{Spec} k[x, u]/(x, xu) = \operatorname{Spec} k[u]$, and on $X_2$ it is $\operatorname{Spec} k[y, v]/(yv, y) = \operatorname{Spec} k[v]$. They are glued by $v = u^{-1}$, so the fibre is $\mathbb{P}^1_k$, the reduced curve $E$ of Section 3.2.
+
+The fibre over a closed point $(\alpha, \beta) \neq (0, 0)$, with $\alpha, \beta \in k$. On $X_1$ it is $\operatorname{Spec} k[x, u]/(x - \alpha, xu - \beta)$. If $\alpha \neq 0$ this is $\operatorname{Spec} k$, the point $x = \alpha$, $u = \beta/\alpha$. If $\alpha = 0$, then $x = 0$ forces $\beta = xu = 0$, so the ring is $0$ and the fibre on $X_1$ is empty. In the same way the fibre on $X_2$ is the point $y = \beta$, $v = \alpha/\beta$ if $\beta \neq 0$, and empty if $\beta = 0$. When $\alpha \beta \neq 0$ the two charts give the same point, since $v = \alpha/\beta = u^{-1}$. So the fibre is one reduced point $\operatorname{Spec} k$.
+
+The generic fibre. On $X_1$ it is $\operatorname{Spec}$ of $k[x, u]$ with the nonzero elements of $k[x, xu]$ inverted. This ring contains $x^{-1}$ and so $u = xu/x$, and it lies in $k(x, u)$, so it is $k(x, u) \cong k(a, b)$. The same holds on $X_2$, so the generic fibre is one point, $\operatorname{Spec} k(a, b)$.
+
+The finiteness conditions. The morphism $\pi$ is locally of finite type by Proposition P3.3.31, since $k[x, u]$ is generated over $k[a, b]$ by $u$ and $k[y, v]$ by $v$. It is quasi-compact, since $\widetilde{X}$ is covered by two Noetherian affine schemes, so its space is Noetherian, and every open subset of a Noetherian space is quasi-compact. So $\pi$ is of finite type. It is not affine: otherwise $\widetilde{X} = \pi^{-1}(\mathbb{A}^2_k)$ would be affine, its closed subscheme $E$ would be affine by Theorem P3.3.10, and $E \cong \mathbb{P}^1_k$ is not affine by Corollary P3.2.12. It is not finite, since a finite morphism has finite fibres (Exercise 4) and the fibre over the origin is a curve. This is the shape of the birational contractions of the program: morphisms of finite type whose fibres are points over a dense open set and have positive dimension over a smaller closed set.
+
 ### Statement
 
 **Definition P3.3.27 (fibre).** Let $f \colon X \to Y$ be a morphism and $y \in Y$. The *fibre* of $f$ over $y$ is the $\kappa(y)$-scheme $X_y = X \times_Y \operatorname{Spec} \kappa(y)$, where $\operatorname{Spec} \kappa(y) \to Y$ is the morphism with image $y$ given on an affine open $\operatorname{Spec} A \ni y$ by the ring map $A \to \kappa(y)$, as in Example P3.1.26. It does not depend on the choice of $\operatorname{Spec} A$, since the ring maps agree on basic open sets of both. If $Y$ is integral with generic point $\eta$, the fibre $X_\eta$ is the *generic fibre*.
@@ -110,10 +124,13 @@ Closed immersions. A closed immersion is affine by part 2 of Proposition P3.3.11
 5. (B) Show that a scheme of finite type over a Noetherian ring is Noetherian, using Proposition P3.2.23 and the Hilbert basis theorem.
 6. (B) Let $X \to S$ and $Y \to S$ be of finite type. Show that $X \times_S Y \to S$ is of finite type. Deduce that a product of two schemes of finite type over $k$ is of finite type over $k$.
 7. (C) Let $f \colon X \to Y$ be a morphism of schemes locally of finite type over a field $k$. Show that $f$ maps closed points to closed points. (Use P1.4.30: the residue fields of closed points are finite over $k$.) Give an example over a field that is not of finite type where this fails.
+8. (B) In the worked example, let $\mathfrak{p} = (b)$, the generic point of the line $V(b)$. Show that the fibre of $\pi$ over $\mathfrak{p}$ is one point with residue field $k(a)$. (On $X_1$ the ring is $k[x, u]/(xu)$ with the nonzero polynomials in $x$ inverted, which is $k(x)$. On $X_2$ the image $yv$ of $a$ is $0$ in $k[y, v]/(y)$, and it is inverted, so the ring is $0$.)
 
 ### Lean
 
-The scheme-theoretic fibre is `AlgebraicGeometry.Scheme.Hom.fiber`, with the homeomorphism onto the set-theoretic fibre `AlgebraicGeometry.Scheme.Hom.fiberHomeo`. The finiteness classes are `AlgebraicGeometry.QuasiCompact`, `AlgebraicGeometry.IsAffineHom`, `AlgebraicGeometry.IsFinite` and `AlgebraicGeometry.LocallyOfFiniteType`. Mathlib proves locality on the target in the general framework `AlgebraicGeometry.HasAffineProperty`, and locality on both sides for `LocallyOfFiniteType` through `HasRingHomProperty` with `RingHom.FiniteType`. The stability results are instances. The handbook adds no `MinimalModel` node here.
+The scheme-theoretic fibre is `AlgebraicGeometry.Scheme.Hom.fiber`, with the homeomorphism onto the set-theoretic fibre `AlgebraicGeometry.Scheme.Hom.fiberHomeo`. The finiteness classes are `AlgebraicGeometry.QuasiCompact`, `AlgebraicGeometry.IsAffineHom`, `AlgebraicGeometry.IsFinite` and `AlgebraicGeometry.LocallyOfFiniteType`. Mathlib proves locality on the target in the general framework `AlgebraicGeometry.HasAffineProperty`, and locality on both sides for `LocallyOfFiniteType` through `HasRingHomProperty` with `RingHom.FiniteType`. The stability results are instances. The affine case of Proposition P3.3.28 is `AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso`, which identifies the fibre of $\operatorname{Spec} S \to \operatorname{Spec} R$ over $\mathfrak{p}$ with $\operatorname{Spec}(\kappa(\mathfrak{p}) \otimes_R S)$, the ring $B_\mathfrak{p}/\mathfrak{p} B_\mathfrak{p}$ of the proposition. Exercise 7 is `AlgebraicGeometry.Scheme.Hom.closedPoints_subset_preimage_closedPoints`, for a morphism locally of finite type to a Jacobson scheme, such as a scheme locally of finite type over a field.
+
+In mmp-lean a variety is the class `MinimalModel.IsVariety` (Statements/Basic.lean): an integral scheme with a separated structure morphism that is `LocallyOfFiniteType`, and a quasi-compact space. Fibres enter the statement of boundedness: `MinimalModel.BAB` (Statements/Boundedness.lean) asks that every variety of the family be isomorphic to a fibre `(π i).fiber t` of one of finitely many morphisms over a closed point `t`. Over the spectrum of a field the fibre over the point is the whole scheme: `MinimalModel.isIso_fiberι_of_field` and `MinimalModel.exists_iso_fiber_of_field` (Fidelity/BoundednessModels.lean).
 
 ### Notes and history
 

@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Projective space is proper, and the valuative criteria
 
+This section answers two questions: why projective space is proper, and how properness can be tested with curves. The answer to the second is the valuative criterion, Theorem P3.4.32: a proper morphism is one along which every punctured arc has exactly one limit.
+
+### A worked example
+
+Let $k$ be a field, $R = k[t]_{(t)}$ and $K = k(t)$, and let $\pi \colon \tilde X \to \mathbb{A}^2_k = \operatorname{Spec} k[a, b]$ be the blow-up of the plane at the origin, with charts $X_1 = \operatorname{Spec} k[x, u]$ and $X_2 = \operatorname{Spec} k[y, v]$ and $\pi(x, u) = (x, xu)$, $\pi(y, v) = (yv, y)$. We compute the lifts in valuative diagrams for $\pi$ given by arcs through the origin.
+
+An arc is a $k$-algebra map $k[a, b] \to R$, that is a morphism $\beta \colon \operatorname{Spec} R \to \mathbb{A}^2_k$, and we take arcs with $a \mapsto \alpha(t)$, $b \mapsto \beta(t)$, both nonzero and vanishing at $t = 0$. The generic point of $\operatorname{Spec} R$ goes to a point off the origin, where $\pi$ is an isomorphism, so the arc lifts in a unique way over $K$. A lift $h \colon \operatorname{Spec} R \to \tilde X$ sends the closed point into $X_1$ or $X_2$, and then all of $\operatorname{Spec} R$ into the same chart, since every open set that contains the closed point of $\operatorname{Spec} R$ is all of $\operatorname{Spec} R$. A lift into $X_1$ is a map $k[x, u] \to R$ with $x \mapsto \alpha$ and $u \mapsto \beta/\alpha$, and it exists exactly when $\beta/\alpha \in R$. A lift into $X_2$ exists exactly when $\alpha/\beta \in R$.
+
+1. The line $\alpha = t$, $\beta = \lambda t$ with $\lambda \in k^\times$. Here $u = \lambda \in R$, and the lift has the limit $x = 0$, $u = \lambda$ at $t = 0$: the point of $E$ that is the direction of the line.
+2. The cusp $\alpha = t^2$, $\beta = t^3$. Here $u = t \in R$, and the limit is $x = 0$, $u = 0$: the tangent direction $b = 0$ of the cusp.
+3. The arc $\alpha = t^3$, $\beta = t^2$. Here $u = t^{-1} \notin R$, so there is no lift into $X_1$, but $v = \alpha/\beta = t \in R$ and $y = t^2$, so the limit is $y = 0$, $v = 0$ in $X_2$: the direction $a = 0$.
+
+In each case there is exactly one lift, as Theorem P3.4.32 requires of the proper morphism $\pi$ (worked example of Section 4.3): the limit exists, and it is unique since $\pi$ is separated. The limit records the tangent direction of the arc, and this is why the blow-up separates the curves through the origin by their directions. For the morphism $\mathbb{A}^2_k \setminus \{0\} \to \mathbb{A}^2_k$, which is not proper, the same arcs have no lift at all.
+
+In the toric language of Volume 3, the arc $(t^p, t^q)$ is the one-parameter subgroup $\lambda_w$ of the torus for the lattice point $w = (p, q)$. Its limit lies in the chart of a cone that contains $w$: $X_1$ for the cone $\operatorname{cone}(e_1 + e_2, e_2)$, where $q \geq p$, and $X_2$ for $\operatorname{cone}(e_1, e_1 + e_2)$, where $p \geq q$.
+
 ### Statement
 
 For a ring $A$ and a homogeneous polynomial $F \in A[x_0, \dots, x_n]$ of degree $d$, write $V(F) \subseteq \mathbb{P}^n_A$ for the closed set whose intersection with each chart $U_i$ is $V(F/x_i^d)$, as in Example P3.2.16. For a set $S$ of homogeneous polynomials, $V(S) = \bigcap_{F \in S} V(F)$.
@@ -93,10 +109,13 @@ Part 3 is not proved here. See the Lean line and the notes. $\square$
 5. (B) Let $f \colon \mathbb{A}^1_k \setminus \{0\} \to \mathbb{A}^1_k$ be the inclusion. Find a valuative diagram for $f$ with no lift.
 6. (B) Let $X$ be projective over $k$ and $Y$ a separated $k$-scheme of finite type. Show that the graph of a morphism $X \to Y$ is closed in $X \times_k Y$ and that the projection $X \times_k Y \to Y$ is closed.
 7. (C) Let $C$ be a smooth projective curve over an algebraically closed field $k$, let $c \in C$ be a closed point, and let $\varphi \colon C \setminus \{c\} \to \mathbb{P}^n_k$ be a morphism. Using that $\mathcal{O}_{C, c}$ is a discrete valuation ring with fraction field the function field of $C$, and Theorem P3.4.32, show that $\varphi$ extends to a morphism $C \to \mathbb{P}^n_k$ near $c$. (Compare P0 Ch. 5, where the same statement is proved for curves in the classical language.)
+8. (B) In the worked example, let $p, q \geq 1$, let $c \in k^\times$, and take the arc $a \mapsto t^p$, $b \mapsto c t^q$. Show that the limit of its lift is the point $u = 0$ of $E$ if $q > p$, the point $u = c$ if $q = p$, and the point $v = 0$ if $q < p$.
 
 ### Lean
 
-Mathlib proves the valuative criteria in both directions, without Noetherian hypotheses, in `Mathlib/AlgebraicGeometry/ValuativeCriterion.lean`: `AlgebraicGeometry.IsSeparated.eq_valuativeCriterion`, `AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion` and `AlgebraicGeometry.IsProper.eq_valuativeCriterion`, with the diagrams `AlgebraicGeometry.ValuativeCommSq`. The properness of $\operatorname{Proj}$ of a finitely generated graded ring over its degree zero part is an instance for `AlgebraicGeometry.Proj.toSpecZero`, proved with the valuative criterion. Mathlib has no $\mathbb{P}^n$ glued from charts, so Theorem P3.4.28 as stated and Definition P3.4.29 are not in Lean as stated. The handbook adds no `MinimalModel` node here.
+Mathlib proves the valuative criteria in both directions, without Noetherian hypotheses, in `Mathlib/AlgebraicGeometry/ValuativeCriterion.lean`: `AlgebraicGeometry.IsSeparated.eq_valuativeCriterion`, `AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion` and `AlgebraicGeometry.IsProper.eq_valuativeCriterion`, with the diagrams `AlgebraicGeometry.ValuativeCommSq`. The properness of $\operatorname{Proj}$ of a finitely generated graded ring over its degree zero part is an instance for `AlgebraicGeometry.Proj.toSpecZero`, proved with the valuative criterion. Mathlib has no $\mathbb{P}^n$ glued from charts, so Theorem P3.4.28 as stated and Definition P3.4.29 are not in Lean as stated. The existence part of the valuative criterion over a general base gives the centres of valuations: `AlgebraicGeometry.Scheme.exists_specializes_valuation_le_one` (ForMathlib/ValuativeCentre.lean, in mmp-lean) finds, for a morphism to $\operatorname{Spec} R$ with the existence part and a valuation on a residue field, a specialization on which the valuation is at most one. mmp-lean uses it in `MinimalModel.Toric.Fan.exists_isPlaceCentre_of_universallyClosed` (Toric/Places.lean): every place of a curve on a universally closed normal variety has a centre.
+
+The toric form of the worked example is in Toric/Complete.lean, over $R = k[[t]]$ and $K = k((t))$. The one-parameter subgroup $\lambda_w(t)$ is `MinimalModel.Toric.oneParamHom` on the charts and the point `MinimalModel.Toric.Fan.oneParamPoint` of the toric variety. If $w$ lies in no cone of the fan, `MinimalModel.Toric.Fan.not_exists_lift` proves that $\lambda_w(t)$ has no limit, and with the valuative criterion this gives `MinimalModel.Toric.Fan.isComplete_of_universallyClosed`: a toric variety universally closed over $k$ has a complete fan. In the other direction, `MinimalModel.Toric.Fan.IsProjectiveFan.isProper_toricVarietyHom` (Toric/ProjIso.lean) proves that the toric variety of a projective fan is proper over $k$, through its identification with a $\operatorname{Proj}$.
 
 ### Notes and history
 

@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## The Hilbert polynomial in flat families
 
+Which number attached to a closed subscheme of projective space stays the same in a flat family, and how does it detect a family that is not flat? This section shows that the Hilbert polynomial is that number. The example shows that the Hilbert function itself can change in a flat family, while its polynomial cannot.
+
+### A worked example
+
+Let $R = k[t]_{(t)}$, $S = R[x, y, z]$, and let $X \subseteq \mathbb{P}^2_R$ be the union of the three sections $p_1 = [1 : 0 : 0]$, $p_2 = [0 : 1 : 0]$ and $p_3 = [1 : 1 : t]$, with the ideal
+$$
+I = (y, z) \cap (x, z) \cap (y - x, z - tx).
+$$
+Each of the three ideals is prime, with quotient $R[x]$, $R[y]$ or $R[x]$, contains no power of the irrelevant ideal, and does not contain $t$. So $I$ is saturated, $t$ is a nonzerodivisor on $S/I$, and $X$ is flat over $R$ by part 2 of Theorem P3.13.14. The generic fibre is three points of $\mathbb{P}^2_K$ that do not lie on a line, since the matrix with rows $p_1, p_2, p_3$ has determinant $t \neq 0$ in $K$. The three points stay distinct at $t = 0$, and the special fibre is the three reduced points $[1 : 0 : 0]$, $[0 : 1 : 0]$ and $[1 : 1 : 0]$ on the line $z = 0$. Both fibres have Hilbert polynomial $3$, by Example P3.13.19 and part 4 of Lemma P3.13.13.
+
+The Hilbert functions are different. A linear form $ax + by + cz$ vanishes at the three points over $K$ if and only if $a = 0$, $b = 0$ and $a + b + ct = 0$, so only $0$ does, and $h_{X_K}(1) = 3$. Over $\kappa$ the form $z$ vanishes at the three points, and $h_{X_\kappa}(1) = 2$. For $m \geq 2$ both values are $3$: the forms $x^{m-1}(x - y)$, $y^{m-1}(y - x)$ and $x^{m-1}y$ take the values $(1, 0, 0)$, $(0, 1, 0)$ and $(0, 0, 1)$ at the three points of either fibre. So the Hilbert functions are $1, 3, 3, 3, \dots$ and $1, 2, 3, 3, \dots$.
+
+The proof of part 3 of Theorem P3.13.14 sees this as follows. The same computation over $R$ gives $I_1 = 0$, so $M_1 = (S/I)_1$ is free of rank $3$ and $M_1/tM_1 = \kappa^3$. This is the degree $1$ part of $\kappa[x, y, z]/I\kappa[x, y, z]$, and not of the coordinate ring of $X_\kappa$: the form $z$ lies in the ideal of $X_\kappa$, but not in the image of $I$. In degree $2$ the forms $x(z - ty)$, $y(z - tx)$ and $z(z - tx)$ lie in $I$, and they reduce to $xz$, $yz$ and $z^2$, which span the forms of degree $2$ that vanish at the three collinear points. So the image of $I$ and the ideal of $X_\kappa$ agree from degree $2$ on. This is why Theorem P3.13.14 compares Hilbert polynomials and not Hilbert functions, and why part 1 of Lemma P3.13.13 is needed.
+
 ### Statement
 
 Let $k$ be a field, $S = k[x_0, \dots, x_n]$ with $n \geq 1$, and $X \subseteq \mathbb{P}^n_k$ a closed subscheme. By part 2 of Corollary P3.6.15, $X = \operatorname{Proj} S/I_X$ for a unique saturated homogeneous ideal $I_X = \Gamma_*(\mathcal{I}_X)$, the *ideal of $X$*.
@@ -38,7 +52,7 @@ For a ring $A$ and a closed subscheme $X \subseteq \mathbb{P}^n_A$, the fibre ov
 3. Let $N = I'/I$, a finitely generated graded $S$-module, and let $Q$ be the Hilbert polynomial of the graded $\kappa[x_0, \dots, x_n]$-module $N/tN$. Then $P_{X_\kappa} = P_{X_K} + Q$. In particular $P_{X_\kappa}(m) \geq P_{X_K}(m)$ for all large $m$.
 4. $X$ is flat over $R$ if and only if $P_{X_\kappa} = P_{X_K}$.
 
-Lean: not in Lean as stated.
+Lean: not in Lean as stated. Mathlib `IsDedekindDomain.flat_iff_torsion_eq_bot`, applied to the discrete valuation ring $R$, is the step of the proof of part 2 that an $R$-module is flat if and only if $t$ is a nonzerodivisor on it (proved in Mathlib).
 
 **Lemma P3.13.15 (specializations come from discrete valuation rings).** Let $Y$ be a scheme locally of finite type over a field $k$, and let $y, y' \in Y$ with $y \in \overline{\{y'\}}$ and $y \neq y'$. There are points $y' = y_0, y_1, \dots, y_r = y$ and, for each $i$, a discrete valuation ring $R_i$ and a morphism $\operatorname{Spec} R_i \to Y$ that maps the generic point to $y_{i - 1}$ and the closed point to $y_i$.
 
@@ -120,10 +134,11 @@ For a polynomial $P$ let $Y_P = \{y : P_y = P\}$. Each $Y_P$ is open. Let $y \in
 4. (B) Let $Y$ be connected and locally of finite type over $k$, and $X \subseteq \mathbb{P}^n_Y$ closed and flat over $Y$. Show that if one fibre of $X$ is empty, then $X = \emptyset$. Show by an example that flatness is needed.
 5. (B) Let $\operatorname{char} k \neq 2$. Over $R = k[t]$, find the flat limit in $\mathbb{A}^2$ of the three collinear points $(0, 0)$, $(t, 0)$, $(2t, 0)$, and show that it is $V(y, x^3)$. Compare with Exercise 4 of Section 13.1: both limits have length $3$, but one lies on a smooth curve and the other does not.
 6. (C) Let $X \subseteq \mathbb{P}^3_{k[a]}$ be the flat closure of the projective closure of the twisted cubics of Exercise 6 of Section 13.1, with coordinates $x, y, z, w$. Using Theorem P3.13.16, show that its special fibre has Hilbert polynomial $3m + 1$. Show that the ideal $I_0 = (xz, yz, z^2, y^2 w - x^2(x + w))$ has $\dim (S/I_0)_m = 3m + 1$ for $m \geq 1$, and that $\operatorname{Proj} S/I_0$ is a plane nodal cubic, with Hilbert polynomial $3m$, together with an embedded point at $[0 : 0 : 0 : 1]$.
+7. (A) Let $k$ be infinite. Compute the Hilbert function of the four points $[1 : 0 : 0]$, $[0 : 1 : 0]$, $[0 : 0 : 1]$, $[1 : 1 : 1]$ of $\mathbb{P}^2_k$ and of four distinct points on the line $z = 0$. Show that the first is $1, 3, 4, 4, \dots$ and the second is $1, 2, 3, 4, 4, \dots$, so that both Hilbert polynomials are $4$.
 
 ### Lean
 
-Mathlib has the polynomial `Polynomial.hilbertPoly` attached to a rational power series, but not the Hilbert polynomial of a closed subscheme of projective space, nor flatness of a projective family. None of the statements of this section is in Lean as stated. The handbook adds no `MinimalModel` node here.
+Mathlib has the polynomial `Polynomial.hilbertPoly` attached to a rational power series, but not the Hilbert polynomial of a closed subscheme of projective space, nor flatness of a projective family. None of the statements of this section is in Lean as stated. Mathlib `IsDedekindDomain.flat_iff_torsion_eq_bot` is the module statement behind part 2 of Theorem P3.13.14. The names were checked at Mathlib 56a0058. mmp-lean does not use Hilbert polynomials. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## The universal property and strict transforms
 
+Which morphisms factor through a blow-up, and what happens to a subvariety when the ambient space is blown up? This section proves that a morphism factors exactly when it makes the ideal invertible, and it defines the strict transform. The example follows a parabola and its tangent line through two blow-ups.
+
+### A worked example
+
+Let $k$ be a field, $X = \mathbb{A}^2_k$, $Z$ the origin, and use the charts of the worked example of Section 11.1: $\operatorname{Spec} k[x, y']$ with $y = x y'$, and $\operatorname{Spec} k[y, x']$ with $x = y x'$. Let $Y = V(y - x^2)$ be a parabola and $L = V(y)$ its tangent line at the origin.
+
+Total and strict transforms. On the first chart, $y - x^2$ pulls back to $x y' - x^2 = x (y' - x)$, so the total transform of $Y$ is $V(x) \cup V(y' - x)$, the exceptional line and one more curve. The function $y$ pulls back to $x y'$, so the total transform of $L$ is $V(x) \cup V(y')$. On the second chart, $y - x^2$ pulls back to $y (1 - y x'^2)$, and $V(1 - y x'^2)$ does not meet $E = V(y)$. So the strict transforms are $\tilde Y = V(y' - x)$ and $\tilde L = V(y')$, both in the first chart, and as sets $\pi^{-1}(Y) = \tilde Y \cup E$, as Proposition P3.11.12 says.
+
+The strict transform as a blow-up. By Definition P3.11.11, $\tilde Y = \operatorname{Bl}_{Z \cap Y} Y$. The parabola is $Y \cong \operatorname{Spec} k[x]$, with $y = x^2$, and the ideal of $Z \cap Y$ is $(x, x^2) = (x)$, which is invertible. By part 5 of Theorem P3.11.3, $\tilde Y \to Y$ is an isomorphism. Indeed $\tilde Y = V(y' - x) \cong \operatorname{Spec} k[x]$, and $\pi(x, x) = (x, x^2)$. The lift of Example P3.11.16 is this isomorphism: $s \mapsto (x, y') = (s, s)$.
+
+The intersections. Before the blow-up,
+$$
+\mathcal{O}(Y \cap L) = k[x, y]/(y - x^2, y) = k[x]/(x^2),
+$$
+of length $2$: the parabola is tangent to $L$. After it, $\tilde Y \cap \tilde L = V(y' - x, y')$, with ring $k[x, y']/(y' - x, y') = k$, of length $1$, at the point $y' = 0$ of $E$, the direction of $L$. Both curves pass through this point of $E$, because they have the same tangent line. Blow up this point again, with the chart $y' = x y''$: then $\tilde Y$ becomes $V(y'' - 1)$ and $\tilde L$ becomes $V(y'')$, which are disjoint. Two blow-ups separate the parabola from its tangent line, and the length $2$ of the contact counts them.
+
 ### Statement
 
 Let $X$ be a Noetherian scheme, $Z \subseteq X$ a closed subscheme with ideal sheaf $\mathcal{I}$, and $\pi \colon \operatorname{Bl}_Z X \to X$ the blow-up. For a morphism $f \colon T \to X$, $\mathcal{I} \mathcal{O}_T$ is the image of $f^* \mathcal{I} \to \mathcal{O}_T$, the ideal sheaf of $f^{-1}(Z) = Z \times_X T$.
@@ -86,10 +102,11 @@ The ideal sheaf of $g^{-1}(E)$ is $(\mathcal{I} \mathcal{O}_{\operatorname{Bl}})
 5. (B) Show that the blow-up of $\mathbb{A}^2_k$ along the ideal $(x^2, xy) = (x)(x, y)$ is isomorphic over $\mathbb{A}^2_k$ to $\operatorname{Bl}_0 \mathbb{A}^2_k$, using part 4 of Corollary P3.11.10, and also by computing the charts.
 6. (B) Let $X$ be a Noetherian scheme and $Z_1, Z_2$ closed subschemes. Show that the blow-up of $\operatorname{Bl}_{Z_1} X$ along the preimage of $Z_2$ and the blow-up of $\operatorname{Bl}_{Z_2} X$ along the preimage of $Z_1$ are both isomorphic over $X$ to the blow-up along the ideal $\mathcal{I}_1 \mathcal{I}_2$.
 7. (C) Let $A \to A'$ be a flat ring map and $I \subseteq A$ an ideal. Show that $I^d \otimes_A A' \cong (I A')^d$, that $R(I) \otimes_A A' \cong R(I A')$, and that $\operatorname{Bl}_{V(IA')} \operatorname{Spec} A' \cong \operatorname{Bl}_{V(I)} \operatorname{Spec} A \times_A \operatorname{Spec} A'$. Find an example with $A \to A'$ not flat where the two sides differ.
+8. (B) Let $Y = V(y - x^3)$ and $L = V(y)$ in $\mathbb{A}^2_k$. Show that $Y \cap L$ has length $3$ at the origin, that after one blow-up of the origin $\tilde Y \cap \tilde L$ is one point of $E$ of length $2$, and that three blow-ups, each at the point where the strict transforms meet, are needed to separate $Y$ from $L$. Compare with the worked example.
 
 ### Lean
 
-The ideal sheaf of a preimage is `AlgebraicGeometry.Scheme.IdealSheafData.comap`, defined from the fibre product with the closed subscheme, and the closed subscheme of an ideal sheaf is `AlgebraicGeometry.Scheme.IdealSheafData.subscheme`. The blow-up, its universal property and strict transforms are not in Lean as stated. The handbook adds no `MinimalModel` node here.
+The ideal sheaf of a preimage is `AlgebraicGeometry.Scheme.IdealSheafData.comap`, defined from the fibre product with the closed subscheme, and the closed subscheme of an ideal sheaf is `AlgebraicGeometry.Scheme.IdealSheafData.subscheme`. The blow-up, its universal property and strict transforms are not in Lean as stated. For the blow-up of $\mathbb{P}^2_k$ at a point, mmp-lean has the morphism $\pi$ as `MinimalModel.blowDown` in `MinimalModel/Fidelity/BlowDown.lean`, glued from its charts, and `MinimalModel.blowUpChart_comp_blowDown` says that on each chart it is a polynomial map of planes: on the two charts that meet $E$ these are $(T_0, T_1) \mapsto (T_0 T_1, T_0)$ and $(T_0, T_1) \mapsto (T_0, T_0 T_1)$, the map $(x, y') \mapsto (x, x y')$ of the worked example in other coordinates. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
