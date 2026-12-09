@@ -12,6 +12,30 @@ reviewed_by: []
 ---
 ## Discrepancies of toric divisors
 
+The minimal model program sorts singularities by the discrepancies of the divisors over them. This section answers the question: how do the vectors $m_\sigma$ of the canonical divisor give the discrepancies of toric divisors, and how do they decide whether $X_\Sigma$ is canonical or terminal?
+
+### A worked example
+
+Let $\sigma = \operatorname{Cone}(e_2, 5e_1 - 2e_2)$, the cone of $\frac15(1,2)$. The Cartier data of $K$ solves $\langle m, e_2 \rangle = 1$ and $\langle m, 5e_1 - 2e_2 \rangle = 1$, so $m = (c, 1)$ with $5c - 2 = 1$, and
+
+$$m_\sigma = \bigl(\tfrac35, 1\bigr), \qquad \psi_K(x, y) = \tfrac35 x + y \text{ on } \sigma.$$
+
+The index of $K$ is $5$. A point $\lambda_1 e_2 + \lambda_2 (5e_1 - 2e_2) = (5\lambda_2, \lambda_1 - 2\lambda_2)$ of the half-open box is a lattice point when $\lambda_2 = \frac{k}{5}$ and $\lambda_1 \equiv \frac{2k}{5} \pmod 1$, which gives $(1, 0)$, $(2, 0)$, $(3, -1)$ and $(4, -1)$ for $k = 1, 2, 3, 4$. The lattice points on the bounded edges of the convex hull of $\sigma \cap N \setminus \{0\}$ (Proposition 3.1.30) are
+
+$$(0, 1), \quad (1, 0), \quad (3, -1), \quad (5, -2),$$
+
+since $(1,0)$, $(3,-1)$ and $(5,-2)$ lie on one line, with steps $(2,-1)$. Consecutive pairs have determinant $-1$, so the minimal resolution adds the two rays $v_1 = (1, 0)$ and $v_2 = (3, -1)$. Definition 3.3.33 gives
+
+$$a(v_1) = \tfrac35 - 1 = -\tfrac25, \qquad a(v_2) = \tfrac95 - 1 = -\tfrac15.$$
+
+Proposition 3.3.35 gives the same: $v_1 = \frac25 e_2 + \frac15 (5e_1 - 2e_2)$, with $\frac25 + \frac15 = \frac35$, and $v_2 = \frac15 e_2 + \frac35 (5e_1 - 2e_2)$, with $\frac15 + \frac35 = \frac45$.
+
+Now check by intersection numbers. The relations $(0,1) + (3,-1) = 3 v_1$ and $v_1 + (5,-2) = 2 v_2$ give $E_1^2 = -3$ and $E_2^2 = -2$, with $E_1 \cdot E_2 = 1$. By adjunction $K' \cdot E_1 = -2 + 3 = 1$ and $K' \cdot E_2 = 0$, where $K' = f^* K + a_1 E_1 + a_2 E_2$ and $f^* K \cdot E_i = 0$. So
+
+$$-3 a_1 + a_2 = 1, \qquad a_1 - 2 a_2 = 0,$$
+
+and $a_2 = -\frac15$, $a_1 = -\frac25$, as above. Both discrepancies lie in $(-1, 0)$. So $U_\sigma$ is klt, and it is not canonical, since the lattice point $v_1$ has $\psi_K(v_1) = \frac35 < 1$. This agrees with Exercise 2: $2 \not\equiv -1 \pmod 5$.
+
 ### Statement
 
 Let $\Sigma$ be a fan with $K_{X_\Sigma}$ $\mathbb{Q}$-Cartier, and let $m_\sigma \in M_{\mathbb{Q}}$ be the data of Corollary 3.3.27, with $\langle m_\sigma, u_\rho \rangle = 1$ for $\rho \in \sigma(1)$. Write $\psi_K$ for the function on $|\Sigma|$ that is $\langle m_\sigma, \cdot \rangle$ on each cone $\sigma$. It is well defined, since $m_\sigma$ and $m_{\sigma'}$ take the same values on the rays of $\sigma \cap \sigma'$ and so on all of $\sigma \cap \sigma'$.
@@ -26,11 +50,11 @@ $$K_{X_{\Sigma'}} = f^* K_{X_\Sigma} + \sum_{\rho' \in \Sigma'(1) \setminus \Sig
 
 So the discrepancy $a(D_{\rho'}, X_\Sigma)$ in the sense of Kollár-Mori, Chapter 2, of the exceptional divisor $D_{\rho'}$ is $a(u_{\rho'}) = \langle m_\sigma, u_{\rho'} \rangle - 1$.
 
-Lean: not yet in Lean.
+Lean: the last sentence is in Lean in the language of valuations, without refinements or toric morphisms. For a primitive $u$, `MinimalModel.Toric.Fan.monomialValuation` (in `MinimalModel/Toric/MonomialValuation.lean`) is the valuation $v_u$ of the divisor $D_u$, and `MinimalModel.Toric.Fan.logDiscrepancyIs_monomialValuation` (in `MinimalModel/Toric/MonomialDiscrepancy.lean`) says that its log discrepancy is $\langle m_\sigma, u \rangle = a(u) + 1$, when $u$ is in the relative interior of $\sigma$. The refinement $\Sigma'$ is `MinimalModel.Toric.Fan.Refines` (in `MinimalModel/Toric/Program.lean`). The formula for $K_{X_{\Sigma'}}$ is not yet in Lean.
 
 **Proposition 3.3.35 (discrepancies on a simplicial cone).** Let $\sigma = \operatorname{Cone}(u_1, \dots, u_d)$ be simplicial and $v = \sum_i \lambda_i u_i$ with all $\lambda_i \ge 0$. Then $\langle m_\sigma, v \rangle = \sum_i \lambda_i$, and $a(v) = \lambda_1 + \dots + \lambda_d - 1$.
 
-Lean: not yet in Lean.
+Lean: not yet in Lean as a statement. For a smooth cone with rays $e_1, \dots, e_d$ and $\Delta = 0$, `MinimalModel.Toric.Fan.mld_le_monomialValuation` (in `MinimalModel/Toric/MonomialDiscrepancy.lean`) gives the bound $u_1 + \dots + u_d$, which is this sum.
 
 **Theorem 3.3.36 (canonical and terminal toric singularities).** Let $K_{X_\Sigma}$ be $\mathbb{Q}$-Cartier. Then:
 
@@ -38,7 +62,7 @@ Lean: not yet in Lean.
 2. $X_\Sigma$ is canonical if and only if $\langle m_\sigma, v \rangle \ge 1$ for every $\sigma \in \Sigma$ and every $v \in \sigma \cap N$, $v \neq 0$.
 3. $X_\Sigma$ is terminal if and only if $\langle m_\sigma, v \rangle > 1$ for every $\sigma \in \Sigma$ and every $v \in \sigma \cap N$ other than $0$ and the minimal generators $u_\rho$, $\rho \in \sigma(1)$.
 
-Lean: not yet in Lean.
+Lean: the classes are `MinimalModel.IsKlt`, `MinimalModel.IsCanonical` and `MinimalModel.IsTerminal` (in `MinimalModel/Statements/Basic.lean`). The toric side of the criteria is `MinimalModel.Toric.Fan.mld_le_monomialValuation`: for $\Delta = 0$, the minimal log discrepancy at the point $x_\sigma$ is at most $\langle m_\sigma, u \rangle$ for every primitive $u$ in the relative interior of $\sigma$. The theorem itself is not yet in Lean.
 
 This theorem is cited from Reid (1983) and Cox-Little-Schenck, Chapter 11. Later chapters of this volume return to it. The point is that a smooth refinement is a log resolution whose exceptional divisors are all toric, so the toric discrepancies $a(v)$ already decide the class of the singularity. In words: for canonical, the set $\{v \in |\Sigma| : \psi_K(v) < 1\}$ contains no lattice point other than $0$; for terminal, the set $\{\psi_K \le 1\}$ contains no lattice points other than $0$ and the $u_\rho$.
 
@@ -89,11 +113,15 @@ If $\rho' \in \Sigma(1)$, then $u_{\rho'}$ is a minimal generator of a ray of $\
 3. (B) Show that a 2-dimensional toric singularity is terminal only if it is smooth. (Hint: if $\sigma = \operatorname{Cone}(u_1, u_2)$ is not smooth, there is a lattice point $v = \lambda_1 u_1 + \lambda_2 u_2$ with $0 \le \lambda_i < 1$ and $v \neq 0$. Then $u_1 + u_2 - v$ is also one, and one of the two has $\lambda_1 + \lambda_2 \le 1$.)
 4. (B) Let $P \subset \mathbb{R}^2$ be a lattice polygon and $\sigma \subset \mathbb{R}^3$ the cone over $P \times \{1\}$. Show that $U_\sigma$ is Gorenstein and canonical, and that it is terminal if and only if the only lattice points of $P$ are its vertices.
 5. (C) Use Exercise 4 and the fact that a convex lattice pentagon has an interior lattice point to show that, up to $\mathrm{GL}_3(\mathbb{Z})$, the only Gorenstein terminal affine toric 3-folds $U_\sigma$ with $\dim \sigma = 3$ are $\mathbb{A}^3$ and the cone over a square. (Use Pick's formula for the case of four vertices.)
+6. (A) Let $\sigma = \operatorname{Cone}(e_2, 3e_1 - 2e_2)$, the cone of $uw = v^3$ of Section 1.2, with $m_\sigma = (1, 1)$ (Exercise 6 of Section 3.4). Its minimal resolution adds the rays $(1, 0)$ and $(2, -1)$ (Section 1.4). Show that both have discrepancy $0$, so that the resolution is crepant and $U_\sigma$ is canonical but not terminal. Check the answer with Exercise 2. (Hint: $\psi_K(x, y) = x + y$, and $q = 2 \equiv -1 \pmod 3$.)
+7. (B) Let $u$ be a primitive lattice point in the interior of a full-dimensional cone $\sigma$, and let $v_u$ be its valuation, with centre the fixed point $x_\sigma$. Its log discrepancy is $\langle m_\sigma, u \rangle$, so $\operatorname{mld}(x_\sigma) \le \min_u \langle m_\sigma, u \rangle$. Compute this minimum for $\sigma = \operatorname{Cone}(e_1, \dots, e_n)$ in $N = \mathbb{Z}^n$, and for the cone of $\frac12(1,1,1)$ of Example 3.3.24. (Answer: $n$, at $u = (1, \dots, 1)$, since an interior lattice point has all $u_i \ge 1$; and $\frac32$, at $u = \frac12(1,1,1)$, since the other interior points of $N$ are $\frac12(1,1,1) + w$ with $w \in \mathbb{Z}^3_{\ge 0}$, $w \neq 0$, and the points of $\mathbb{Z}^3$ with all coordinates at least $1$. Both bounds are the true values of the mld.)
 
 ### Lean
 
-- Status: not yet in Lean. The Lean library has the toric canonical divisor on a fan (`MinimalModel.Toric.Fan.canonical`), its real form (`MinimalModel.Toric.Fan.canonicalReal`), and the rational Cartier data of Theorem 3.3.20 (`MinimalModel.Toric.Fan.isQCartier_iff`), which gives the vectors $m_\sigma$ when $K$ is $\mathbb{Q}$-Cartier. It has no refinements, no toric morphisms and no discrepancies yet.
-- Fidelity: in Lean the vectors $m_\sigma$ appear as rational vectors in $\mathbb{Q}^n$ for each cone, with the sign convention $\langle m_\sigma, u_\rho \rangle = -a_\rho$; for the canonical divisor $a_\rho = -1$, which gives $\langle m_\sigma, u_\rho \rangle = 1$ as here.
+- Status, on the fan: the Lean library has the toric canonical divisor on a fan (`MinimalModel.Toric.Fan.canonical`), its real form (`MinimalModel.Toric.Fan.canonicalReal`), and the rational Cartier data of Theorem 3.3.20 (`MinimalModel.Toric.Fan.isQCartier_iff`), which gives the vectors $m_\sigma$ when $K$ is $\mathbb{Q}$-Cartier (all in `MinimalModel/Toric/Divisor.lean`). Refinements are `MinimalModel.Toric.Fan.Refines` (in `MinimalModel/Toric/Program.lean`). Toric morphisms, the function $\psi_K$ and Definition 3.3.33 are not yet in Lean.
+- Status, on the variety: divisorial valuations, centres, log discrepancies and the minimal log discrepancy are `MinimalModel.IsDivisorial`, `MinimalModel.IsCentre`, `MinimalModel.LogDiscrepancyIs` and `MinimalModel.mld`, and the classes of singularities are `MinimalModel.IsKlt`, `MinimalModel.IsCanonical` and `MinimalModel.IsTerminal` (all in `MinimalModel/Statements/Basic.lean`). For a primitive $u$, the valuation $v_u$ is `MinimalModel.Toric.Fan.monomialValuation`, and `MinimalModel.Toric.Fan.isDivisorial_monomialValuation` says it is divisorial (both in `MinimalModel/Toric/MonomialValuation.lean`). When $u$ is in the relative interior of $\sigma$, its centre is the generic point of $V(\sigma)$ (`MinimalModel.Toric.Fan.isCentre_monomialValuation`, in `MinimalModel/Toric/MonomialCentre.lean`). Its log discrepancy is computed by `MinimalModel.Toric.Fan.logDiscrepancyIs_monomialValuation`, and `MinimalModel.Toric.Fan.mld_le_monomialValuation` bounds the mld (both in `MinimalModel/Toric/MonomialDiscrepancy.lean`).
+- Mathlib: a valuation is `Valuation` (in `Mathlib/RingTheory/Valuation/Basic.lean`), with values in `WithZero (Multiplicative ℤ)`, so that $v_u(g) = \exp(-\operatorname{ord}_u g)$.
+- Fidelity: in Lean the vectors $m_\sigma$ appear as rational vectors in $\mathbb{Q}^n$ for each cone, with the sign convention $\langle m_\sigma, u_\rho \rangle = -a_\rho$; for the canonical divisor $a_\rho = -1$, which gives $\langle m_\sigma, u_\rho \rangle = 1$ as here. `MinimalModel.Toric.Fan.logDiscrepancyIs_monomialValuation` writes $K + \Delta = \sum_i r_i \operatorname{div}(\chi^{m_i})$ near $x_\sigma$ and gives the log discrepancy $-\sum_i r_i \langle m_i, u \rangle$. For $\Delta = 0$ and $K = \operatorname{div}(\chi^{-m_\sigma})$ this is $\langle m_\sigma, u \rangle = a(u) + 1$: the Lean statement is about the log discrepancy $a + 1$, not the discrepancy $a$. It needs the canonical divisor to be the divisor of the form $\omega$ of `MinimalModel.Toric.Fan.logForm`.
 - No node of the map covers this section.
 
 ### Notes and history

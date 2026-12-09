@@ -12,13 +12,24 @@ reviewed_by: []
 ---
 ## Dimension of finitely generated algebras and of fibres
 
+Do all maximal chains of primes in a variety have the same length, and how does the dimension of a space compare with the dimensions of the base and of the fibres of a map? This section proves that height and dimension add up in a finitely generated domain over a field, and that the dimension at a point is at most the dimension of the base plus that of the fibre, with equality for flat maps.
+
+### A worked example
+
+**Projecting the rank one matrices to the first row.** Let $B = k[x, y, z, w]/(xw - yz)$, the matrices $\begin{pmatrix} x & y \\ z & w \end{pmatrix}$ of rank at most $1$, a domain of dimension $3$, and let $A = k[x, y] \subseteq B$, the first row. The fibre over a point $(a, b)$ is the set of second rows $(z, w)$ with $aw - bz = 0$.
+
+- Over $(1, 0)$ the fibre ring is $B/(x - 1, y)B \cong k[z, w]/(w) \cong k[z]$: the second row is a multiple of the first, and the fibre is a line. At the point $(1, 0, 0, 0)$ the local rings of $B$, of $A$ and of the fibre have dimensions $3 = 2 + 1$, the equality of Theorem P1.5.45 below. Indeed $B$ is flat over $A$ where $x \neq 0$: there $w = yz/x$, so $B_x \cong A_x[z]$.
+- Over the origin the fibre ring is $B/(x, y)B \cong k[z, w]$: every second row is allowed, and the fibre is a plane. At the vertex $\mathfrak{n} = (x, y, z, w)$ Theorem P1.5.45 gives $\dim B_{\mathfrak{n}} \leq 2 + 2 = 4$, while $\dim B_{\mathfrak{n}} = 3$ by part 2 of Corollary P1.5.42. The inequality is strict, so $B$ is not flat over $A$ near the vertex.
+
+The dimension formula holds all the same. The chain $0 \subsetneq (x, y) \subsetneq (x, y, z) \subsetneq (x, y, z, w)$ of primes of $B$, with quotients $B$, $k[z, w]$, $k[w]$ and $k$, is saturated, since each step lowers the transcendence degree by one, and it has length $3 = \dim B$. The plane $\mathfrak{P} = (x, y)B$ over the origin has $\operatorname{ht} \mathfrak{P} = 3 - \dim B/\mathfrak{P} = 1$: it is a divisor on the cone, although it is the fibre over a point.
+
 ### Statement
 
 Throughout, $k$ is a field. A chain of primes $\mathfrak{p}_0 \subsetneq \dots \subsetneq \mathfrak{p}_r$ is *saturated* if no prime lies strictly between two neighbours. A saturated chain in a domain that starts at $0$ and ends at a maximal ideal is called *maximal*.
 
 **Lemma P1.5.40 (height one primes of an affine domain).** Let $A$ be a finitely generated $k$-algebra that is a domain, with $\dim A = d$, and let $\mathfrak{p}$ be a prime of height $1$. Then $\dim A/\mathfrak{p} = d - 1$.
 
-Lean: not in Lean.
+Lean: `ringKrullDim_quotient_add_one_of_height_eq_one`, in mmp-lean (`MinimalModel/ForMathlib/HeightCoheight.lean`).
 
 *Proof.* By Noether normalization (Theorem P1.4.27) there is a polynomial ring $R = k[y_1, \dots, y_d] \subseteq A$ with $A$ finite over $R$, and $d = \dim A$ by Theorem P1.4.31. Let $\mathfrak{q} = \mathfrak{p} \cap R$. A chain of primes below $\mathfrak{p}$ contracts to a chain below $\mathfrak{q}$, and the inclusions stay strict by incomparability (Theorem P1.4.11). So $\operatorname{ht} \mathfrak{q} \geq 1$. The ring $R$ is factorial, hence normal (Proposition P1.4.19), so going down (Theorem P1.4.22) lifts a chain below $\mathfrak{q}$ to a chain below $\mathfrak{p}$, and $\operatorname{ht} \mathfrak{q} \leq 1$. So $\operatorname{ht} \mathfrak{q} = 1$. Take $0 \neq g \in \mathfrak{q}$. Since $\mathfrak{q}$ is prime, it contains an irreducible factor $f$ of $g$, and $(f)$ is a nonzero prime in the factorial ring $R$. Since $0 \subsetneq (f) \subseteq \mathfrak{q}$ and $\operatorname{ht} \mathfrak{q} = 1$, $\mathfrak{q} = (f)$.
 
@@ -38,7 +49,7 @@ Lean: not in Lean.
 
 Every finitely generated $k$-algebra is catenary.
 
-Lean: not in Lean; Mathlib has no notion of a catenary ring.
+Lean: part 1 is `Ideal.height_add_ringKrullDim_quotient_of_finiteType`, in mmp-lean (`MinimalModel/ForMathlib/HeightCoheight.lean`); Mathlib has no notion of a catenary ring.
 
 *Proof.* (1) Let $d = \dim A$. A chain of greatest length below $\mathfrak{p}$ has length $\operatorname{ht} \mathfrak{p} \leq d$ and is saturated, and a chain of greatest length above $\mathfrak{p}$ has length $\dim A/\mathfrak{p}$, is saturated and ends at a maximal ideal. Together they form a maximal chain, of length $d$ by the theorem.
 
@@ -121,7 +132,7 @@ The minimal model program uses these results all the time. A prime divisor on a 
 
 ### Lean
 
-Mathlib proves the fibre inequality for heights as `Ideal.height_le_height_add_of_liesOver` and the equality under going down as `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`, in the file of Krull's height theorem. Going down for flat algebras is the instance `Algebra.HasGoingDown.of_flat`. With these it proves $\dim A[x] = \dim A + 1$ for Noetherian $A$ as `Polynomial.ringKrullDim_of_isNoetherianRing`, and the version with $n$ variables as `MvPolynomial.ringKrullDim_of_isNoetherianRing`. The dimension formula for affine domains and the notion of a catenary ring are not in Mathlib. The handbook adds no `MinimalModel` node here.
+Mathlib proves the fibre inequality for heights as `Ideal.height_le_height_add_of_liesOver` and the equality under going down as `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`, in the file of Krull's height theorem. Going down for flat algebras is the instance `Algebra.HasGoingDown.of_flat`. With these it proves $\dim A[x] = \dim A + 1$ for Noetherian $A$ as `Polynomial.ringKrullDim_of_isNoetherianRing`, and the version with $n$ variables as `MvPolynomial.ringKrullDim_of_isNoetherianRing`. The dimension formula for affine domains and the notion of a catenary ring are not in Mathlib. mmp-lean proves the lemma on height one primes as `ringKrullDim_quotient_add_one_of_height_eq_one` and part 1 of the dimension formula as `Ideal.height_add_ringKrullDim_quotient_of_finiteType`, both in `MinimalModel/ForMathlib/HeightCoheight.lean`, with the form `PrimeSpectrum.height_add_coheight_of_finiteType` for points of the spectrum. In the same file, `Algebra.exists_ringKrullDim_eq_natCast` says that a nonzero algebra of finite type over a field has finite dimension. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

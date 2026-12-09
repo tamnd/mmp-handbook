@@ -12,6 +12,18 @@ reviewed_by: []
 ---
 ## Hilbert functions and the dimension theorem
 
+How fast does the number of conditions imposed by Taylor expansions at a point grow, and what does the growth say about the point? This section proves that $\ell(A/\mathfrak{m}^n)$ is a polynomial in $n$ for large $n$, that its degree is the dimension, and defines the multiplicity by its leading coefficient.
+
+### A worked example
+
+**A plane with a line sticking out.** Let $A = k[x, y, z]/(xz, yz)$, the plane $z = 0$ together with the line $x = y = 0$, as in Example P1.5.11, and let $\mathfrak{m} = (x, y, z)$. The ideal $(xz, yz)$ is spanned by the monomials it contains, so the monomials not divisible by $xz$ or $yz$ form a $k$-basis of $A$. These are the $x^a y^b$ and the $z^c$ with $c \geq 1$. So the forms of degree $j \geq 1$ in $A$ have dimension $(j + 1) + 1 = j + 2$, and the forms of degree $0$ have dimension $1$. The quotient $A/\mathfrak{m}^n$ is spanned by the monomials of degree less than $n$, and it equals $A_{\mathfrak{m}}/\mathfrak{m}^n A_{\mathfrak{m}}$, since $\mathfrak{m}$ is its only prime. So for the local ring $A_{\mathfrak{m}}$,
+$$
+\chi(n) = 1 + \sum_{j=1}^{n-1} (j + 2) = 1 + \frac{n(n-1)}{2} + 2(n - 1) = \frac{n^2 + 3n - 2}{2} .
+$$
+For example $\chi(2) = 4$, from $1, x, y, z$. The leading term is $n^2/2 = 1 \cdot n^2/2!$, so $d(A_{\mathfrak{m}}) = 2 = \dim A_{\mathfrak{m}}$, as the dimension theorem says, and $e(A_{\mathfrak{m}}) = 1$.
+
+The plane alone has $\chi(n) = n(n + 1)/2$. The line adds $n - 1$, the monomials $z, \dots, z^{n-1}$, which changes only the term of degree $1$: the multiplicity sees only the components of the largest dimension. So $e = 1$ does not make the point smooth, since $x, y, z$ are linearly independent in $\mathfrak{m}/\mathfrak{m}^2$ and the embedding dimension is $3$. Nagata proved that $e = 1$ does imply regularity for an unmixed local ring, one whose completion has only associated primes of the full dimension, which rules out lower dimensional pieces like this line. Finally, $x, y - z$ is a system of parameters: setting $x = 0$ and $y = z$ leaves $k[z]/(z^2)$. The pair $x, y$ is not, since $A/(x, y) \cong k[z]$ is the line.
+
 ### Statement
 
 **Definition P1.5.27 (graded ring and graded module).** A *graded ring* is a ring $A$ with a decomposition $A = \bigoplus_{n \geq 0} A_n$ into additive subgroups such that $A_m A_n \subseteq A_{m+n}$. Then $A_0$ is a subring and each $A_n$ is an $A_0$-module. A *graded module* over $A$ is a module $M = \bigoplus_{n \in \mathbb{Z}} M_n$ with $A_m M_n \subseteq M_{m+n}$. The elements of $A_n$ and of $M_n$ are *homogeneous of degree* $n$. Chapter 13 studies graded rings in detail. Here they are a tool for counting.
@@ -145,10 +157,11 @@ A direct count agrees: the forms of degree $j$ in $k[x, y, z]/(xy - z^2)$ have d
 5. (B) Show that a polynomial $P \in \mathbb{Q}[t]$ with $P(n) \in \mathbb{Z}$ for all large $n$ is an integer combination of the $\binom{t}{i}$. Deduce that $e(\mathfrak{q})$ is a positive integer.
 6. (B) Let $f \in k[x_1, \dots, x_n]$ have order $r \geq 1$ at the origin and let $A$ be the local ring of $k[x_1, \dots, x_n]/(f)$ at the origin. Show that $\dim A = n - 1$ and $e(A) = r$.
 7. (C) Let $(A, \mathfrak{m})$ be a Noetherian local ring and $M$ a finitely generated module. Show that $d(M) = \dim M$, the dimension of $\operatorname{Supp} M$. (Hint: for $\dim M \leq d(M)$ use the proof of the theorem with $M$ in place of $A$; for $d(M) \leq \dim M$ use a system of parameters of $A/\operatorname{Ann} M$.)
+8. (B) Let $a \geq 2$ and let $A \subseteq k[[t]]$ be the ring of power series with no terms $t, t^2, \dots, t^{a-1}$, the completion of the local ring at the origin of the curve $t \mapsto (t^a, t^{a+1}, \dots, t^{2a-1})$ in $\mathbb{A}^a$. Show that $\mathfrak{m}^n$ is the set of series of order at least $an$, that $\ell(A/\mathfrak{m}^n) = an - a + 1$ for $n \geq 1$, so that $e(A) = a$, and that the embedding dimension of $A$ is $a$. (Hint: a series of order at least $an$ is $(t^a)^{n-1}$ times a series of order at least $a$.)
 
 ### Lean
 
-Mathlib proves the Artin-Rees lemma as `Ideal.exists_pow_inf_eq_pow_smul`, through the Rees algebra `reesAlgebra` and stable filtrations. It defines graded rings by `GradedRing` and has the polynomial `Polynomial.hilbertPoly` attached to a rational power series $p(t)/(1 - t)^d$, but it does not yet have the Hilbert function of a graded module, the Hilbert-Samuel function or the dimension theorem. Its file on Hilbert polynomials lists the case of graded modules as future work. The handbook adds no `MinimalModel` node here.
+Mathlib proves the Artin-Rees lemma as `Ideal.exists_pow_inf_eq_pow_smul`, through the Rees algebra `reesAlgebra` and stable filtrations. It defines graded rings by `GradedRing` and has the polynomial `Polynomial.hilbertPoly` attached to a rational power series $p(t)/(1 - t)^d$, but it does not yet have the Hilbert function of a graded module, the Hilbert-Samuel function or the dimension theorem. Its file on Hilbert polynomials lists the case of graded modules as future work. mmp-lean proves the dimension count of Corollary P1.5.36 for convergent power series: `ConvergentPowerSeries.ringKrullDim_eq_card` in `MinimalModel/ForMathlib/NoetherNormalization.lean` says that the ring of convergent power series in $n$ variables over an infinite normed field has dimension $n$. In `MinimalModel/Fidelity/GermDimension.lean`, `MinimalModel.ringKrullDim_cross` and `MinimalModel.ringKrullDim_cusp` say that the node $z_0 z_1 = 0$ and the cusp $w^2 = z^3$ in $\mathbb{C}\{z, w\}$ have dimension $1$, the dimension part of Example P1.5.37. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
