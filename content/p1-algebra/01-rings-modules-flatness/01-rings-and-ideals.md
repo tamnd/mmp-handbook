@@ -12,6 +12,26 @@ reviewed_by: []
 ---
 ## Rings, ideals and radicals
 
+This section asks three questions about a ring: which ideals are its points, which elements vanish at every point, and when values can be prescribed at several points at once. It answers them first for a ring with two points, one of them doubled.
+
+### A worked example
+
+Let $k$ be a field and
+$$A = k[x]/(x^3 - x^2) = k[x]/(x^2(x - 1)).$$
+The ideals of $A$ are the images of the ideals of $k[x]$ that contain $x^2(x - 1)$, that is, of the ideals $(g)$ with $g$ a monic divisor of $x^2(x - 1)$: $g = 1, x, x^2, x - 1, x(x - 1), x^2(x - 1)$. Such an ideal is prime exactly when $g$ is irreducible, so $A$ has two prime ideals, $(x)$ and $(x - 1)$. Both are maximal, with $A/(x) \cong A/(x - 1) \cong k$. So $A$ has two points, $x = 0$ and $x = 1$.
+
+The nilradical is the intersection of the two primes, $\operatorname{nil}(A) = (x) \cap (x - 1) = (x^2 - x)$. Check it directly: $(x^2 - x)^2 = x^2(x - 1)^2 = (x^3 - x^2)(x - 1) = 0$ in $A$, while $x^2 - x \neq 0$ in $A$, since $x^2(x - 1)$ does not divide $x(x - 1)$. The function $x^2 - x$ is zero at both points and is not zero. Since every prime is maximal, $\operatorname{Jac}(A) = \operatorname{nil}(A)$, and an element of $A$, represented by $f \in k[x]$, is a unit if and only if $f(0) \neq 0$ and $f(1) \neq 0$.
+
+The two factors of $x^2(x - 1)$ are comaximal, by the identity
+$$1 = x^2 - (x + 1)(x - 1).$$
+So the Chinese remainder theorem gives
+$$A \cong k[x]/(x^2) \times k[x]/(x - 1) \cong k[\varepsilon]/(\varepsilon^2) \times k.$$
+The element $e = x^2$ maps to $(0, 1)$ and $1 - e = (x + 1)(x - 1)$ maps to $(1, 0)$. They are idempotents: in $A$ we have $x^3 = x^2$, so $e^2 = x^4 = x \cdot x^3 = x^3 = x^2 = e$.
+
+Now prescribe values: find $f \in A$ with $f \equiv 2 + 3x \pmod{x^2}$ and $f(1) = 7$. The first condition fixes the value $2$ and the slope $3$ at the double point $x = 0$. Put
+$$f = (2 + 3x)(1 - x^2) + 7x^2 = 2 + 3x + 5x^2 - 3x^3 = 2 + 3x + 2x^2 \quad\text{in } A.$$
+Check: $2 + 3x + 2x^2 \equiv 2 + 3x \pmod{x^2}$, and its value at $x = 1$ is $2 + 3 + 2 = 7$. As a $k$-vector space $A$ has dimension $3 = 2 + 1$: the point $x = 0$ counts twice, and $A$ remembers a tangent direction there that the reduced ring $A/\operatorname{nil}(A) \cong k \times k$ forgets.
+
 ### Statement
 
 **Definition P1.1.1 (prime and maximal ideals).** Let $A$ be a ring. An ideal $\mathfrak{p} \subseteq A$ is *prime* if $\mathfrak{p} \neq A$ and $ab \in \mathfrak{p}$ implies $a \in \mathfrak{p}$ or $b \in \mathfrak{p}$. An ideal $\mathfrak{m}$ is *maximal* if $\mathfrak{m} \neq A$ and no ideal lies strictly between $\mathfrak{m}$ and $A$. Equivalently, $\mathfrak{p}$ is prime if and only if $A/\mathfrak{p}$ is an integral domain, and $\mathfrak{m}$ is maximal if and only if $A/\mathfrak{m}$ is a field. So a maximal ideal is prime.
@@ -97,10 +117,12 @@ Geometrically, Krull's theorem says that a nonempty closed set of $\operatorname
 4. (B) Show that the Jacobson radical of $A[t]$ equals its nilradical. (Hint: if $f$ is in the Jacobson radical, then $1 + tf$ is a unit; use Exercise 3.)
 5. (B) Let $e \in A$ be an idempotent, $e^2 = e$. Show that $A \cong A/(e) \times A/(1 - e)$. Show that a local ring has no idempotents other than $0$ and $1$.
 6. (B) Let $k$ be an infinite field and let $V$ be a vector space over $k$. Show that $V$ is not the union of finitely many proper subspaces. Use this to prove prime avoidance for ideals $\mathfrak{a}_1, \dots, \mathfrak{a}_n$ that need not be prime, in a ring that contains an infinite field.
+7. (A) Let $A = k[x]/(x^2(x - 1))$ as in the worked example. Show that the idempotents of $A$ are exactly $0$, $1$, $x^2$ and $1 - x^2$, and find the inverse of the unit $1 + x$ in $A$ when $\operatorname{char} k \neq 2$. (Hint: in $k[\varepsilon]/(\varepsilon^2) \times k$ an idempotent has an idempotent in each factor.)
+8. (B) Let $A = k[x, y]$, let $\mathfrak{p}_1 = (x)$, $\mathfrak{p}_2 = (y)$, $\mathfrak{p}_3 = (x - y)$ and $I = (x, y)$. Show that $ax + by$, with $a, b \in k$, lies in none of the $\mathfrak{p}_i$ if and only if $a \neq 0$, $b \neq 0$ and $a + b \neq 0$. For $k = \mathbb{F}_2$ show that no such linear element exists, and check that $x^2 + xy + y^2 \in I$ lies in none of the $\mathfrak{p}_i$, as prime avoidance promises.
 
 ### Lean
 
-Mathlib has all the statements of this section. Prime and maximal ideals are the classes `Ideal.IsPrime` and `Ideal.IsMaximal`; Krull's theorem is `Ideal.exists_le_maximal`; the nilradical is `nilradical`, with `nilradical_eq_sInf`; the radical of an ideal is `Ideal.radical`, with `Ideal.radical_eq_sInf`; the Jacobson radical is `Ideal.jacobson`; prime avoidance is `Ideal.subset_union_prime`; the Chinese remainder theorem is `Ideal.quotientInfRingEquivPiQuotient`. The handbook adds no `MinimalModel` node here, and the map has no node for these results.
+Mathlib has all the statements of this section. Prime and maximal ideals are the classes `Ideal.IsPrime` and `Ideal.IsMaximal`; Krull's theorem is `Ideal.exists_le_maximal`; the nilradical is `nilradical`, with `nilradical_eq_sInf`; the radical of an ideal is `Ideal.radical`, with `Ideal.radical_eq_sInf`; the Jacobson radical is `Ideal.jacobson`; prime avoidance is `Ideal.subset_union_prime`; the Chinese remainder theorem is `Ideal.quotientInfRingEquivPiQuotient`. mmp-lean has two small facts of this section in the rings it uses for analytic germs and divisors. In `MinimalModel/ForMathlib/ConvergentPowerSeries.lean`, a convergent power series is a unit exactly when its constant coefficient is not zero (`ConvergentPowerSeries.isUnit_iff`), so the ring of convergent power series is local (`ConvergentPowerSeries.instIsLocalRing`), as $k[[x]]$ is in Example P1.1.7. In `MinimalModel/ForMathlib/HeightOnePrincipal.lean`, a nonzero element of a domain that generates a radical ideal is squarefree (`squarefree_of_isRadical_span_singleton`), which is the reduced equation of a hypersurface. The handbook adds no `MinimalModel` node here, and the map has no node for these results.
 
 ### Notes and history
 
