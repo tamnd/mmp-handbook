@@ -12,6 +12,18 @@ reviewed_by: []
 ---
 ## Circuits and the type of a contraction
 
+Near its exceptional locus a birational toric contraction looks like the contraction of one cone spanned by $n + 1$ vectors with a single relation. This section answers the question of what that local picture is, and how the signs of the relation decide whether the contraction is divisorial or small.
+
+### A worked example
+
+In $N = \mathbb{Z}^3$ take $w_1 = e_1$, $w_2 = e_2$, $w_3 = e_1 + 2 e_2$ and $w_4 = e_3$. The four vectors span $\mathbb{R}^3$, and their relations are the multiples of $w_1 + 2 w_2 - w_3 = 0$, so $q = (1, 2, -1, 0)$, with $J_+ = \{1, 2\}$, $J_- = \{3\}$ and $J_0 = \{4\}$. The circuit is $Z = \{w_1, w_2, w_3\}$, which spans the plane $x_3 = 0$ of dimension $|Z| - 1 = 2$, and $w_4$ is a basis of the quotient by that plane. Since $w_3$ lies in $\operatorname{Cone}(w_1, w_2)$, the cone $\operatorname{Cone}(W)$ is the positive octant $\operatorname{Cone}(e_1, e_2, e_3)$.
+
+The maximal cones of $T_-$ are the cones $\operatorname{Cone}(W \setminus \{w_k\})$ with $k \in J_-$, so $T_-$ is the octant itself, and $X_- = U = \mathbb{A}^3$. The maximal cones of $T_+$ are $\operatorname{Cone}(w_2, w_3, w_4)$ and $\operatorname{Cone}(w_1, w_3, w_4)$: the octant is cut by the plane through $e_3$ and $e_1 + 2 e_2$. The vectors of $W$ generate $\mathbb{Z}^3$ and $q$ is primitive, so Proposition 3.5.13 gives the multiplicities $|q_1| = 1$ and $|q_2| = 2$; indeed $\det(e_2, e_1 + 2 e_2, e_3) = -1$ and $\det(e_1, e_1 + 2 e_2, e_3) = 2$. So $X_+$ is singular along the curve $V(\operatorname{Cone}(w_1, w_3))$, where it looks like $\frac12(1,1) \times \mathbb{A}^1$, since every two-dimensional cone of multiplicity $2$ is the cone of $\frac12(1,1)$.
+
+The proper faces of the octant are of the two kinds of Proposition 3.5.12. The first kind are the cones of subsets that miss $w_3$ and one of $w_1, w_2$: the rays of $e_1$, $e_2$, $e_3$, the cones $\operatorname{Cone}(e_1, e_3)$ and $\operatorname{Cone}(e_2, e_3)$, and $\{0\}$, all of them cones of both $T_+$ and $T_-$. The only face of the second kind is $\operatorname{Cone}(Z) = \operatorname{Cone}(e_1, e_2)$, whose orbit closure in $U$ is the $x_3$-axis. By Theorem 3.5.14, $\pi_+ \colon X_+ \to \mathbb{A}^3$ is an isomorphism away from the $x_3$-axis, and the exceptional locus is $V_+(\operatorname{Cone}(w_3)) = D_{w_3}$, of dimension $n - |J_-| = 2$, which maps onto the axis, of dimension $n - |Z| + 1 = 1$, with fibres of dimension $|J_+| - 1 = 1$. So $\pi_+$ is divisorial: it is the weighted blow-up of $\mathbb{A}^3$ along the $x_3$-axis with weights $(1, 2)$.
+
+The only wall of $T_+$ that lies in two maximal cones is $\tau = \operatorname{Cone}(w_3, w_4)$, of multiplicity $1$, and its curve $C = V_+(\tau)$ is the fibre of $D_{w_3}$ over the origin. By part 1 of Theorem 3.4.5, the coefficient at the ray of a maximal cone $\sigma$ off $\tau$ is $\operatorname{mult}(\tau) / \operatorname{mult}(\sigma)$, so $D_{w_1} \cdot C = \frac12$ and $D_{w_2} \cdot C = 1$, and the wall relation is $\frac12 w_1 + w_2 - \frac12 w_3 = 0$, the multiple $\frac12 q$ that part 4 of Lemma 3.5.11 predicts. So $D_{w_3} \cdot C = -\frac12$, $D_{w_4} \cdot C = 0$ and $K \cdot C = -(\frac12 + 1 - \frac12 + 0) = -1$. Writing $K_{X_+} = \pi_+^* K_U + a D_{w_3}$ and intersecting with the contracted curve $C$ gives $-1 = -\frac12 a$, so $a = 2$. This agrees with Proposition 3.3.35: $w_3 = 1 \cdot e_1 + 2 \cdot e_2$ in the smooth cone of $U$, so $a(w_3) = 1 + 2 - 1 = 2$.
+
 ### Statement
 
 A birational contraction changes the fan only inside a few cones, and each of these cones has a simple shape: it is spanned by $n + 1$ vectors with one linear relation. This section studies such cones, proves that they have exactly two natural triangulations, and uses them to decide whether a contraction is divisorial or small.
@@ -29,7 +41,7 @@ and let $Z = \{w_i : q_i \neq 0\}$ be the *circuit* of $W$. We assume $J_+ \neq 
 3. $T_+$ and $T_-$ are simplicial fans whose support is $\operatorname{Cone}(W)$.
 4. The walls of $T_+$ that lie in two of its maximal cones are the cones $\operatorname{Cone}(W \setminus \{w_j, w_{j'}\})$ with $j \neq j'$ in $J_+$, and the wall relation of each of them (Theorem 3.4.5) is a positive multiple of $q$. For $T_-$ the walls are $\operatorname{Cone}(W \setminus \{w_k, w_{k'}\})$ with $k \neq k'$ in $J_-$, and the wall relation is a positive multiple of $-q$.
 
-Lean: not yet in Lean.
+Lean: part 1 is `MinimalModel.Toric.IsCircuit.linearIndepOn`, and part 3 is `MinimalModel.Toric.Circuit.isSimplicialFan_fan` and `MinimalModel.Toric.Circuit.support_fan` for $T_+$ = `MinimalModel.Toric.Circuit.fan`, with `MinimalModel.Toric.Circuit.isSimplicialFan_neg_fan` and `MinimalModel.Toric.Circuit.support_neg_fan` for $T_-$, all in `MinimalModel/Toric/Flip.lean`. Parts 2 and 4 are not in Lean.
 
 **Proposition 3.5.12 (the faces of a circuit cone).** Let $(W, q)$ be circuit data and $B = \{w_i : q_i = 0\}$. The proper faces of $\operatorname{Cone}(W)$ are of two kinds:
 
@@ -38,13 +50,13 @@ Lean: not yet in Lean.
 
 For a face $\operatorname{Cone}(A)$ of the first kind, $A$ is the set of vectors of $W$ in it. The cones of the first kind are exactly the cones of $T_+ \cap T_-$, so $T_+$ and $T_-$ agree on every face of $\operatorname{Cone}(W)$ that does not contain $Z$. Every face of $\operatorname{Cone}(W)$ that contains all $w_k$ with $k \in J_-$ contains $Z$, so the smallest face that contains $\sigma_- = \operatorname{Cone}(w_k : k \in J_-)$ is $\operatorname{Cone}(Z)$, which is $\operatorname{Cone}(W)$ itself when $J_0 = \emptyset$.
 
-Lean: not yet in Lean.
+Lean: not in Lean. The library proves only that a subset of a set that misses an index of $J_+ \cup J_-$ spans a face of its cone, `MinimalModel.Toric.IsCircuit.indexCone_isFaceOf` in `MinimalModel/Toric/Flip.lean`.
 
 **Proposition 3.5.13 (multiplicities).** Let $(W, q)$ be circuit data such that $W$ generates the lattice $N$ and $q \in \mathbb{Z}^W$ is primitive. Then $N \cong \mathbb{Z}^W / \mathbb{Z} q$, with $w_i$ the image of the $i$-th basis vector, and for $q_j \neq 0$
 
 $$\operatorname{mult} \operatorname{Cone}(W \setminus \{w_j\}) = |q_j|.$$
 
-Lean: not yet in Lean.
+Lean: not in Lean, which has no multiplicities of cones.
 
 **Theorem 3.5.14 (the local contraction).** Let $(W, q)$ be circuit data, $U = U_{\operatorname{Cone}(W)}$, and $X_\pm = X_{T_\pm}$. The identity of $N$ gives proper birational toric morphisms $\pi_\pm \colon X_\pm \to U$.
 
@@ -55,7 +67,7 @@ Lean: not yet in Lean.
 
 So if $|J_-| = 1$, then $X_- = U$ and $\pi_+$ is a divisorial contraction with exceptional divisor $D_{w_k}$. If $|J_+| \ge 2$ and $|J_-| \ge 2$, both $\pi_+$ and $\pi_-$ are small, and $X_+$ and $X_-$ are isomorphic in codimension one.
 
-Lean: not yet in Lean.
+Lean: the theorem is not in Lean. The variety $X_\Sigma$ of a fan is a scheme there (`MinimalModel.Toric.Fan.toNormalVariety` in `MinimalModel/Toric/ToricNormalVariety.lean`), but the toric morphisms $\pi_\pm$ are not built. The fans $T_\pm$ of circuit data with $J_0 \neq \emptyset$ are `MinimalModel.Toric.Circuit.join` with its opposite, which have the same support by `MinimalModel.Toric.Circuit.support_join_neg_fan`, in `MinimalModel/Toric/FlipFan.lean`.
 
 **Theorem 3.5.15 (the structure of an extremal contraction).** Let $\Sigma$ be complete simplicial with $X = X_\Sigma$ projective, $R$ an extremal ray with $J_- \neq \emptyset$, $b^R$ its relation (Lemma 3.5.2), $Z = \{u_\rho : \rho \in J_+ \cup J_-\}$, and $\pi = \pi_R \colon X \to Z_R = X_{\Sigma_R}$ its contraction (Theorem 3.5.6).
 
@@ -67,7 +79,7 @@ Lean: not yet in Lean.
 
 Together with part 5 of Theorem 3.5.6, the contraction of $R$ is of fibre type if $J_- = \emptyset$, divisorial if $|J_-| = 1$, and small if $|J_-| \ge 2$.
 
-Lean: not yet in Lean. In `MinimalModel.Toric.IsToricStep` the divisorial case is the case where the next fan is the base $G$ itself, which is part 4 here.
+Lean: the fan form of parts 1 and 4 is proved. The maximal cones of $\Sigma$ that contain $\sigma_-$ are described by `MinimalModel.Toric.Fan.IsExtremalRay.star_iff` in `MinimalModel/Toric/FlipLink.lean`, and part 4 is `MinimalModel.Toric.Fan.flipped_eq_contraction_of_unique` with `MinimalModel.Toric.Fan.IsExtremalRay.divisorialStep` in `MinimalModel/Toric/Trichotomy.lean`. The three types together are `MinimalModel.Toric.Fan.IsExtremalRay.isToricMoriFibreSpace_or_isToricStep` in the same file. In `MinimalModel.Toric.IsToricStep` the divisorial case is the case where the next fan is the base $G$ itself, which is part 4 here.
 
 ### Proof in words
 
@@ -150,10 +162,10 @@ Part 5. If $|J_-| \ge 2$, the exceptional locus $V(\sigma_-)$ has codimension $|
 
 ### Exercises
 
-1. (A) Let $W = \{e_1, e_2, e_3, e_1 + e_2 + e_3\}$ in $\mathbb{R}^3$. Find $q$, $J_\pm$, $T_+$ and $T_-$, and identify $\pi_+$ as the blow-up of $\mathbb{A}^3$ at the origin.
+1. (A) Let $W = \{e_1, e_2, e_3, e_1 + e_2 + e_3\}$ in $\mathbb{R}^3$. Find $q$, $J_\pm$, $T_+$ and $T_-$, and identify $\pi_+$ as the blow-up of $\mathbb{A}^3$ at the origin. Then replace the last vector by $e_1 + 2 e_2 + 2 e_3$, find the multiplicities of the three cones of $T_+$, and compute the discrepancy of the exceptional divisor. Hint: $q = (1, 2, 2, -1)$, the multiplicities are $1, 2, 2$ by Proposition 3.5.13, and $a = 1 + 2 + 2 - 1 = 4$ by Proposition 3.3.35.
 2. (A) List all faces of the cone over a square of Example 3.5.16 by Proposition 3.5.12, and check that $\operatorname{Cone}(W)$ itself is the only cone that contains $Z$.
 3. (A) In Example 3.5.17, check that $K \cdot E = n - 2$ also by the adjunction formula on the smooth surface $X_+$, with $E \cong \mathbb{P}^1$ and $E^2 = -n$.
-4. (B) Let $W = \{e_1, e_2, e_1 + e_2, e_3\}$ in $\mathbb{R}^3$, with $q$ the relation $e_1 + e_2 - (e_1 + e_2) = 0$. Show that $J_0 = \{e_3\}$, that $\operatorname{Cone}(W) = \operatorname{Cone}(e_1, e_2, e_3)$, and that $\pi_+$ is the blow-up of $\mathbb{A}^3$ along a coordinate line. List the faces of the second kind.
+4. (B) Let $W = \{e_1, e_2, e_1 + e_2, e_3\}$ in $\mathbb{R}^3$, with $q$ the relation $e_1 + e_2 - (e_1 + e_2) = 0$. Show that $J_0 = \{e_3\}$, that $\operatorname{Cone}(W) = \operatorname{Cone}(e_1, e_2, e_3)$, and that $\pi_+$ is the blow-up of $\mathbb{A}^3$ along a coordinate line. List the faces of the second kind. More generally, let $a, b \ge 1$ be coprime and replace $e_1 + e_2$ by $a e_1 + b e_2$; the worked example is $(a, b) = (1, 2)$. Find the multiplicities of the cones of $T_+$, the intersection numbers $D_{w_i} \cdot C$ and $K \cdot C$ for the curve $C$ of the wall $\operatorname{Cone}(a e_1 + b e_2, e_3)$, and the discrepancy of $D_{a e_1 + b e_2}$. Hint: the multiplicities are $a$ and $b$, $C$ has the classes $(\frac1b, \frac1a, -\frac1{ab}, 0)$, $K \cdot C = -\frac{a + b - 1}{ab}$, and the discrepancy is $a + b - 1$.
 5. (B) Let $(W, q)$ be circuit data with $J_+ = \{j\}$. Show that $w_j$ lies in $\operatorname{Cone}(w_k : k \in J_-)$, that $\operatorname{Cone}(W) = \operatorname{Cone}(W \setminus \{w_j\})$ is simplicial, and deduce again that $T_+$ is the fan of the faces of one cone.
 6. (B) Let $q = (a_1, a_2, -b_1, -b_2)$ with positive integers and $W$ the images of the basis in $N = \mathbb{Z}^4 / \mathbb{Z} q$, assuming $q$ primitive. Find the multiplicities of the four cones of $T_+$ and $T_-$. When are both $X_\pm$ smooth?
 7. (C) Assume $J_0 = \emptyset$. Show that every simplicial fan with support $\operatorname{Cone}(W)$ whose rays are among the rays of $W$ is $T_+$ or $T_-$.
@@ -161,8 +173,11 @@ Part 5. If $|J_-| \ge 2$, the exceptional locus $V(\sigma_-)$ has codimension $|
 
 ### Lean
 
-- Status: not yet in Lean. The library has fans and simplicial cones, but no circuits, no triangulations and no toric varieties.
-- Fidelity: the definition `MinimalModel.Toric.IsToricStep` in `MinimalModel/Toric/Program.lean` asks for a base fan $G$ that the fan $A.F$ refines with relative Picard number one, and a simplicial fan $B.F$ that refines $G$ with the same rays as $G$. Part 4 of Theorem 3.5.15 says that in the divisorial case $B.F = \Sigma_R$ is a valid choice, and part 5 that in the small case $\Sigma_R$ has the rays of $\Sigma$, as that definition expects. The definitions do not mention circuits; Theorem 3.5.15 is the reason they describe every toric step.
+- Status: the combinatorics of circuits and their two triangulations is in mmp-lean, in `MinimalModel/Toric/Flip.lean` and `MinimalModel/Toric/FlipFan.lean`, and the fan form of Theorem 3.5.15 is in `MinimalModel/Toric/FlipLink.lean` and `MinimalModel/Toric/Trichotomy.lean`. Multiplicities, the faces of $\operatorname{Cone}(W)$ of Proposition 3.5.12, and the toric morphisms of Theorem 3.5.14 are not in Lean.
+- Circuit data: `MinimalModel.Toric.IsCircuit` says that $\sum_i a_i v_i = 0$ and that every linear relation of the $v_i$ is a multiple of $a$, and the structure `MinimalModel.Toric.Circuit` is a finite family of lattice points with such a relation. Its sign sets are `MinimalModel.Toric.Circuit.jPlus`, `MinimalModel.Toric.Circuit.jMinus` and `MinimalModel.Toric.Circuit.jZero`, and `MinimalModel.Toric.Circuit.neg` replaces $q$ by $-q$. The Lean circuit is not asked to have $n + 1$ vectors that span $N_{\mathbb{R}}$. The cone of a set of indices is `MinimalModel.Toric.indexCone`, and linear independence is Mathlib's `LinearIndepOn` (`Mathlib/LinearAlgebra/LinearIndependent/Defs.lean`).
+- The triangulations: $T_+$ is `MinimalModel.Toric.Circuit.fan` and $T_-$ is the fan of `MinimalModel.Toric.Circuit.neg`. The proof of Lemma 3.5.11 appears as `MinimalModel.Toric.IsCircuit.exists_mem_indexCone_compl`, which is the covering step with the least ratio $\lambda_j / q_j$, and `MinimalModel.Toric.IsCircuit.indexCone_inf`, which is the intersection step, both in `Flip.lean`.
+- Walls and extremal rays: `MinimalModel.Toric.Fan.WallData.circuit` and `MinimalModel.Toric.Fan.WallData.isCircuit` in `FlipFan.lean` read the circuit off a wall, and `MinimalModel.Toric.Fan.IsWallPair.exists_circuit` says that the two maximal cones at a wall are cones of the fan of that circuit. Part 1 of Theorem 3.5.15 for the cones that contain $\sigma_-$ is `MinimalModel.Toric.Fan.IsExtremalRay.star_iff` in `FlipLink.lean`: they are the cones `MinimalModel.Toric.Fan.circuitCone` plus a cone of `MinimalModel.Toric.Fan.link`, which is the join of $T_+$ with the link that `MinimalModel.Toric.Circuit.join` models.
+- Fidelity: the definition `MinimalModel.Toric.IsToricStep` in `MinimalModel/Toric/Program.lean` asks for a base fan $G$ that the fan $A.F$ refines with relative Picard number one, and a simplicial fan $B.F$ that refines $G$ with the same rays as $G$. Part 4 of Theorem 3.5.15 says that in the divisorial case $B.F = \Sigma_R$ is a valid choice, which is `MinimalModel.Toric.Fan.flipped_eq_contraction_of_unique`, and part 5 that in the small case $\Sigma_R$ has the rays of $\Sigma$, as that definition expects.
 - No node of the map covers this section.
 
 ### Notes and history

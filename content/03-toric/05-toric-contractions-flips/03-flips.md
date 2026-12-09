@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Toric flips by wall crossing
 
+The target of a small contraction is not $\mathbb{Q}$-factorial, so the minimal model program replaces the contracted locus by a new one on the other side. This section answers the question of how to build that replacement, the flip, from the fan, and why the result is the flip and the only one.
+
+### A worked example
+
+In $N = \mathbb{Z}^3$ take $w_1 = e_1$, $w_2 = -e_1 + 2 e_2 + 2 e_3$, $w_3 = e_2$ and $w_4 = e_3$. Then $w_1 + w_2 = 2 w_3 + 2 w_4$, so the relation is $q = (1, 1, -2, -2)$, with $J_+ = \{1, 2\}$, $J_- = \{3, 4\}$ and $J_0 = \emptyset$. The vectors of $W$ generate $N$, since $w_1, w_3, w_4$ is the standard basis, and $q$ is primitive, so Proposition 3.5.13 gives the multiplicities. The two cones $\operatorname{Cone}(w_2, w_3, w_4)$ and $\operatorname{Cone}(w_1, w_3, w_4)$ of $T_+$ have multiplicity $|q_1| = |q_2| = 1$, and the two cones $\operatorname{Cone}(w_1, w_2, w_4)$ and $\operatorname{Cone}(w_1, w_2, w_3)$ of $T_-$ have multiplicity $|q_3| = |q_4| = 2$. Indeed the four determinants are $-1$, $1$, $2$ and $-2$.
+
+So $X_+ = X_{T_+}$ is smooth. On the side of $T_-$, the wall $\operatorname{Cone}(w_1, w_2)$ contains the lattice point $(0, 1, 1) = \frac12 w_1 + \frac12 w_2$, which is not in $\mathbb{Z} w_1 + \mathbb{Z} w_2$, so it has multiplicity $2$. The other two-dimensional cones of $T_-$, $\operatorname{Cone}(w_i, w_j)$ with $i \in \{1, 2\}$ and $j \in \{3, 4\}$, have multiplicity $1$. In both maximal cones of $T_-$ the point $(0, 1, 1)$ generates $N$ modulo the generators, with coefficients $(\frac12, \frac12, 0)$, so both are cones of $\frac12(1, 1, 0)$. So $X_-$ is singular exactly along the curve $C_- = V_-(\operatorname{Cone}(w_1, w_2))$, and near each of its points $X_-$ looks like the quadric cone $\frac12(1,1)$ times a line. By Theorem 3.5.14, since $J_0 = \emptyset$, the exceptional loci of $\pi_\pm \colon X_\pm \to U$ are the curves $C_+ = V_+(\operatorname{Cone}(w_3, w_4))$ and $C_-$, both over the fixed point of $U$.
+
+The wall $\operatorname{Cone}(w_3, w_4)$ of $T_+$ has multiplicity $1$ and lies between two smooth cones, so by Theorem 3.4.5 its relation has coefficient $1$ at $w_1$ and $w_2$, and it is $q$ itself:
+
+$$(D_1, D_2, D_3, D_4) \cdot C_+ = (1, 1, -2, -2), \qquad K \cdot C_+ = -(1 + 1 - 2 - 2) = 2.$$
+
+This agrees with adjunction: $C_+ = D_3 \cap D_4$ has normal bundle $\mathcal{O}(-2) \oplus \mathcal{O}(-2)$, and $K \cdot C_+ = \deg K_{C_+} - \deg N = -2 + 4 = 2$. The wall $\operatorname{Cone}(w_1, w_2)$ of $T_-$ has multiplicity $2$ and lies between two cones of multiplicity $2$, so the coefficients at $w_3$ and $w_4$ are $2/2 = 1$, and the relation is $w_3 + w_4 - \frac12 w_1 - \frac12 w_2 = 0$, that is, $-\frac12 q$:
+
+$$(D_1, D_2, D_3, D_4) \cdot C_- = \big(-\tfrac12, -\tfrac12, 1, 1\big), \qquad K \cdot C_- = -\big(-\tfrac12 - \tfrac12 + 1 + 1\big) = -1.$$
+
+So $K$ is negative on $C_-$ and positive on $C_+$. Corollary 3.5.22 for the circuit data $(W, -q)$, which exchanges the roles of $T_+$ and $T_-$, with $D = K = -\sum_i D_i$, applies since $\sum_i (-1)(-q_i) = 1 + 1 - 2 - 2 = -2 < 0$. So $-K$ is ample on $X_-$, $K$ is ample on $X_+$, and $\pi_+$ is the $K$-flip of $\pi_-$. One can see the ampleness of $K$ on $X_+$ directly. The data of $K$, with $\langle m_\sigma, w_i \rangle = 1$ for the generators of $\sigma$, are $m = (1, 1, 1)$ on $\operatorname{Cone}(w_1, w_3, w_4)$ and $m = (3, 1, 1)$ on $\operatorname{Cone}(w_2, w_3, w_4)$, from $-m_1 + 2 + 2 = 1$. Their difference $(2, 0, 0)$ vanishes on the wall, and $(1, 1, 1)$ is the smaller form where $x_1 \ge 0$, which contains the first cone, while $(3, 1, 1)$ is the smaller where $x_1 \le 0$, which contains the second. So the support function is the minimum of two different forms, each attained exactly on its own cone: it is strictly convex. The flip replaces a variety singular along the flipped curve by a smooth one, as the Francia flip of Example 3.5.24 does for an isolated point.
+
 ### Statement
 
 A small contraction cannot be a step of the minimal model program by itself, since its target is not $\mathbb{Q}$-factorial (Theorem 3.5.15). The program replaces the contracted locus by a new one on the other side. For toric varieties the new side is the other triangulation of each circuit cone, and this section proves that it has the properties of a flip.
@@ -27,7 +45,7 @@ A small contraction cannot be a step of the minimal model program by itself, sin
 
 The fan $\Sigma^+$ depends only on $R$, so the $D$-flip is the same for every $D$ with $D \cdot R < 0$. Since $-b^R$ is the relation of $R^+$, the circuit cones of $\Sigma^+$ for $R^+$ are the same cones $C$ with the roles of $J_+$ and $J_-$ exchanged, and the flip of $R^+$ in $X^+$ is $X$ again (Exercise 4).
 
-Lean: not yet in Lean. The conclusion of part 4 is the statement that $(\Sigma, D) \to (\Sigma^+, D^+)$ is a step `MinimalModel.Toric.IsToricStep` with base $\Sigma_R$.
+Lean: the fan form is proved. The fan $\Sigma^+$ is `MinimalModel.Toric.Fan.IsExtremalRay.flippedFan`, and parts 1 and 2 for fans are `MinimalModel.Toric.Fan.IsExtremalRay.isSimplicialFan_flippedFan`, `MinimalModel.Toric.Fan.IsExtremalRay.isComplete_flippedFan`, `MinimalModel.Toric.Fan.IsExtremalRay.refines_flippedFan` and `MinimalModel.Toric.Fan.IsExtremalRay.rays_flippedFan`, all in `MinimalModel/Toric/FlipFlipped.lean`. The strict transform $D^+$ is `MinimalModel.Toric.Fan.strictTransform`, and part 4 is `MinimalModel.Toric.Fan.IsExtremalRay.isAmpleOver_flippedFan` with `MinimalModel.Toric.Fan.IsExtremalRay.isToricStep_flippedFan`, in `MinimalModel/Toric/FlipStep.lean`. The whole theorem, as a step `MinimalModel.Toric.IsToricStep` with base $\Sigma_R$, is `MinimalModel.Toric.Fan.IsExtremalRay.flipExists` in `MinimalModel/Toric/FlipExists.lean`.
 
 **Proposition 3.5.21 (uniqueness of flips).** In Definition 3.5.19, assume that $Z$ is normal. Let $D_Z = \pi_* D$, and let $m > 0$ be an integer such that $mD$ and $mD^+$ are Cartier. Then
 
@@ -35,11 +53,11 @@ $$X^+ \cong \operatorname{Proj}_Z \bigoplus_{k \ge 0} \mathcal{O}_Z(k m D_Z)$$
 
 over $Z$. In particular a $D$-flip, if it exists, is unique up to a unique isomorphism over $Z$, and the toric flip of Theorem 3.5.20 is the $D$-flip.
 
-Lean: not yet in Lean.
+Lean: not in Lean. The library has the morphism from $X_\Sigma$ to the Proj of the section ring of a strictly convex divisor, `MinimalModel.Toric.Fan.toricVarietyToProj` in `MinimalModel/Toric/ProjGlue.lean`, but no relative Proj over $Z$.
 
 **Corollary 3.5.22 (the local flip of a circuit).** Let $(W, q)$ be circuit data with $|J_+| \ge 2$ and $|J_-| \ge 2$, and $\pi_\pm \colon X_\pm = X_{T_\pm} \to U = U_{\operatorname{Cone}(W)}$ as in Theorem 3.5.14. Let $D = \sum_i a_i D_{w_i}$ be a torus-invariant $\mathbb{Q}$-divisor with $\sum_i a_i q_i < 0$. Then $-D$ is ample on $X_+$, $D$ is ample on $X_-$, and $\pi_-$ is the $D$-flip of $\pi_+$. If $J_0 = \emptyset$, the exceptional loci are $V_+(\sigma_-)$, of dimension $|J_+| - 1$, and $V_-(\sigma_+)$, of dimension $|J_-| - 1$, both over the fixed point of $U$.
 
-Lean: not yet in Lean.
+Lean: the two fans are `MinimalModel.Toric.Circuit.fan` for $(W, q)$ and for `MinimalModel.Toric.Circuit.neg`, in `MinimalModel/Toric/Flip.lean`. The ampleness statements of the corollary are not in Lean; the library proves them only in the global form of Theorem 3.5.20.
 
 ### Proof in words
 
@@ -107,12 +125,15 @@ since numerator and denominator are negative. The form $m_{k'} - m_k$ vanishes o
 5. (B) In Example 3.5.25, show that $\sum_\rho D_\rho \cdot C^+ = \frac12$, and check that $C^+$ is the only curve of $X^+$ that is not in $X$.
 6. (C) Let $(W, q)$ be circuit data with $|J_\pm| \ge 2$ and $J_0 = \emptyset$, such that $W$ generates $N$ and $q$ is primitive. Show that $X_+$ and $X_-$ are both smooth if and only if all $q_i = \pm 1$, and that then $X_-$ is the $K$-flip of $X_+$ if and only if $|J_+| > |J_-|$.
 7. (C) In Theorem 3.5.20, show that the ample cones of $X$ and $X^+$ in $N^1 = \operatorname{Cl}(X) \otimes \mathbb{R} = \operatorname{Cl}(X^+) \otimes \mathbb{R}$ lie on the two sides of the hyperplane of classes that vanish on $b^R$, and that the class of $P$ lies in the closure of both. This is the wall crossing of the title, and Chapter 7 makes it a statement about the secondary fan.
+8. (B) In the worked example, compute the data of $-K$ on the two maximal cones of $T_-$, and check that $-K$ is ample on $X_-$, as Corollary 3.5.22 says. Hint: the forms are $(-1, 0, -1)$ on $\operatorname{Cone}(w_1, w_2, w_4)$ and $(-1, -1, 0)$ on $\operatorname{Cone}(w_1, w_2, w_3)$; their difference $(0, 1, -1)$ vanishes on $w_1$ and $w_2$, is negative at $w_4$ and positive at $w_3$. Then let $c \ge 1$ and $W = \{e_1, -e_1 + c e_2 + c e_3, e_2, e_3\}$, with $q = (1, 1, -c, -c)$. Show that $X_+$ is smooth, that for $c \ge 2$ the variety $X_-$ is singular exactly along $C_-$, with the transversal type $\frac1c(1,1)$, and that $K \cdot C_+ = 2c - 2$ and $K \cdot C_- = -(2c - 2)/c$. Deduce that $c = 1$ is the Atiyah flop of Example 3.5.23, and that for $c \ge 2$ the variety $X_+$ is the $K$-flip of $X_-$. Hint: $\operatorname{Cone}(w_1, w_2)$ has multiplicity $c$, with the lattice point $(0, 1, 1) = \frac1c (w_1 + w_2)$, and its relation is $-\frac1c q$.
 
 ### Lean
 
-- Status: not yet in Lean. The library has no circuits, no flip construction and no toric varieties.
-- Fidelity: `MinimalModel.Toric.IsToricStep` in `MinimalModel/Toric/Program.lean` is the combinatorial form of Theorem 3.5.20. With base $G = \Sigma_R$: $\Sigma$ refines $G$ with relative Picard number one (`Fan.HasRelPicardOne`), $-D$ is ample over $G$ (`Fan.IsAmpleOver`, strict convexity of the support function inside each cone of $G$, which is the positivity of $-D$ on the $R$-walls); $\Sigma^+$ is simplicial, refines $G$ and has the rays of $G$; $D^+$ is ample over $G$, which is part 4; and $D^+$ has the coefficients of $D$. The definition records the conclusion. That such a step exists for every small $D$-negative extremal ray is Theorem 3.5.20, and it is not proved in Lean. The uniqueness of Proposition 3.5.21 is a statement about schemes and is outside the library.
-- No node of the map covers this section. The node MMAWP4SA44 (toric-mmp) is about the program as a whole and is used in Chapter 6.
+- Status: the fan form of Theorem 3.5.20 is proved in mmp-lean, in `MinimalModel/Toric/FlipFlipped.lean`, `MinimalModel/Toric/FlipStep.lean` and `MinimalModel/Toric/FlipExists.lean`. The morphisms $\pi$ and $\pi^+$, the uniqueness of Proposition 3.5.21 and the local statement of Corollary 3.5.22 are not in Lean.
+- The flipped fan: `MinimalModel.Toric.Fan.flipCone` and `MinimalModel.Toric.Fan.flipped` in `FlipFlipped.lean` build the cones of $\Sigma^+$ from a class $c$ of the ray: they keep the cones of $\Sigma$ outside the star of $\sigma_-$, and replace that star by the cones $\operatorname{Cone}(u_{J_+ \cup J_- \setminus \{j\}})$ plus a cone of the link, for $j \in J_-$, which are the cones of $T_-(W_C)$. `MinimalModel.Toric.Fan.IsExtremalRay.flippedFan` packages them as a fan, and `MinimalModel.Toric.Fan.IsExtremalRay.support_flippedFan` says that it has the support of $\Sigma$.
+- The flip as a step: `MinimalModel.Toric.Fan.IsExtremalRay.isAmpleOver_contractionFan` and `MinimalModel.Toric.Fan.IsExtremalRay.hasRelPicardOne_contractionFan` in `FlipExists.lean` say that $-D$ is ample over $\Sigma_R$ and that $\Sigma$ has relative Picard number one over it, which is the first half of part 4. `MinimalModel.Toric.Fan.IsExtremalRay.exists_isToricStep` in the same file gives a toric step from $(\Sigma, D)$ to a fan with the rays of $\Sigma$.
+- Fidelity: `MinimalModel.Toric.IsToricStep` in `MinimalModel/Toric/Program.lean` is the combinatorial form of Theorem 3.5.20. With base $G = \Sigma_R$: $\Sigma$ refines $G$ with relative Picard number one (`MinimalModel.Toric.Fan.HasRelPicardOne`), $-D$ is ample over $G$ (`MinimalModel.Toric.Fan.IsAmpleOver`, strict convexity of the support function inside each cone of $G$, which is the positivity of $-D$ on the $R$-walls); $\Sigma^+$ is simplicial, refines $G$ and has the rays of $G$; $D^+$ is ample over $G$, which is part 4; and $D^+$ has the coefficients of $D$. The pinned statement `MinimalModel.Toric.ToricFlipExists` in `MinimalModel/Statements/ToricFlip.lean` writes this step out for a $D$-negative extremal ray with $|J_-| \ge 2$, and adds that $\Sigma_R$ contracts exactly the wall curves of $R$, which is part 3 of Theorem 3.5.6 for wall curves. It is proved as `MinimalModel.Toric.toricFlipExists` in `FlipExists.lean`. The uniqueness of Proposition 3.5.21 is a statement about schemes over $Z$ and is not in the library.
+- The map: its node MMF21K27F6 (toric-flip) is the existence of toric flips, and its Lean statement is `MinimalModel.Toric.ToricFlipExists`, the fan form of Theorem 3.5.20. The node MMAWP4SA44 (toric-mmp) is about the program as a whole and is used in Chapter 6.
 
 ### Notes and history
 
