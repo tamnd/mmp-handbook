@@ -12,6 +12,18 @@ reviewed_by: []
 ---
 ## Additive categories
 
+This section answers the question: in which categories can maps be added, and maps between direct sums be written as matrices, as for modules? It starts with one map of modules over a polynomial ring, written as a matrix, and computes its kernel and its cokernel.
+
+### A worked example
+
+Let $k$ be a field and $A = k[x, y]$. The module $A^2 = A \oplus A$ comes with the inclusions $\iota_1(a) = (a, 0)$ and $\iota_2(b) = (0, b)$ and the projections $p_1(a, b) = a$ and $p_2(a, b) = b$. They satisfy $p_1 \iota_1 = 1$, $p_2 \iota_2 = 1$, $p_1 \iota_2 = 0$, $p_2 \iota_1 = 0$ and $\iota_1 p_1 + \iota_2 p_2 = 1$, since $(a, 0) + (0, b) = (a, b)$. These five equations are all that is needed to write maps as matrices. A map $f: A^2 \to A$ satisfies $f = f(\iota_1 p_1 + \iota_2 p_2) = (f \iota_1) p_1 + (f \iota_2) p_2$, so it is determined by the two maps $f \iota_1, f \iota_2: A \to A$. A map $A \to A$ is multiplication by the image of $1$, so $\operatorname{Hom}_A(A, A) = A$ and $f$ is a row $(f_1 \ \ f_2)$ of elements of $A$. In the same way a map $g: A \to A^2$ satisfies $g = \iota_1 (p_1 g) + \iota_2 (p_2 g)$ and is a column.
+
+Take $f = (x \ \ y)$, so $f(a, b) = x a + y b$, and $g$ the column with entries $-y$ and $x$, so $g(c) = (-y c, x c)$. The composite $f g: A \to A$ is the product of the row and the column, $x(-y) + y x = 0$. So $g$ lands in $\ker f$. In fact $g$ is a kernel of $f$. Let $x a + y b = 0$. Then $x$ divides $y b$ in the factorial ring $A$, and $x$ and $y$ are coprime, so $b = x c$ for some $c \in A$. Then $x a = -x y c$, and $a = -y c$ since $A$ is a domain. So $(a, b) = g(c)$. Also $g$ is injective, since $x c = 0$ forces $c = 0$. So $\ker f = g(A) \cong A$. The image of $f$ is the ideal $(x, y)$, so the cokernel of $f$ is $A/(x, y) = k$, the map $A \to k$ that evaluates a polynomial at the origin. Together:
+$$0 \to A \xrightarrow{g} A^2 \xrightarrow{f} A \to k \to 0$$
+is exact. It is a resolution of the residue field of the origin of the plane by free modules, of the kind that Chapter 3 uses to compute derived functors.
+
+The kernel and the cokernel depend on the category. In the full subcategory of finitely generated free $A$-modules, $g$ is still a kernel of $f$, since its source $A$ is free. But the cokernel is $A \to 0$: if $h: A \to A^n$ satisfies $h f = 0$, then $t = h(1)$ satisfies $x t = h(f(1, 0)) = 0$, so $t = 0$ and $h = 0$. The module $k$ is not free, and the subcategory replaces it by $0$, as in Example P2.2.7 below.
+
 ### Statement
 
 **Definition P2.2.1 (preadditive category).** A category $\mathcal{A}$ is *preadditive* if each set $\operatorname{Hom}(A, B)$ is an abelian group and composition is bilinear: $(g + g') \circ f = g \circ f + g' \circ f$ and $g \circ (f + f') = g \circ f + g \circ f'$.
@@ -27,7 +39,7 @@ Lean: Mathlib `CategoryTheory.Limits.HasZeroObject` and `CategoryTheory.Limits.H
 **Definition P2.2.3 (biproduct).** Let $\mathcal{A}$ be preadditive. A *biproduct* of $A_1$ and $A_2$ is an object $A_1 \oplus A_2$ with maps $\iota_k: A_k \to A_1 \oplus A_2$ and $p_k: A_1 \oplus A_2 \to A_k$ such that
 $$p_1 \iota_1 = 1_{A_1}, \quad p_2 \iota_2 = 1_{A_2}, \quad p_1 \iota_2 = 0, \quad p_2 \iota_1 = 0, \quad \iota_1 p_1 + \iota_2 p_2 = 1_{A_1 \oplus A_2}.$$
 
-Lean: Mathlib `CategoryTheory.Limits.BinaryBiproduct` and `CategoryTheory.Limits.biprod` (written `X ⊞ Y`).
+Lean: Mathlib `CategoryTheory.Limits.BinaryBicone`, `CategoryTheory.Limits.HasBinaryBiproduct` and `CategoryTheory.Limits.biprod` (written `X ⊞ Y`), with the maps `biprod.inl`, `biprod.inr`, `biprod.fst` and `biprod.snd`.
 
 **Proposition P2.2.4 (products are biproducts).** In a preadditive category, a biproduct $(A_1 \oplus A_2, \iota, p)$ is a product with the projections $p_k$ and a coproduct with the inclusions $\iota_k$. Conversely, if a product $A_1 \times A_2$ exists, it is a biproduct, with $\iota_1 = (1, 0)$ and $\iota_2 = (0, 1)$.
 
@@ -63,10 +75,12 @@ A kernel is a monomorphism: if $k u = k v$, then both $u$ and $v$ are the factor
 4. (B) Show that a functor between additive categories that preserves finite biproducts is additive.
 5. (B) Let $\mathcal{A}$ be additive and $A$ an object. Show that $\operatorname{End}(A) = \operatorname{Hom}(A, A)$ is a ring, and that $\operatorname{Hom}(A, -)$ is an additive functor to the category of right $\operatorname{End}(A)$-modules.
 6. (B) Let $\mathcal{F}$ be the category of finitely generated free abelian groups. Show that every map in $\mathcal{F}$ has a kernel and a cokernel in $\mathcal{F}$, and compute the cokernel of $\mathbb{Z}^2 \to \mathbb{Z}^2$ given by the matrix with rows $(2, 0)$ and $(0, 3)$. (Hint: the cokernel in $\mathcal{F}$ is the quotient of the module cokernel by its torsion.)
+7. (A) Let $\mathcal{A}$ be additive and let $f: A_1 \oplus A_2 \to B_1 \oplus B_2$. Put $f_{ij} = p_i f \iota_j: A_j \to B_i$. Show that $f = \sum_{i, j} \iota_i f_{ij} p_j$, that $f$ is determined by the matrix $(f_{ij})$, and that the matrix of a composite is the product of the matrices. (Hint: insert $1 = \iota_1 p_1 + \iota_2 p_2$ on both sides of $f$.)
+8. (C) Let $A = k[x, y, z]$ with $k$ a field, and let $f: A^3 \to A$ be $f(a, b, c) = x a + y b + z c$. Let $K = \ker f$ and $\mathfrak{m} = (x, y, z)$. Show that $K$ contains $(y, -x, 0)$, $(z, 0, -x)$ and $(0, z, -y)$, that $K \otimes_A \operatorname{Frac}(A)$ has dimension $2$, and that $K$ is not a free module. (Hint: $K$ is graded, it has no nonzero element with constant entries, and its elements with linear entries form a space of dimension $9 - 6 = 3$. So $\dim_k K/\mathfrak{m} K \geq 3$, while a free module $F$ of rank $2$ has $\dim_k F/\mathfrak{m} F = 2$.)
 
 ### Lean
 
-Mathlib has `CategoryTheory.Preadditive` for the group structure on Hom sets, `Limits.HasZeroObject` and `Limits.HasZeroMorphisms` for zero objects and zero maps, `Limits.biprod` for binary biproducts, and `Functor.Additive` for additive functors. The construction of biproducts from products in a preadditive category is `HasBinaryBiproducts.of_hasBinaryProducts`. Kernels and cokernels are `Limits.kernel` and `Limits.cokernel`. Mathlib has no single class for additive categories; it uses the combination of these classes. The handbook adds no `MinimalModel` node here.
+Mathlib has `CategoryTheory.Preadditive` for the group structure on Hom sets, `Limits.HasZeroObject` and `Limits.HasZeroMorphisms` for zero objects and zero maps, `Limits.BinaryBicone` and `Limits.biprod` for binary biproducts, and `Functor.Additive` for additive functors. The construction of biproducts from products in a preadditive category is `HasBinaryBiproducts.of_hasBinaryProducts`. The matrix calculus of the worked example and of Exercise 7 is `Limits.biprod.lift` and `Limits.biprod.desc` for columns and rows, and `CategoryTheory.Biprod.ofComponents` for the map $A_1 \oplus A_2 \to B_1 \oplus B_2$ with four given components, in `Mathlib.CategoryTheory.Preadditive.Biproducts`. Kernels and cokernels are `Limits.kernel` and `Limits.cokernel`. Mathlib has no single class for additive categories; it uses the combination of these classes. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

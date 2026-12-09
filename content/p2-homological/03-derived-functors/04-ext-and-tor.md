@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Ext and Tor
 
+This section answers the questions: what are the derived functors of $\operatorname{Hom}$ and of $\otimes$, can they be computed by resolving either variable, and what do they classify? It starts with the residue field of the origin of the plane, resolved by the complex of Section 3.1, and computes its $\operatorname{Ext}$ and $\operatorname{Tor}$.
+
+### A worked example
+
+Let $A = k[x, y]$ with $k$ a field, and let $k = A/(x, y)$ be the residue field of the origin. By Section 3.1, Exercise 6, the complex $K(x, y)$ is a free resolution of $k$:
+$$0 \to A \xrightarrow{c \mapsto (-y c,\ x c)} A^2 \xrightarrow{(u, v) \mapsto x u + y v} A \to k \to 0.$$
+By the balance theorem below, $\operatorname{Ext}^i_A(k, N)$ is the cohomology of $\operatorname{Hom}_A(P_\bullet, N)$ and $\operatorname{Tor}_i^A(k, N)$ is the homology of $P_\bullet \otimes_A N$, where $P_\bullet$ is this resolution with $k$ removed.
+
+Take $N = A$. Since $\operatorname{Hom}_A(A^r, A) = A^r$, the complex $\operatorname{Hom}_A(P_\bullet, A)$ is
+$$0 \to A \xrightarrow{c \mapsto (x c,\ y c)} A^2 \xrightarrow{(u, v) \mapsto -y u + x v} A \to 0$$
+in degrees $0$, $1$ and $2$: each map is the transpose of a map of the resolution. The first map is injective, so $\operatorname{Ext}^0 = \operatorname{Hom}_A(k, A) = 0$. If $x v = y u$, then $x$ divides $u$, say $u = x c$, and then $v = y c$. So the kernel of the second map is the image of the first, and $\operatorname{Ext}^1 = 0$. The image of the last map is the ideal $(x, y)$, so $\operatorname{Ext}^2 = A/(x, y) = k$. So
+$$\operatorname{Ext}^0_A(k, A) = 0, \qquad \operatorname{Ext}^1_A(k, A) = 0, \qquad \operatorname{Ext}^2_A(k, A) \cong k.$$
+The first nonzero $\operatorname{Ext}$ appears in degree $2$, the codimension of a point in the plane, and there it is $k$. This pattern says that $A$ is a Gorenstein ring at the origin, and it is the algebra behind the dualizing complexes of Section 8.4.
+
+Take $N = k$. Then $P_\bullet \otimes_A k$ is $0 \to k \to k^2 \to k \to 0$, and every map is $0$, since each entry $x$ or $y$ acts as $0$ on $k$. So
+$$\operatorname{Tor}_0^A(k, k) = k, \qquad \operatorname{Tor}_1^A(k, k) \cong k^2, \qquad \operatorname{Tor}_2^A(k, k) \cong k.$$
+Here $\operatorname{Tor}_1^A(k, k)$ is $\mathfrak{m}/\mathfrak{m}^2$ for $\mathfrak{m} = (x, y)$, by Example P2.3.37 below: the cotangent space of the plane at the origin, of dimension $2$.
+
 ### Statement
 
 Throughout, $A$ is a commutative ring and modules are $A$-modules. By Section 2.4 the category $\mathsf{Mod}_A$ has enough projectives and enough injectives.

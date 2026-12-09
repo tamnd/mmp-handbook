@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## Serre's conditions and extension of functions
 
+When does a function defined outside a closed subset of codimension two extend to the whole space? This section answers with Serre's condition $S_2$, through the depth of the ring in an ideal.
+
+### A worked example
+
+Let $A = k[x, y, z]/(xy)$, the union of the planes $x = 0$ and $y = 0$ in $\mathbb{A}^3$, which meet along the $z$-axis, and let $\mathfrak{m} = (x, y, z)$ be the ideal of the origin. Compare it with the two planes of Example P1.11.8 below, which meet only in a point. The question is whether every homomorphism $\mathfrak{m} \to A$, that is, every function on the surface minus the origin in the sense explained after the proposition on depth two and extension, comes from an element of $A$.
+
+1. The element $z$ is a nonzerodivisor on $A$, and $A/zA \cong k[x, y]/(xy)$, the node.
+2. The element $x + y$ is a nonzerodivisor on $k[x, y]/(xy)$. Indeed, if $(x + y)g = xyh$ in $k[x, y]$, then $x + y$ is prime to $x$ and to $y$ in the factorial ring $k[x, y]$, so it divides $h$, and $g \in (xy)$.
+3. The quotient $A/(z, x + y)A \cong k[x]/(x^2)$ is not zero, since $y = -x$ gives $xy = -x^2$.
+
+So $z, x + y$ is an $A$-sequence in $\mathfrak{m}$, $\operatorname{depth}_\mathfrak{m}(A) \geq 2$, and by the proposition on depth two and extension below, every homomorphism $\mathfrak{m} \to A$ is multiplication by an element of $A$. The function of Example P1.11.8, equal to $1$ on one plane and $0$ on the other, has no analogue here. Its candidate $g \in A$ with $g \equiv 1$ modulo $(y)$ and $g \equiv 0$ modulo $(x)$ cannot exist even away from the origin, since the planes share the punctured $z$-axis, where $g$ would be both $1$ and $0$.
+
+The same computation checks the proposition on $S_2$ below for the nonzerodivisor $x + y$. The ring $A/(x + y)A \cong k[x, z]/(x^2)$ has the single associated prime $(x)$, which is the prime $(x, y)$ of the $z$-axis in $A$, of height $1$. Since $A$ is a hypersurface, it is Cohen-Macaulay and satisfies $S_2$ everywhere, although it is not normal. Surfaces like this one, with $S_2$ and two smooth branches crossing transversally in codimension one, are the local models of the semi-log-canonical singularities of the minimal model program. The two planes meeting in a point fail $S_2$, and they are not of this kind.
+
 ### Statement
 
 Throughout, $A$ is a Noetherian ring. For a prime $\mathfrak{p}$, $\operatorname{depth} A_\mathfrak{p}$ is the depth of the local ring $A_\mathfrak{p}$ as in Section 10.1, and $\dim A_\mathfrak{p} = \operatorname{ht} \mathfrak{p}$.
@@ -87,7 +101,7 @@ Depth at least one in an ideal means that no element is killed by the whole idea
 
 ### Exercises
 
-1. (A) Show that every Noetherian ring satisfies $S_0$, and that a Noetherian domain satisfies $S_1$.
+1. (A) Show that every Noetherian ring satisfies $S_0$, and that a Noetherian domain satisfies $S_1$. Then let $A = k[x, y, z]/(xyz)$, the union of the three coordinate planes. Show that $z - x$, $y - x$ is an $A$-sequence in $\mathfrak{m} = (x, y, z)$, and deduce that every homomorphism $\mathfrak{m} \to A$ is multiplication by an element of $A$. (Hint: $A/(z - x) \cong k[x, y]/(x^2y)$, and $A/(z - x, y - x) \cong k[x]/(x^3)$.)
 2. (A) Show that a Noetherian ring of dimension $1$ satisfies $S_2$ if and only if it satisfies $S_1$, if and only if it is Cohen-Macaulay.
 3. (A) Let $A = k[x, y, z]/(xy, xz)$, the union of a plane and a line. Find the primes where $S_2$ fails, and give a homomorphism $\mathfrak{m} \to A$ that does not extend, with $\mathfrak{m} = (x, y, z)$.
 4. (B) Let $A$ be a Noetherian ring and $I$ an ideal with $\operatorname{depth}_I(A) \geq 2$. Show that $\operatorname{Hom}_A(I^n, A) = A$ for every $n \geq 1$. (Hint: $I^n$ and $I$ have the same radical; use the lemma on homomorphisms in Section 10.1 twice.)
@@ -95,9 +109,13 @@ Depth at least one in an ideal means that no element is killed by the whole idea
 6. (B) In the example of the non-normal surface, show that $A_{t^4}$ and $A_{s^4}$ are normal, and deduce that $f = s^2t^2$ lies in $A_\mathfrak{p}$ for every prime $\mathfrak{p}$ of height one. (Hint: $A_{s^4} = k[s^4, s^{-4}, t/s]$.)
 7. (C) Let $A$ satisfy $S_2$, $I$ as in the proposition on codimension two, and $U = \operatorname{Spec} A \setminus V(I)$. Let $I = (a_1, \dots, a_r)$ and let $f_i \in A_{a_i}$ satisfy $f_i = f_j$ in $A_{a_ia_j}$ for all $i, j$. Show that there is a unique $f \in A$ with $f = f_i$ in $A_{a_i}$ for all $i$. (Hint: some power $a_i^N$ makes all $a_i^N f_i$ lie in $A$; apply the proposition to $I' = (a_1^N, \dots, a_r^N)$.)
 
+8. (B) Let $A = k[x, y, z, w]/((x, y) \cap (z, w))$, the two planes of Example P1.11.8, and $s = x + z$, a nonzerodivisor by Example P1.10.11. Show that $A/sA \cong k[x, y, w]/(x^2, xy, xw, yw)$, and that $(x^2, xy, xw, yw) = (x, y) \cap (x, w) \cap (x^2, y, w)$. Deduce again from the proposition on $S_2$ that $A$ fails $S_2$ at the origin, and describe the hyperplane section $s = 0$ geometrically. (Hint: the ideal $(x, y, w)$ of the origin is an embedded prime of $A/sA$, and it has height $2$ in $A$.)
+
 ### Lean
 
-Mathlib has depth, `Ideal.depth` and `IsLocalRing.depth`, and the comparison with regular sequences, but it does not define Serre's conditions $R_k$ and $S_k$. The lemma on localization of associated primes in this form, the propositions on $S_2$ and on extension, and the Hartogs property for $S_2$ domains are not in Mathlib. The handbook adds no `MinimalModel` node here.
+Mathlib has depth, `Ideal.depth` and `IsLocalRing.depth`, and the comparison with regular sequences, but it does not define Serre's conditions $R_k$ and $S_k$. The lemma on localization of associated primes in this form, the propositions on $S_2$ and on extension, and the Hartogs property for $S_2$ domains are not in Mathlib.
+
+mmp-lean proves the Hartogs property on normal varieties, the geometric form of the theorem for normal domains. `MinimalModel.IsHartogsAt`, in `MinimalModel/Fidelity/SmoothLc.lean`, says that a rational function with no pole along the prime divisors through a point lies in the stalk at that point. `MinimalModel.NormalVariety.isHartogsAt` proves it at every point of a normal variety, through `MinimalModel.exists_algebraMap_stalk_eq_of_ordAt_nonneg`, and `MinimalModel.exists_germToFunctionField_eq_of_ordAt_nonneg` gives the version on an open set, all in `MinimalModel/Surface/Hartogs.lean`. The scheme-level statement is `AlgebraicGeometry.Scheme.exists_algebraMap_stalk_eq_of_ord_nonneg`, in `MinimalModel/ForMathlib/SchemeHartogs.lean`.
 
 ### Notes and history
 

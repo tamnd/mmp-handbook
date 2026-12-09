@@ -12,6 +12,16 @@ reviewed_by: []
 ---
 ## Integral elements and integral closure
 
+When does an element satisfy a monic equation, and why do such elements form a ring? This section answers with finitely generated modules and the determinant trick, and reads integrality as the condition that a function stays bounded over the base.
+
+### A worked example
+
+**The determinant trick on a cubic curve.** Let $\operatorname{char} k \neq 2$, let $C$ be the curve $y^2 = x^3 - x$, and let $B = k[x, y]/(y^2 - x^3 + x)$ over $A = k[x]$. Every element of $B$ is $p + qy$ with unique $p, q \in k[x]$, so $B$ is a free $A$-module with basis $1, y$. Take $b = x + y$. Multiplication by $b$ sends $1$ to $x + y$ and $y$ to $xy + y^2 = (x^3 - x) + xy$, so its matrix in the basis $1, y$ is
+$$\begin{pmatrix} x & x^3 - x \\ 1 & x \end{pmatrix},$$
+with characteristic polynomial $T^2 - 2xT + x^2 - x^3 + x$. By the determinant trick in the proof of Proposition P1.4.2, $b$ is a root of it. Directly: $b^2 = x^2 + 2xy + x^3 - x$ and $2xb = 2x^2 + 2xy$, so $b^2 - 2xb + x^2 - x^3 + x = 0$. In the same way $p + qy$ is a root of $T^2 - 2pT + p^2 - q^2(x^3 - x)$, whose coefficients are minus the trace and the determinant of multiplication by $p + qy$. Over a point $x = a$ the two roots are $a \pm \sqrt{a^3 - a}$, the values of $b$ at the two points of $C$ over $a$: the monic equation lists the values of $b$ along the fibre.
+
+The element $1/y$ of the fraction field is not integral over $A$. If $y^{-n} + a_1 y^{-n+1} + \dots + a_n = 0$ with $a_i \in k[x]$, multiplying by $y^n$ gives $1 = -y(a_1 + a_2 y + \dots + a_n y^{n-1})$, so $1 \in yB$. But $yB \subseteq (x, y)$, which is a proper ideal since $B/(x, y) \cong k$. Geometrically, $1/y$ has poles at the three points $(0, 0)$ and $(\pm 1, 0)$ where $y = 0$, so it does not stay bounded over $A$.
+
 ### Statement
 
 **Definition P1.4.1 (integral elements).** Let $A \subseteq B$ be rings, or more generally let $B$ be an $A$-algebra. An element $b \in B$ is *integral* over $A$ if it is a root of a monic polynomial with coefficients in $A$:
@@ -67,10 +77,12 @@ For varieties, let $A \subseteq B$ be finitely generated $k$-algebras, $X = \ope
 3. (B) Let $f \in k[x, y]$ have total degree $d$ and let $f_d$ be its homogeneous part of degree $d$. Show that $k[x, y]/(f)$ is integral over $k[x]$ if $f_d(0, 1) \neq 0$. Interpret this with the points at infinity of the curve $f = 0$.
 4. (B) Let $A \subseteq B$ be domains with $B$ integral over $A$. Show that $\operatorname{Frac}(B)$ is algebraic over $\operatorname{Frac}(A)$, and that every $x \in \operatorname{Frac}(B)$ is $b/a$ with $b \in B$ and $a \in A$.
 5. (B) Let a finite group $G$ act on a ring $B$ by ring automorphisms. Show that $B$ is integral over $B^G$ (Hint: $\prod_{g \in G} (X - g b)$.) If $B$ is a finitely generated $k$-algebra and $G$ acts by $k$-automorphisms, deduce with the Artin-Tate lemma of Section 3.2 that $B^G$ is a finitely generated $k$-algebra.
+6. (A) Let $B = k[x, y]/(y^3 - x)$ over $A = k[x]$, with basis $1, y, y^2$. Write the matrix of multiplication by $b = y + y^2$ and show that $b^3 - 3xb - x^2 - x = 0$. (Hint: $by = y^2 + x$ and $by^2 = x + xy$.)
+7. (B) Let $A \subseteq B$ be domains with $B$ integral over $A$, and let $0 \neq b \in B$. Show that $bB \cap A \neq 0$. (Hint: the constant term of an integral equation of least degree.) Deduce that the image of $V(b) \subseteq \operatorname{Spec} B$ lies in a proper closed subset $V(a)$ of $\operatorname{Spec} A$, and find $a$ for $b = y$ in the worked example.
 
 ### Lean
 
-Mathlib defines `IsIntegral R x` for an element of an `R`-algebra and `Algebra.IsIntegral R A` for an algebra, and the subalgebra `integralClosure R A`. The forms of integrality are `IsIntegral.fg_adjoin_singleton` and `IsIntegral.of_mem_of_fg`, the ring structure is `IsIntegral.add` and `IsIntegral.mul`, and transitivity is `isIntegral_trans`. Finite equals integral of finite type is `Algebra.finite_iff_isIntegral_and_finiteType`. The handbook adds no `MinimalModel` node here.
+Mathlib defines `IsIntegral R x` for an element of an `R`-algebra and `Algebra.IsIntegral R A` for an algebra, and the subalgebra `integralClosure R A`. The forms of integrality are `IsIntegral.fg_adjoin_singleton` and `IsIntegral.of_mem_of_fg`, the ring structure is `IsIntegral.add` and `IsIntegral.mul`, and transitivity is `isIntegral_trans`. Finite equals integral of finite type is `Algebra.finite_iff_isIntegral_and_finiteType`. mmp-lean proves an integral equation of the same kind in `MinimalModel/Fidelity/Conifold.lean`: on the conifold $ab = cd$, `MinimalModel.isIntegralElem_conifoldMono_three` says that $d$ is a root of $X^2 - (c + d)X + ab$ over the polynomial ring in $a$, $b$ and $c + d$. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

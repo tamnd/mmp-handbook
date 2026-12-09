@@ -12,6 +12,25 @@ reviewed_by: []
 ---
 ## Regular sequences and depth
 
+How many elements of an ideal can cut a module down one step at a time, each a nonzerodivisor on what is left? This section shows that the answer, the depth, does not depend on the choices, computes it by the vanishing of Ext, and bounds it by the dimension.
+
+### A worked example
+
+Let $A = k[x, y, z]_{(x, y, z)}/(xy - z^2)$, the local ring of the quadric cone at its vertex, and let $\mathfrak{p} = (x, z)$, the ideal of the line $x = z = 0$ on the cone. Section 9.3 showed that $\mathfrak{p}$ has an infinite periodic resolution. Here is its depth as an $A$-module.
+
+Write $B = k[x, y, z]/(xy - z^2)$, so that $A$ is the localization of $B$ at $\mathfrak{m} = (x, y, z)$. The map $x \mapsto s^2$, $y \mapsto t^2$, $z \mapsto st$ identifies $B$ with $k[s^2, st, t^2] \subseteq k[s, t]$, the span of the monomials $s^at^b$ with $a + b$ even (Example P1.10.18). In this picture the ideal $\mathfrak{p}B = s^2B + stB$ is the span of the monomials $s^at^b$ with $a + b$ even and $a \geq 1$. Indeed, if $b = 0$, then $a \geq 2$ is even and $s^a = s^2 \cdot s^{a-2}$, and if $b \geq 1$, then $s^at^b = st \cdot s^{a-1}t^{b-1}$. The following steps compute the depth.
+
+1. The element $x$ is a nonzerodivisor on $\mathfrak{p}B$, since $B$ is a domain.
+2. The submodule $x\mathfrak{p}B = s^2 \cdot \mathfrak{p}B$ is the span of the monomials of $\mathfrak{p}B$ with $a \geq 3$. Multiplication by $y = t^2$ sends distinct monomials to distinct monomials and does not change $a$. So if $u \in \mathfrak{p}B$ and $yu \in x\mathfrak{p}B$, then every monomial of $u$ has $a \geq 3$, and $u \in x\mathfrak{p}B$. So $y$ is a nonzerodivisor on $\mathfrak{p}B/x\mathfrak{p}B$.
+3. The submodule $y\mathfrak{p}B$ is the span of the monomials of $\mathfrak{p}B$ with $b \geq 2$. So $\mathfrak{p}B/(x, y)\mathfrak{p}B$ has basis the monomials with $a \in \{1, 2\}$, $b \in \{0, 1\}$ and $a + b$ even, that is, the images of $s^2 = x$ and $st = z$. It is a $k$-vector space of dimension $2$, and $\mathfrak{m}$ kills it, since $\mathfrak{m}\mathfrak{p}B$ is spanned by monomials of $\mathfrak{p}B$ with $a + b \geq 4$, and these have $a \geq 3$ or $b \geq 2$.
+
+Localization at $\mathfrak{m}$ is exact, so $x, y$ stays a regular sequence on $\mathfrak{p} = \mathfrak{p}B_\mathfrak{m}$, and the quotient $\mathfrak{p}/(x, y)\mathfrak{p}$ is the same two dimensional space, since a module killed by $\mathfrak{m}$ does not change under localization at $\mathfrak{m}$. So $x, y$ is a $\mathfrak{p}$-sequence and $\operatorname{depth} \mathfrak{p} \geq 2$. The proposition on depth and dimension below gives $\operatorname{depth} \mathfrak{p} \leq \dim A = 2$. So $\operatorname{depth} \mathfrak{p} = 2$, and Rees's theorem gives
+$$
+\operatorname{Ext}^0_A(k, \mathfrak{p}) = \operatorname{Ext}^1_A(k, \mathfrak{p}) = 0, \qquad \operatorname{Ext}^2_A(k, \mathfrak{p}) \cong \operatorname{Hom}_A(k, \mathfrak{p}/(x, y)\mathfrak{p}) \cong k^2 .
+$$
+
+The module $\mathfrak{p}$ has full depth, but it is not free. A nonzero ideal of a domain has rank $1$, so a free $\mathfrak{p}$ would be principal, while $\mathfrak{p}/\mathfrak{m}\mathfrak{p}$ has basis the images of $x$ and $z$, so $\mathfrak{p}$ needs two generators. Over a regular local ring of dimension $2$ this cannot happen (Exercise 7). The Auslander-Buchsbaum formula below explains the infinite resolution of Section 9.3: if $\operatorname{pd} \mathfrak{p}$ were finite, it would be $\operatorname{depth} A - \operatorname{depth} \mathfrak{p} = 2 - 2 = 0$, since $\operatorname{depth} A = 2$ by Exercise 1, and $\mathfrak{p}$ would be free. Geometrically, the line is a Weil divisor on the cone that is not Cartier at the vertex, and its ideal is a module of depth $2$. Modules of this kind are the Cohen-Macaulay modules of Section 10.2, and on a normal surface they are the reflexive modules of Chapter 11.
+
 ### Statement
 
 Throughout, $A$ is a Noetherian ring, $M$ and $N$ are finitely generated $A$-modules and $I$ is an ideal. The section uses the functors $\operatorname{Ext}^i_A(N, M)$, computed as the cohomology of $\operatorname{Hom}_A(P_\bullet, M)$ for a projective resolution $P_\bullet$ of $N$. The standard facts used are these (Eisenbud, appendix on homological algebra): $\operatorname{Ext}^0_A(N, M) = \operatorname{Hom}_A(N, M)$; a short exact sequence in either variable gives a long exact sequence; $\operatorname{Ext}^i_A(N, M)$ is a finitely generated $A$-module, and for $a \in A$ multiplication by $a$ on it is the map induced by multiplication by $a$ on $N$, and also the map induced by multiplication by $a$ on $M$; and for a flat ring map $A \to B$ with $B$ Noetherian, $\operatorname{Ext}^i_B(N \otimes_A B, M \otimes_A B) \cong \operatorname{Ext}^i_A(N, M) \otimes_A B$.
@@ -105,9 +124,9 @@ The elements $s = x + z$ and $t = y + w$ act on $B$ as $(x, z)$ and $(y, w)$, so
 
 ### Exercises
 
-1. (A) Show that $x_1, \dots, x_d$ is a regular sequence in $k[x_1, \dots, x_d]$ and in $k[[x_1, \dots, x_d]]$.
+1. (A) Let $A = k[x, y, z]_{(x, y, z)}/(xy - z^2)$. Show that $x, y$ is an $A$-sequence, that $\operatorname{depth} A = 2$, and that $\operatorname{Ext}^2_A(k, A) \cong k$. (Hint: $A/xA$ is a localization of $k[y, z]/(z^2)$, which is a free $k[y]$-module with basis $1, z$.)
 2. (A) Let $A$ be a Noetherian local ring with $\operatorname{depth} A = 0$ and $\dim A \geq 1$. Show that $A$ has an embedded associated prime.
-3. (A) Let $A = k[x, y]_{(x, y)}/(x^2, xy)$. Compute $\operatorname{Hom}_A(k, A)$ and check that $\operatorname{Ext}^0_A(k, A) \neq 0$.
+3. (B) Let $A = k[x, y]_{(x, y)}$ with maximal ideal $\mathfrak{m}$. Compute $\operatorname{depth} \mathfrak{m}$ in two ways: with Exercise 4 applied to $0 \to \mathfrak{m} \to A \to k \to 0$ together with Exercise 7, and with the Auslander-Buchsbaum formula applied to the resolution $0 \to A \to A^2 \to \mathfrak{m} \to 0$, where the first map is $1 \mapsto (-y, x)$ and the second is $(a, b) \mapsto ax + by$. Compare with the worked example, where the ideal of a line on the quadric cone has depth $2$. (Hint: the answer is $1$.)
 4. (B) Let $(A, \mathfrak{m})$ be local and $0 \to M' \to M \to M'' \to 0$ exact with all three modules nonzero. Show that $\operatorname{depth} M \geq \min(\operatorname{depth} M', \operatorname{depth} M'')$ and $\operatorname{depth} M' \geq \min(\operatorname{depth} M, \operatorname{depth} M'' + 1)$.
 5. (B) Let $A$ be a Noetherian domain and $I \neq A$ a nonzero ideal. Show that $\operatorname{depth}_I(A) \geq 1$, and that $\operatorname{depth}_I(A) \leq \operatorname{ht} I$. (Hint: localize at a minimal prime of $I$ and use the proposition on depth and dimension.)
 6. (B) Let $(A, \mathfrak{m})$ be local and $x, y \in \mathfrak{m}$ an $M$-sequence. Show that $y, x$ is an $M$-sequence. (Hint: if $yu = 0$ in $M$, write $u = xv$ and use Krull's intersection theorem to show that $u = 0$.)
@@ -116,7 +135,7 @@ The elements $s = x + z$ and $t = y + w$ act on $B$ as $(x, z)$ and $(y, w)$, so
 
 ### Lean
 
-Mathlib defines regular sequences as `RingTheory.Sequence.IsWeaklyRegular` and `RingTheory.Sequence.IsRegular`, and proves `IsLocalRing.isRegular_of_perm`, the invariance under permutation for Noetherian modules over a local ring. It defines depth through Ext as `ModuleCat.depth`, `Ideal.depth` and `IsLocalRing.depth`, and proves Rees's theorem as `ModuleCat.exists_isRegular_tfae` and `Ideal.depth_eq_sSup_length_isRegular`. The bound by the dimension, the invariance under completion and the Auslander-Buchsbaum formula are not in Mathlib. The handbook adds no `MinimalModel` node here.
+Mathlib defines regular sequences as `RingTheory.Sequence.IsWeaklyRegular` and `RingTheory.Sequence.IsRegular`, and proves `IsLocalRing.isRegular_of_perm`, the invariance under permutation for Noetherian modules over a local ring. It defines depth through Ext as `ModuleCat.depth`, `Ideal.depth` and `IsLocalRing.depth`, and proves Rees's theorem as `ModuleCat.exists_isRegular_tfae` and `Ideal.depth_eq_sSup_length_isRegular`. The two inequalities of Exercise 4 are `ModuleCat.depth_min_fst_trd_le_snd_right` and `ModuleCat.depth_min_snd_trd_add_one_le_fst_right`, stated for the depth with respect to any module $N$, so for $N = A/I$ as well as $N = k$. The bound by the dimension, the invariance under completion and the Auslander-Buchsbaum formula are not in Mathlib. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

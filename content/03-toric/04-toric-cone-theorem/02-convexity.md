@@ -12,6 +12,40 @@ reviewed_by: []
 ---
 ## Support functions and the combinatorial cone theorem
 
+A divisor on a toric variety is nef when it is nonnegative on every wall curve. This section answers the question: how does this finite set of inequalities show up in the fan, and why are the walls enough?
+
+### A worked example
+
+Take the five-ray surface of Chapter 3, with $u_1 = (1, 0)$, $u_2 = (1, 1)$, $u_3 = (0, 1)$, $u_4 = (-1, 0)$, $u_5 = (0, -1)$ and the cones $\sigma_i = \operatorname{Cone}(u_i, u_{i+1})$, indices mod 5. All five cones are smooth. The wall relations at the rays are
+
+$$u_5 + u_2 = u_1, \qquad u_1 + u_3 = u_2, \qquad u_2 + u_4 = u_3, \qquad u_3 + u_5 = 0, \qquad u_4 + u_1 = 0,$$
+
+so by part 2 of Theorem 3.4.5, for $D = \sum a_i D_i$,
+
+$$D \cdot D_1 = a_5 + a_2 - a_1, \quad D \cdot D_2 = a_1 + a_3 - a_2, \quad D \cdot D_3 = a_2 + a_4 - a_3, \quad D \cdot D_4 = a_3 + a_5, \quad D \cdot D_5 = a_4 + a_1.$$
+
+Let $D = D_3 + D_4 + D_5$, so $a = (0, 0, 1, 1, 1)$. Its data $m_i = m_{\sigma_i}$ solve $\langle m_i, u_i \rangle = -a_i$ and $\langle m_i, u_{i+1} \rangle = -a_{i+1}$:
+
+$$m_1 = (0, 0), \qquad m_2 = (1, -1), \qquad m_3 = (1, -1), \qquad m_4 = (1, 1), \qquad m_5 = (0, 1).$$
+
+For instance $m_4 = (1, 1)$ takes the value $-1$ on $u_4 = (-1, 0)$ and on $u_5 = (0, -1)$. The support function is $\varphi_D(x, y) = \langle m_i, (x, y) \rangle$ on $\sigma_i$. Each $m_i$ lies above $\varphi_D$: on $\sigma_1$, where $x \ge y \ge 0$, the values of the other forms are $x - y \ge 0$, $x + y \ge 0$ and $y \ge 0$. The other four cones are checked in the same way, and
+
+$$\varphi_D(x, y) = \min(0, \ x - y, \ x + y, \ y).$$
+
+So $\varphi_D$ is convex by Proposition 3.4.12. The wall inequality of Theorem 3.4.13 compares $\langle m_{i-1}, u_{i+1} \rangle$ with $-a_{i+1}$ at the wall $u_i$:
+
+| wall | $\langle m_{i-1}, u_{i+1} \rangle$ | $-a_{i+1}$ | difference |
+|---|---|---|---|
+| $u_1$ | $\langle (0, 1), (1, 1) \rangle = 1$ | $0$ | $1$ |
+| $u_2$ | $\langle (0, 0), (0, 1) \rangle = 0$ | $-1$ | $1$ |
+| $u_3$ | $\langle (1, -1), (-1, 0) \rangle = -1$ | $-1$ | $0$ |
+| $u_4$ | $\langle (1, -1), (0, -1) \rangle = 1$ | $-1$ | $2$ |
+| $u_5$ | $\langle (1, 1), (1, 0) \rangle = 1$ | $0$ | $1$ |
+
+The differences are the numbers $D \cdot D_i = 1, 1, 0, 2, 1$ of the formulas above, as Theorem 3.4.4 says for smooth cones. All are $\ge 0$, which agrees with the convexity. The function is not strictly convex, since $m_2 = m_3$, and this is the wall $u_3$ with $D \cdot D_3 = 0$. On $\sigma_2 \cup \sigma_3 = \operatorname{Cone}(u_2, u_4)$ the function is the single form $x - y$, so $D$ is pulled back from the surface whose fan has the rays $u_1, u_2, u_4, u_5$. That fan is smooth with $u_1 + u_4 = 0$ and $u_2 + u_5 = u_1$, so it is the fan of $\mathbb{F}_1$, and the map contracts the curve $D_3$.
+
+A divisor that fails: for $D_2$, $m_1 = (0, -1)$, and at the wall $u_2$ the inequality $\langle m_1, u_3 \rangle = -1 \ge -a_3 = 0$ is false. The difference is $-1 = D_2^2$. On the segment from $u_1$ to $u_3$, $\varphi_{D_2}$ is $0$ at both ends and $-\frac12$ at the midpoint $\frac12 u_2$, below the chord.
+
 ### Statement
 
 In this section $\Sigma$ is a complete fan in $N_{\mathbb{R}} \cong \mathbb{R}^n$, and divisors may have real coefficients. A *torus-invariant $\mathbb{R}$-divisor* is a formal sum $D = \sum_\rho a_\rho D_\rho$ with $a_\rho \in \mathbb{R}$. It is *$\mathbb{R}$-Cartier on the fan* if for each $\sigma \in \Sigma$ there is $m_\sigma \in M_{\mathbb{R}}$ with $\langle m_\sigma, u_\rho \rangle = -a_\rho$ for all $\rho \in \sigma(1)$. On a simplicial fan every $D$ has this property, since the $u_\rho$ of a cone are independent. For a $\mathbb{Q}$-divisor it is the $\mathbb{Q}$-Cartier condition of Theorem 3.3.20, part 1.
@@ -46,11 +80,11 @@ Also, $\varphi_D$ is strictly convex if and only if $D \cdot V(\tau) > 0$ for ea
 
 Node: MM6EHAYFKV · Lean: `MinimalModel.Toric.toricConeTheorem`
 
-Part 1 is called *$D$ is nef* in the Lean library, and in Section 3 it becomes the nefness of $D$ on $X_\Sigma$. The equivalence of parts 1 and 3 is the Lean theorem. The statement about strict convexity is not in Lean.
+Part 1 is called *$D$ is nef* in the Lean library, and in Section 3 it becomes the nefness of $D$ on $X_\Sigma$. The equivalence of parts 1 and 3 is the Lean theorem. One direction of the statement about strict convexity is `MinimalModel.Toric.Fan.WallData.degree_pos_of_isAmple` (in `MinimalModel/Toric/Trichotomy.lean`): a divisor with a strictly convex support function, `MinimalModel.Toric.Fan.IsAmple` (in `MinimalModel/Toric/Program.lean`), has positive degree on every wall. The converse is not yet in Lean.
 
 **Theorem 3.4.14 (local to global).** Let $\Sigma$ be a complete fan, not necessarily simplicial, and $\varphi$ a support function. If $\varphi$ satisfies the wall inequality at every wall, in the form $\langle m_\sigma, x \rangle \ge \varphi(x)$ for all $x \in \sigma'$ and every wall pair $(\sigma, \sigma')$, then $\varphi$ is convex.
 
-Lean: `MinimalModel.Toric.Fan.concaveOn_iff_forall_isConvexAcross`, with the hypothesis that every cone of the fan is a closed subset of $N_{\mathbb{R}}$. For simplicial fans the hypothesis is proved, and the result is `MinimalModel.Toric.Fan.concaveOn_iff_forall_isConvexAcross_of_isSimplicialFan`.
+Lean: `MinimalModel.Toric.Fan.concaveOn_iff_forall_isConvexAcross` (in `MinimalModel/Toric/ConeTheorem.lean`), with the hypothesis that every cone of the fan is a closed subset of $N_{\mathbb{R}}$. The hypothesis holds for every fan, by `MinimalModel.Toric.Fan.isClosed_of_mem` (in `MinimalModel/Toric/ConeClosed.lean`). For simplicial fans the theorem is also stated without it, as `MinimalModel.Toric.Fan.concaveOn_iff_forall_isConvexAcross_of_isSimplicialFan` (in `MinimalModel/Toric/ConeTheorem.lean`).
 
 ### Proof in words
 
@@ -110,12 +144,14 @@ For strict convexity, assume $\varphi_D$ convex. If $D \cdot V(\tau) = 0$ for so
 4. (B) Show that a support function that is convex and also satisfies the reverse inequality is linear. Deduce that if $D \cdot V(\tau) = 0$ for every wall of a complete simplicial fan, then $D$ is the divisor of a real character: $a_\rho = \langle m, u_\rho \rangle$ for one $m \in M_{\mathbb{R}}$.
 5. (B) Let $\Sigma$ be the complete fan in $\mathbb{R}^2$ with the rays $(1, 0)$, $(0, 1)$, $(-1, -1)$ and the star subdivision at $(1, 1)$, the fan of the blow-up of $\mathbb{P}^2$ at a fixed point. List its four walls and the wall inequalities, and find the cone of $(a_\rho) \in \mathbb{R}^4$ with $\varphi_D$ convex.
 6. (C) Let $\Sigma$ be a fan, not necessarily complete, whose support $|\Sigma|$ is convex and of dimension $n$. Adapt the proof of Theorem 3.4.14 to show: if a support function satisfies the wall inequality at every wall pair of $\Sigma$, then it is convex on $|\Sigma|$. Apply it to the fan $\Sigma_+$ of Example 3.4.18 and the divisor $D_2$.
+7. (A) On the five-ray surface of the worked example, let $D = D_1 + D_2 + D_3$. Find the five data $m_i$, write $\varphi_D$ as a minimum of linear forms, and find the walls with $D \cdot D_i = 0$. (Hint: the data are $(-1, 0)$, $(0, -1)$, $(0, -1)$, $(0, 0)$, $(-1, 0)$, so $\varphi_D = \min(-x, -y, 0)$. The degrees are $0, 1, 0, 1, 1$. The function is linear on the three cones $\operatorname{Cone}(u_5, u_2)$, $\operatorname{Cone}(u_2, u_4)$ and $\operatorname{Cone}(u_4, u_5)$, the fan of $\mathbb{P}^2$ with rays $u_2, u_4, u_5$, so $D$ is the pull-back of a line and $D_1$, $D_3$ are the two contracted curves.)
+8. (B) On the same surface, find the real numbers $t$ for which $D_t = D_4 + D_5 + t D_2$ has a convex support function, and those for which it is strictly convex. (Hint: $D_t \cdot D_i = 1 + t, -t, 1 + t, 1, 1$, so $\varphi_{D_t}$ is convex for $-1 \le t \le 0$ and strictly convex for $-1 < t < 0$. At $t = -1$ the divisor is $D$ of Exercise 7 up to linear equivalence, since $D_4 \sim D_1 + D_2$ and $D_5 \sim D_2 + D_3$.)
 
 ### Lean
 
-- Status: proved. The combinatorial cone theorem is `MinimalModel.Toric.Fan.coneTheorem`: for a complete fan `F.IsComplete`, simplicial `F.IsSimplicialFan`, and an $\mathbb{R}$-Cartier divisor `F.IsRCartier D`, it states that `F.IsNef D` holds if and only if `0 ≤ W.degree D` for every wall pair `F.IsWallPair σ σ'` and every wall datum `W : F.WallData σ σ'`. The pinned form is `MinimalModel.Toric.toricConeTheorem`, which proves the statement `MinimalModel.Toric.ToricConeTheorem` of the file of pinned statements. A comparator job checks that the two agree.
-- Fidelity: `MinimalModel.Toric.Fan.IsNef` is defined as the existence of a support function of $D$ that is convex in the sense of this section (`ConcaveOn` in Mathlib). It is not the nefness of a line bundle, because the library does not construct the scheme $X_\Sigma$, its curves or its intersection numbers. So the Lean theorem is the equivalence of parts 1 and 3 of Theorem 3.4.13 on the fan, and not the geometric statement of Section 3. The degree `MinimalModel.Toric.Fan.WallData.degree` is $a_{n+1} - \sum c_i a_i$, a positive multiple of $D \cdot V(\tau)$ (Theorem 3.4.4), so the signs agree. The proof follows the proof above: `MinimalModel.Toric.Fan.isConvexAcross_of_concaveOn` is Proposition 3.4.12 for a wall, `MinimalModel.Toric.exists_forall_notMem` chooses the generic segment, `MinimalModel.Toric.chord_le_of_local` is the chord step, and `MinimalModel.Toric.Fan.IsWallPair.nonempty_wallData` shows that every wall pair of a simplicial fan has wall data, so the condition on degrees is not empty.
-- Fidelity of the general case: Theorem 3.4.14 for a complete fan that is not simplicial is `MinimalModel.Toric.Fan.concaveOn_iff_forall_isConvexAcross`, and it takes as a hypothesis that every cone is a closed set. Every finitely generated cone is closed, but Mathlib has no such lemma yet, so the library proves it only for simplicial cones (`MinimalModel.Toric.IsSimplicial.isClosed`).
+- Status: proved. The combinatorial cone theorem is `MinimalModel.Toric.Fan.coneTheorem` (in `MinimalModel/Toric/ConeTheorem.lean`): for a complete fan `F.IsComplete`, simplicial `F.IsSimplicialFan`, and an $\mathbb{R}$-Cartier divisor `F.IsRCartier D`, it states that `F.IsNef D` holds if and only if `0 ≤ W.degree D` for every wall pair `F.IsWallPair σ σ'` and every wall datum `W : F.WallData σ σ'`. The pinned form is `MinimalModel.Toric.toricConeTheorem` (same file), which proves the statement `MinimalModel.Toric.ToricConeTheorem` of the file of pinned statements, `MinimalModel/Statements/Toric.lean`. A comparator job checks that the two agree.
+- Fidelity: `MinimalModel.Toric.Fan.IsNef` (in `MinimalModel/Toric/Cone.lean`) is defined as the existence of a support function of $D$ that is convex in the sense of this section, which is `ConcaveOn` (in `Mathlib/Analysis/Convex/Function.lean`). It is not the nefness of a line bundle. The library has the variety $X_\Sigma$, its wall curves `MinimalModel.Toric.Fan.IsWallPair.wallCurve` (in `MinimalModel/Toric/WallCurve.lean`), and the intersection data `MinimalModel.Toric.Fan.intersectionData` of a projective simplicial $X_\Sigma$ (in `MinimalModel/Toric/IntersectionData.lean`), but not yet the link between `MinimalModel.Toric.Fan.IsNef` and nefness on $X_\Sigma$. So the Lean theorem is the equivalence of parts 1 and 3 of Theorem 3.4.13 on the fan, and not the geometric statement of Section 3. The degree `MinimalModel.Toric.Fan.WallData.degree` is $a_{n+1} - \sum c_i a_i$, a positive multiple of $D \cdot V(\tau)$ (Theorem 3.4.4), so the signs agree. The proof follows the proof above: `MinimalModel.Toric.Fan.isConvexAcross_of_concaveOn` is Proposition 3.4.12 for a wall, with the wall inequality `MinimalModel.Toric.IsConvexAcross` (in `MinimalModel/Toric/Cone.lean`) and `MinimalModel.Toric.Fan.WallData.degree_nonneg_iff` (same file) for its equivalence with $0 \le$ degree, `MinimalModel.Toric.exists_forall_notMem` chooses the generic segment, `MinimalModel.Toric.chord_le_of_local` is the chord step, and `MinimalModel.Toric.Fan.IsWallPair.nonempty_wallData` shows that every wall pair of a simplicial fan has wall data, so the condition on degrees is not empty.
+- Fidelity of the general case: Theorem 3.4.14 for a complete fan that is not simplicial is `MinimalModel.Toric.Fan.concaveOn_iff_forall_isConvexAcross`, and it takes as a hypothesis that every cone is a closed set. Every finitely generated cone is closed. Mathlib at the pinned version has no such lemma for `PointedCone` (in `Mathlib/Geometry/Convex/Cone/Pointed.lean`), so the library first proved it for simplicial cones (`MinimalModel.Toric.IsSimplicial.isClosed`, in `MinimalModel/Toric/ConeTheorem.lean`), and now proves it in general: `MinimalModel.Toric.isClosed_of_fg` and `MinimalModel.Toric.Fan.isClosed_of_mem` (in `MinimalModel/Toric/ConeClosed.lean`), by Carathéodory's theorem for cones.
 - Node MM6EHAYFKV is Theorem 3.4.13, parts 1 and 3. Its statement on the map is this combinatorial form.
 
 ### Notes and history

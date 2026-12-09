@@ -12,6 +12,14 @@ reviewed_by: []
 ---
 ## Noether normalization and its consequences
 
+Why is every affine variety a finite cover of an affine space? This section proves the Noether normalization lemma and deduces from it Zariski's lemma, the Jacobson property, the dimension of an affine domain as a transcendence degree and the finiteness of the normalization.
+
+### A worked example
+
+**The conifold as a double cover of space.** Let $A = k[x, y, z, w]/(xw - yz)$, the conifold, the cone over a smooth quadric surface and the base of the simplest flop. Put $s = y + z$. Since $y + z = s$ and $yz = xw$ in $A$, both $y$ and $z$ are roots of $T^2 - sT + xw$, so they are integral over $R = k[x, w, s]$. More precisely, substituting $z = s - y$ gives
+$$A \cong k[x, w, s, y]/(y^2 - sy + xw),$$
+so $A$ is a free $R$-module with basis $1, y$, and $x, w, s$ are algebraically independent. This is a Noether normalization with $d = 3$, by a linear change of variables, as Exercise 6 predicts over an infinite field. The finite map $\operatorname{Spec} A \to \mathbb{A}^3$, $(x, y, z, w) \mapsto (x, w, y + z)$, is a double cover. For $k$ algebraically closed with $\operatorname{char} k \neq 2$, the fibre over $(a, b, c)$ is cut out by $T^2 - cT + ab$. It consists of two points when $c^2 \neq 4ab$, and of one fat point of length $2$ when $c^2 = 4ab$. So the cover is branched along the quadric cone $c^2 = 4ab$ in $\mathbb{A}^3$, and over the vertex of this cone lies the vertex of the conifold.
+
 ### Statement
 
 **Theorem P1.4.27 (Noether normalization).** Let $k$ be a field and $A$ a finitely generated $k$-algebra. Then there are elements $y_1, \dots, y_d \in A$, algebraically independent over $k$, such that $A$ is finite over $k[y_1, \dots, y_d]$.
@@ -80,10 +88,12 @@ Geometrically, every affine variety $X$ of dimension $d$ admits a finite surject
 4. (B) Show that $\mathbb{Z}$ is a Jacobson ring and that $k[[t]]$ is not. Show that a field $K$ that is a finitely generated $\mathbb{Z}$-algebra is finite. (Hint: if $\mathbb{Q} \subseteq K$, Zariski's lemma makes $K$ finite over $\mathbb{Q}$, and the Artin-Tate lemma of Section 3.2 makes $\mathbb{Q}$ a finitely generated $\mathbb{Z}$-algebra, which it is not.)
 5. (B) Show that $\dim A/\mathfrak{p} + \operatorname{ht} \mathfrak{p} \leq \dim A$ for every ring $A$ and prime $\mathfrak{p}$. Show that $\dim A[x] = \dim A + 1$ when $A$ is a finitely generated $k$-domain. Chapter 5 proves equality in the first statement for finitely generated $k$-domains.
 6. (C) Let $k$ be infinite and $A = k[x_1, \dots, x_n]/I$. Show that for a general linear change of coordinates, the images of the first $d$ coordinates give a Noether normalization. (Hint: replace $f$ by its top degree part and choose the coordinates so that it does not vanish at the point $(0, \dots, 0, 1)$.)
+7. (A) Let $A = k[x, y, z]/(xyz - 1)$, a torus $(k^\times)^2$ in $\mathbb{A}^3$. With $u = x - z$ and $v = y - z$, show that $z^3 + (u + v)z^2 + uvz - 1 = 0$ in $A$, that $A$ is free of rank $3$ over $k[u, v]$, and that $\dim A = 2$.
+8. (B) Let $A = \mathbb{R}[x, y]/(x^2 + y^2 + 1)$, a circle with no real points. Show that $A$ is a domain, that every maximal ideal of $A$ has residue field $\mathbb{C}$, and that $(x, y^2 + 1)$ is one of them. Deduce from the Jacobson property that the maximal ideals of $A$ meet in $0$. (Hint: $A$ is free over $\mathbb{R}[x]$ with basis $1, y$, and a residue field $\mathbb{R}$ would give a real point.)
 
 ### Lean
 
-Mathlib proves Noether normalization as `exists_integral_inj_algHom_of_fg` and `exists_finite_inj_algHom_of_fg`, with an injective algebra map from `MvPolynomial (Fin s) k`. Jacobson rings are `IsJacobsonRing`, and finitely generated algebras over a Jacobson ring are Jacobson by `isJacobsonRing_of_finiteType`. Zariski's lemma is `finite_of_finite_type_of_isJacobsonRing`. The finiteness of the integral closure appears as `IsIntegralClosure.finite` in the separable case. The handbook adds no `MinimalModel` node here.
+Mathlib proves Noether normalization as `exists_integral_inj_algHom_of_fg` and `exists_finite_inj_algHom_of_fg`, with an injective algebra map from `MvPolynomial (Fin s) k`. Jacobson rings are `IsJacobsonRing`, and finitely generated algebras over a Jacobson ring are Jacobson by `isJacobsonRing_of_finiteType`. Zariski's lemma is `finite_of_finite_type_of_isJacobsonRing`. The finiteness of the integral closure appears as `IsIntegralClosure.finite` in the separable case. mmp-lean carries out the worked example in `MinimalModel/Fidelity/Conifold.lean`, in the notation $ab = cd$. There `MinimalModel.conifoldNoether` is the map $T_0 \mapsto a$, $T_1 \mapsto b$, $T_2 \mapsto c + d$ from the polynomial ring in three variables to the conifold ring, `MinimalModel.isIntegral_conifoldNoether` says that it is integral, and `MinimalModel.ringKrullDim_conifoldRing_le` deduces that the conifold has Krull dimension at most $3$. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

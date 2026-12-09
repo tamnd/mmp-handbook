@@ -12,6 +12,26 @@ reviewed_by: []
 ---
 ## The canonical divisor
 
+The canonical divisor is the divisor that the minimal model program studies. This section answers the question: what is $K_{X_\Sigma}$ in terms of the fan, and when is it Cartier or $\mathbb{Q}$-Cartier?
+
+### A worked example
+
+Take the five-ray surface of Section 3.1, with $u_1 = (1,0)$, $u_2 = (1,1)$, $u_3 = (0,1)$, $u_4 = (-1,0)$, $u_5 = (0,-1)$ and the cones $\sigma_i = \operatorname{Cone}(u_i, u_{i+1})$, indices mod 5. First compute $\omega = \frac{dx}{x} \wedge \frac{dy}{y}$, with $x = \chi^{(1,0)}$ and $y = \chi^{(0,1)}$, in the chart $U_{\sigma_1}$. Section 3.1 gives $U_{\sigma_1} = \operatorname{Spec} k[a, b]$ with $a = \chi^{(1,-1)}$, $b = \chi^{(0,1)}$, so $x = ab$ and $y = b$. Then
+
+$$\omega = \Bigl(\frac{da}{a} + \frac{db}{b}\Bigr) \wedge \frac{db}{b} = \frac{da \wedge db}{ab}.$$
+
+Since $(1,-1)$ takes the values $1, 0$ on $u_1, u_2$, the function $a$ vanishes on $D_1$, and $b$ vanishes on $D_2$. So $\operatorname{div}(\omega) = -D_1 - D_2$ on $U_{\sigma_1}$, as Theorem 3.3.26 says, and $K = \operatorname{div}(1/(ab)) = \operatorname{div}(\chi^{-(1,0)})$ there.
+
+The Cartier data of $K = -\sum D_i$ solves $\langle m_{\sigma_i}, u_i \rangle = \langle m_{\sigma_i}, u_{i+1} \rangle = 1$:
+
+$$m_{\sigma_1} = (1, 0), \quad m_{\sigma_2} = (0, 1), \quad m_{\sigma_3} = (-1, 1), \quad m_{\sigma_4} = (-1, -1), \quad m_{\sigma_5} = (1, -1).$$
+
+For example $m_{\sigma_3} = (-1, 1)$ takes the value $1$ on $u_3 = (0,1)$ and on $u_4 = (-1, 0)$. All five lie in $M$, so $K$ is Cartier, as it must be on a smooth surface. With the self-intersections $D_i^2 = -1, -1, -1, 0, 0$ of Section 3.2 and $D_i \cdot D_{i \pm 1} = 1$,
+
+$$K \cdot D_i = -(D_{i-1} \cdot D_i + D_i^2 + D_{i+1} \cdot D_i) = -2 - D_i^2 = -1, -1, -1, -2, -2,$$
+
+which is adjunction for the curves $D_i \cong \mathbb{P}^1$. Then $K^2 = -\sum_i K \cdot D_i = 7 = 12 - 5$, as Exercise 3 predicts. The surface is the blow-up of $\mathbb{P}^2$ in two points, a del Pezzo surface of degree $7$. In the class group, $K \sim -2D_1 - 3D_2 - 2D_3$, by $D_4 \sim D_1 + D_2$ and $D_5 \sim D_2 + D_3$.
+
 ### Statement
 
 **Theorem 3.3.26 (the toric canonical divisor).** Let $\Sigma$ be a fan in $N_{\mathbb{R}}$ and $m_1, \dots, m_n$ a basis of $M$. The rational $n$-form
@@ -22,7 +42,7 @@ does not depend on the basis up to sign, it is invariant under $T_N$, and its di
 
 $$K_{X_\Sigma} = \operatorname{div}(\omega) = -\sum_{\rho \in \Sigma(1)} D_\rho.$$
 
-Lean: `MinimalModel.Toric.Fan.canonical`, defined as $-\sum_\rho D_\rho$ on the fan, with `MinimalModel.Toric.Fan.canonical_apply`; the identification with the canonical divisor of $X_\Sigma$ is not yet in Lean.
+Lean: on the fan, `MinimalModel.Toric.Fan.canonical`, defined as $-\sum_\rho D_\rho$, with `MinimalModel.Toric.Fan.canonical_apply` (in `MinimalModel/Toric/Divisor.lean`). On the variety, `MinimalModel.Toric.Fan.isDivOfForm_logForm` (in `MinimalModel/Toric/Canonical.lean`) says that $-\sum_\rho D_\rho$ is the divisor of the form $\omega$ of the standard basis of $M = \mathbb{Z}^n$, which is `MinimalModel.Toric.Fan.logForm` (in `MinimalModel/Toric/LogForm.lean`). `MinimalModel.Toric.Fan.canonicalDivisor` (in `MinimalModel/Toric/Canonical.lean`) is the resulting canonical divisor of $X_\Sigma$. The independence of the basis and the invariance under $T_N$ are not yet in Lean.
 
 **Corollary 3.3.27 (Gorenstein and $\mathbb{Q}$-Gorenstein).** Let $\Sigma$ be a fan.
 
@@ -30,7 +50,7 @@ Lean: `MinimalModel.Toric.Fan.canonical`, defined as $-\sum_\rho D_\rho$ on the 
 2. $K_{X_\Sigma}$ is $\mathbb{Q}$-Cartier if and only if for each $\sigma$ there is $m_\sigma \in M_{\mathbb{Q}}$ with $\langle m_\sigma, u_\rho \rangle = 1$ for all $\rho \in \sigma(1)$, that is, the minimal generators of the rays of each cone lie on an affine hyperplane $\{\langle m_\sigma, \cdot \rangle = 1\}$. This holds when $\Sigma$ is simplicial.
 3. When $K_{X_\Sigma}$ is $\mathbb{Q}$-Cartier, its *index*, the least $r \ge 1$ with $r K_{X_\Sigma}$ Cartier, is the least $r$ with $r m_\sigma \in M + (\sigma^\perp \cap M_{\mathbb{Q}})$ for all $\sigma$.
 
-Lean: on the fan, part 1 is the condition `MinimalModel.Toric.Fan.IsCartier` for `MinimalModel.Toric.Fan.canonical`, and part 2 is `MinimalModel.Toric.Fan.isQCartier_iff` for it. For $\mathbb{P}^2$ they are `MinimalModel.Toric.P2.isCartier_canonical` and `MinimalModel.Toric.P2.isQCartier_canonical`. The Gorenstein property and the index are not yet in Lean.
+Lean: on the fan, part 1 is the condition `MinimalModel.Toric.Fan.IsCartier` for `MinimalModel.Toric.Fan.canonical`, and part 2 is `MinimalModel.Toric.Fan.isQCartier_iff` for it. For $\mathbb{P}^2$ they are `MinimalModel.Toric.P2.isCartier_canonical` and `MinimalModel.Toric.P2.isQCartier_canonical`. `MinimalModel.Toric.Fan.isCartier_toDivisor` (in `MinimalModel/Toric/CartierDivisor.lean`) carries Cartier data on the fan to a Cartier divisor on $X_\Sigma$. The Gorenstein property and the index are not yet in Lean.
 
 Here $m_\sigma$ is the Cartier data of $K$ in the sense of Definition 3.3.11: the coefficients of $K$ are $a_\rho = -1$, so the condition $\langle m_\sigma, u_\rho \rangle = -a_\rho$ reads $\langle m_\sigma, u_\rho \rangle = 1$. On $U_\sigma$, $K = \operatorname{div}(\chi^{-m_\sigma})$. The vector $m_\sigma$ is the main tool of the toric singularity theory of Section 5.
 
@@ -72,12 +92,16 @@ So $K$ is $\mathbb{Q}$-Cartier, and it is Cartier if and only if $n \mid 2$, tha
 2. (A) Find the index of $K$ for the cone of $\frac1n(1,q)$ in terms of $n$ and $q$.
 3. (B) Show that for a smooth complete toric surface with $r$ rays, $K^2 = 12 - r$. Compare with Noether's formula.
 4. (B) Show that $U_\sigma$ is Gorenstein if and only if the minimal generators of the rays of $\sigma$ lie on a lattice hyperplane $\{\langle m, \cdot \rangle = 1\}$ with $m \in M$, and deduce that a 2-dimensional Gorenstein cone is, up to $\mathrm{GL}_2(\mathbb{Z})$, $\operatorname{Cone}(e_2, n e_1 - (n-1) e_2)$, the $A_{n-1}$ singularity.
-5. (C) Let $\Sigma$ be a complete fan. Show that $-K_{X_\Sigma}$ is Cartier and ample if and only if the minimal generators $u_\rho$ are the vertices of a convex polytope $P$ whose polar polytope $P^\circ$ has its vertices in $M$. (Use the ampleness criterion of Cox-Little-Schenck, Chapter 6.)
+5. (C) Let $\Sigma$ be a complete fan. Show that $-K_{X_\Sigma}$ is Cartier and ample if and only if the minimal generators $u_\rho$ are the vertices of a convex polytope $P$, the cones of $\Sigma$ are the cones over the proper faces of $P$, and the polar polytope $P^\circ$ has its vertices in $M$. (Use the ampleness criterion of Cox-Little-Schenck, Chapter 6. The condition on the cones is needed: if a cone over a square facet of $P$ is cut into two cones by a diagonal, $-K$ is still Cartier but no longer ample.)
+6. (A) Let $\sigma = \operatorname{Cone}(e_2, 3e_1 - 2e_2)$, the cone of the singularity $uw = v^3$ of Section 1.2, with $v = \chi^{(1,1)}$. Find the Cartier data of $K$ on $U_\sigma$ and show that $K = -\operatorname{div}(v)$, so that $U_\sigma$ is Gorenstein. (Hint: $m_\sigma = (1, 1)$, and $\operatorname{div}(v) = D_1 + D_2$ by Exercise 7 of Section 3.2.)
+7. (B) Find the index of $K$ on $U_\sigma$ for $\sigma = \operatorname{Cone}(e_1, e_2, (1,1,2))$ and for $\sigma = \operatorname{Cone}(e_1, e_2, (1,2,3))$, the cones of Section 3.3. (Hint: $m_\sigma = (1, 1, -\frac12)$ and $m_\sigma = (1, 1, -\frac23)$, so the indices are $2$ and $3$. The first is the singularity $\frac12(1,1,1)$ of Example 3.3.24 in another basis, and there $m_\sigma = (1, 1, 1)$ is not in $M$ since $1 + 1 + 1$ is odd.)
 
 ### Lean
 
 - Status: the Lean library defines the toric canonical divisor on a fan, `MinimalModel.Toric.Fan.canonical`, as $-\sum_\rho D_\rho$, with every coefficient equal to $-1$ (`MinimalModel.Toric.Fan.canonical_apply`). Its real version is `MinimalModel.Toric.Fan.canonicalReal`, with `MinimalModel.Toric.Fan.canonicalReal_apply`. The sum of its coefficients is minus the number of rays, `MinimalModel.Toric.Fan.coeffSum_canonical`, where `MinimalModel.Toric.Fan.coeffSum` is the sum of the coefficients. The trivial fan has no rays (`MinimalModel.Toric.Fan.rays_trivial`), so its canonical divisor is zero. For $\mathbb{P}^2$, `MinimalModel.Toric.P2.isCartier_canonical` gives Cartier data for $K$, and `MinimalModel.Toric.P2.coeffSum_canonical` gives $-3$. For $\mathbb{P}^1$, `MinimalModel.Toric.P1.rays_fan` says that the rays of the fan are the two rays `pos` and `neg`, the cones on $1$ and $-1$, and `MinimalModel.Toric.P1.coeffSum_canonical` gives $-2$.
-- Fidelity: in Lean, `MinimalModel.Toric.Fan.canonical` is a definition on the fan, not a theorem. Theorem 3.3.26, which says that this divisor is the divisor of the invariant form $\omega$ on $X_\Sigma$, is not yet in Lean; it waits for the scheme $X_\Sigma$ of route R3. The sum of the coefficients is a statement about the divisor on the fan; on $\mathbb{P}^1$ it equals the degree of $K$, but in higher dimension it is not an intersection number.
+- Status, on the variety: a rational top form is an element of `MinimalModel.TopForm`, a divisor of a form is `MinimalModel.IsDivOfForm`, and a canonical divisor is a `MinimalModel.CanonicalDivisor` (all in `MinimalModel/Statements/Basic.lean`). The derivation $\partial_u$ with $\partial_u \chi^m = \langle m, u \rangle \chi^m$ is `MinimalModel.Toric.Fan.logDeriv`, with `MinimalModel.Toric.Fan.logDeriv_character`, and `MinimalModel.Toric.Fan.logForm` is the form $\omega$ (all in `MinimalModel/Toric/LogForm.lean`). `MinimalModel.Toric.Fan.smul_logForm_mem_iff_rayDivisor` says that $\omega$ has a simple pole along each $D_\rho$, `MinimalModel.Toric.Fan.isDivOfForm_logForm` is Theorem 3.3.26 for the standard basis, and `MinimalModel.Toric.Fan.canonicalDivisor` is the canonical divisor of $X_\Sigma$ (all in `MinimalModel/Toric/Canonical.lean`).
+- Mathlib: the forms are built from `KaehlerDifferential` and `KaehlerDifferential.D` (in `Mathlib/RingTheory/Kaehler/Basic.lean`) and from the exterior power with `exteriorPower.ιMulti` (in `Mathlib/LinearAlgebra/ExteriorPower/Basic.lean`).
+- Fidelity: in Lean, `MinimalModel.Toric.Fan.canonical` is a definition on the fan, and `MinimalModel.Toric.Fan.isDivOfForm_logForm` is stated for the same divisor $-\sum_\rho D_\rho$, written `MinimalModel.Toric.Fan.canonicalTDivisor` in `MinimalModel/Toric/Canonical.lean`. The theorem asks that the fan have a cone, so that $X_\Sigma$ is defined, and it uses only the standard basis of $M = \mathbb{Z}^n$, which is enough for the divisor. A divisor of a form is defined by the regularity of $g \omega$ at each prime divisor, which is the order of $\omega$ in Theorem 3.3.26. The sum of the coefficients is a statement about the divisor on the fan; on $\mathbb{P}^1$ it equals the degree of $K$, but in higher dimension it is not an intersection number.
 - No node of the map covers this section.
 
 ### Notes and history

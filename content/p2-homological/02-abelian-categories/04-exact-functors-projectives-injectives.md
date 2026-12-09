@@ -12,6 +12,18 @@ reviewed_by: []
 ---
 ## Exact functors, projective and injective objects
 
+This section answers the questions: which functors keep exact sequences exact, and which objects make $\operatorname{Hom}$ exact? It starts by building an injective abelian group that contains $\mathbb{Z}/p$, which gives a resolution of the kind that Chapter 3 and Chapter 7 use to define derived functors and sheaf cohomology.
+
+### A worked example
+
+Let $p$ be a prime and let $E = \mathbb{Z}[1/p]/\mathbb{Z}$, the group of fractions $a/p^n$ modulo the integers. Every element of $E$ has order a power of $p$: the class of $a/p^n$ is killed by $p^n$. The group $E$ is divisible. Let $e$ be the class of $a/p^n$ and let $m \neq 0$ be an integer; write $m = p^r s$ with $s$ prime to $p$. Choose an integer $t$ with $s t \equiv 1 \pmod{p^{n + r}}$. Then $m$ times the class of $t a/p^{n + r}$ is the class of $s t a/p^n$, and $s t a/p^n - a/p^n = (s t - 1) a/p^n$ is an integer since $p^n$ divides $s t - 1$. So $m \cdot [t a/p^{n + r}] = e$. By Corollary P2.2.34 below, $E$ is an injective abelian group.
+
+The elements of $E$ killed by $p$ are the classes of $0, 1/p, \ldots, (p - 1)/p$, a subgroup isomorphic to $\mathbb{Z}/p$. Multiplication by $p$ is onto, since $E$ is divisible. So the sequence
+$$0 \to \mathbb{Z}/p \xrightarrow{\ 1 \mapsto [1/p]\ } E \xrightarrow{p} E \to 0$$
+is exact, with two injective groups after $\mathbb{Z}/p$. It is an *injective resolution* of $\mathbb{Z}/p$ of length one.
+
+Now apply the left exact functor $\operatorname{Hom}(\mathbb{Z}/p, -)$ to the two injective terms. A map $\mathbb{Z}/p \to E$ is the choice of an element killed by $p$, so $\operatorname{Hom}(\mathbb{Z}/p, E) \cong \mathbb{Z}/p$, and the map induced by multiplication by $p$ is $0$. The result is $0 \to \mathbb{Z}/p \xrightarrow{0} \mathbb{Z}/p \to 0$. Its kernel at the first place is $\mathbb{Z}/p = \operatorname{Hom}(\mathbb{Z}/p, \mathbb{Z}/p)$, as left exactness predicts. Its cokernel at the second place is $\mathbb{Z}/p$; Chapter 3 names it $\operatorname{Ext}^1(\mathbb{Z}/p, \mathbb{Z}/p)$, and for $p = 2$ it is the group of two extensions in Example P2.2.27. The same construction over $k[x]$ gives the injective module $k[x, x^{-1}]/k[x]$ containing $k = k[x]/(x)$, the algebraic form of the functions with a pole at the origin.
+
 ### Statement
 
 Throughout, $\mathcal{A}$ and $\mathcal{B}$ are abelian categories and functors between them are additive.

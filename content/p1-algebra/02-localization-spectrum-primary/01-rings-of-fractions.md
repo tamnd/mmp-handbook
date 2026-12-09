@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Rings and modules of fractions
 
+How does one look at a ring near one point, or on the open set where a function does not vanish? One inverts the functions that do not vanish there. This section constructs rings and modules of fractions, proves that localization is exact, finds the prime ideals of a localization, and shows that a module is zero if it is zero near every point. The worked example finds the one point where a ring with a nilpotent is not reduced.
+
+### A worked example
+
+Let $k$ be a field and $A = k[x, y]/(x^2, xy)$, the ring of Example P1.1.13. The element $x$ is not zero and $x^2 = 0$. Its zero set is the line $x = 0$, and we ask where on this line the nilpotent $x$ lives.
+
+**Away from the origin.** Invert $y$. Since $xy = 0$ and $y$ becomes a unit, $x = (xy) y^{-1} = 0$ in $A_y$. So
+$$A_y \cong k[x, y, y^{-1}]/(x^2, xy) = k[y, y^{-1}],$$
+the coordinate ring of the line $x = 0$ without the origin. The same comes out of $A_y \cong A[t]/(yt - 1)$: there $x = x \cdot yt = (xy)t = 0$, and $A[t]/(yt - 1) \cong k[y, t]/(yt - 1)$. At the point $(0, 1)$, with maximal ideal $\mathfrak{n} = (x, y - 1)$, the element $y$ is not in $\mathfrak{n}$, so it is a unit of $A_\mathfrak{n}$ and again $x/1 = 0$. So $A_\mathfrak{n} \cong k[y]_{(y - 1)}$, a reduced local ring.
+
+**At the origin.** Let $\mathfrak{m} = (x, y)$. Suppose $x/1 = 0$ in $A_\mathfrak{m}$. Then $sx = 0$ in $A$ for some $s \notin \mathfrak{m}$, that is, $sx \in (x^2, xy)$ in $k[x, y]$, so $sx = x(ax + by)$ for some $a, b \in k[x, y]$. Cancel $x$ in the domain $k[x, y]$: $s = ax + by \in (x, y)$, a contradiction. So $x/1 \neq 0$ in $A_\mathfrak{m}$, and $A_\mathfrak{m}$ is not reduced.
+
+**The generic point of the line.** The prime $\mathfrak{p} = (x)$ of $A$ does not contain $y$, so $x/1 = 0$ in $A_\mathfrak{p}$ and $A_\mathfrak{p} \cong k[y]_{(0)} = k(y)$, the function field of the line, as in Corollary P1.2.7.
+
+The general rule is $x/1 = 0$ in $A_\mathfrak{q}$ exactly when some $s \notin \mathfrak{q}$ kills $x$, that is, when $\operatorname{Ann}(x) \not\subseteq \mathfrak{q}$. Here $\operatorname{Ann}(x) = (x, y)$: both $x$ and $y$ kill $x$, and a polynomial with a nonzero constant term does not. So the nilpotent $x$ is seen only at the origin. Being reduced is a local property (Exercise 2), and the localizations find the single point where $A$ fails it. Sections 2.3 and 2.4 call this point an embedded point.
+
 ### Statement
 
 **Definition P1.2.1 (ring of fractions).** A subset $S \subseteq A$ is *multiplicative* if $1 \in S$ and $st \in S$ for $s, t \in S$. On $A \times S$ put $(a, s) \sim (b, t)$ if $u(at - bs) = 0$ for some $u \in S$. This is an equivalence relation; the class of $(a, s)$ is written $a/s$. The set $S^{-1}A$ of classes is a ring with $a/s + b/t = (at + bs)/st$ and $(a/s)(b/t) = ab/st$, and $a \mapsto a/1$ is a ring homomorphism $A \to S^{-1}A$. For an $A$-module $M$ the module $S^{-1}M$ is defined in the same way, with pairs $(m, s)$ and $m/s = n/t$ if $u(tm - sn) = 0$ for some $u \in S$.
@@ -81,10 +97,11 @@ In geometry, let $X$ be an affine variety with $A = k[X]$. The ring $A_f$ is the
 5. (B) Let $M$ be finitely generated. Show that $S^{-1}M = 0$ if and only if $sM = 0$ for some $s \in S$. The *support* of $M$ is the set of primes $\mathfrak{p}$ with $M_\mathfrak{p} \neq 0$. Deduce that for $M$ finitely generated the support is the set of primes that contain $\operatorname{Ann}(M)$.
 6. (B) Let $A = k[x, y]/(xy)$ and $\mathfrak{p} = (x)$. Show that $A_\mathfrak{p} \cong k(y)$, a field. Interpret: near a general point of the line $x = 0$, the other line is not seen.
 7. (C) Let $M$ be finitely presented and $N$ any module. Show that $S^{-1}\operatorname{Hom}_A(M, N) \cong \operatorname{Hom}_{S^{-1}A}(S^{-1}M, S^{-1}N)$. Give an example where this fails for $M$ not finitely generated.
+8. (B) Let $A = k[x, y]$ and $\mathfrak{p} = (y)$. Show that every nonzero element of $A_\mathfrak{p}$ is $y^n u$ with $n \geq 0$ unique and $u$ a unit of $A_\mathfrak{p}$. Find $n$ for $y^2(x + y)$, for $x^3 + y$ and for $y^3/(x^2 - y)$. (Hint: $k[x, y]$ is a unique factorization domain and $y$ is a prime element. The number $n$ is the order of vanishing along the line $y = 0$, which P1 Ch. 7 calls a valuation.)
 
 ### Lean
 
-Mathlib builds the ring of fractions as `Localization`, with the characteristic predicate `IsLocalization` and the universal map `IsLocalization.lift`. The localization at a prime is `Localization.AtPrime`, local by the instance `Localization.AtPrime.isLocalRing`. The module of fractions is `LocalizedModule`, with exactness `IsLocalizedModule.map_exact` and the tensor description `LocalizedModule.equivTensorProduct`. Flatness is `IsLocalization.flat`. The prime correspondence is `IsLocalization.orderIsoOfPrime`. The local criteria are in `Mathlib.RingTheory.LocalProperties`, for example `Module.subsingleton_of_localization_maximal` and `injective_of_isLocalized_maximal`. The handbook adds no `MinimalModel` node here.
+Mathlib builds the ring of fractions as `Localization`, with the characteristic predicate `IsLocalization` and the universal map `IsLocalization.lift`. The localization at a prime is `Localization.AtPrime`, local by the instance `Localization.AtPrime.isLocalRing`. The module of fractions is `LocalizedModule`, with exactness `IsLocalizedModule.map_exact` and the tensor description `LocalizedModule.equivTensorProduct`. Flatness is `IsLocalization.flat`. The prime correspondence is `IsLocalization.orderIsoOfPrime`. The local criteria are in `Mathlib.RingTheory.LocalProperties`, for example `Module.subsingleton_of_localization_maximal` and `injective_of_isLocalized_maximal`. mmp-lean proves two statements of the geometric paragraph. In `MinimalModel/ForMathlib/FunctionFieldOpenImmersion.lean`, the function field of an integral scheme is the residue field at its generic point (`AlgebraicGeometry.functionFieldEquivResidueField`), which is Corollary P1.2.7 for $\mathfrak{p} = 0$. In `MinimalModel/ForMathlib/HeightOneDVR.lean`, the localization of a Noetherian integrally closed domain at a prime of height one is a discrete valuation ring (`isDiscreteValuationRing_localization_of_height_eq_one`): the local ring at the generic point of a prime divisor on a normal variety, where Exercise 8 counts orders of vanishing. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

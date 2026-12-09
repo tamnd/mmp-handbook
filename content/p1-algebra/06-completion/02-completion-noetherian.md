@@ -12,6 +12,23 @@ reviewed_by: []
 ---
 ## Completion of Noetherian rings
 
+What does completion keep from a Noetherian ring, and what does it change? This section shows that completion is exact on finitely generated modules and is given by a tensor product, that the completion is flat and Noetherian, and that a Noetherian local ring and its completion have the same dimension, the same Hilbert-Samuel function and, in the sense $J\hat{A} \cap A = J$, the same ideals.
+
+### A worked example
+
+**The circle at a point.** Let $\operatorname{char} k \neq 2$, and let $A = k[x, y]_{(x - 1, y)}/(x^2 + y^2 - 1)$ be the local ring of the circle at $p = (1, 0)$, with maximal ideal $\mathfrak{m} = (x - 1, y)$. The polynomial $x^2 + y^2 - 1$ is irreducible, so $A$ is a domain, and $y \neq 0$ in $A$.
+
+- In $A$, $(x - 1)(x + 1) = x^2 - 1 = -y^2$, and $x + 1$ is a unit, since its value at $p$ is $2 \neq 0$. So $x - 1 = -y^2/(x + 1)$ and $\mathfrak{m} = (y)$.
+- Then $\mathfrak{m}^j = (y^j)$, so $\mathfrak{m}^j/\mathfrak{m}^{j+1}$ is spanned by the class of $y^j$. It is not $0$: otherwise $\mathfrak{m}^j = \mathfrak{m} \cdot \mathfrak{m}^j$, Nakayama's lemma gives $\mathfrak{m}^j = 0$, and $y^j = 0$ in the domain $A$. So $\ell(A/\mathfrak{m}^n) = n$: the Hilbert-Samuel function is $n$, $\dim A = 1$ and the multiplicity is $1$.
+- The map $k[y]/(y^n) \to A/\mathfrak{m}^n$ is surjective. Given $a \in A$, write $a = c_0 + y a_1$ with $c_0 \in k$ the value of $a$ at $p$, then $a_1 = c_1 + y a_2$, and so on, so that $a \equiv c_0 + c_1 y + \dots + c_{n-1}y^{n-1} \pmod{y^n}$. Both sides have dimension $n$ over $k$, so it is an isomorphism, compatible with the maps of the inverse systems. So $\hat{A} \cong k[[y]]$: near $p$ the circle is formally a line, with coordinate $y$.
+- The image of $x$ in $k[[y]]$ satisfies $x^2 = 1 - y^2$ and $x \equiv 1 \pmod{y}$. Solving one coefficient at a time, which divides by $2$, gives
+$$
+x = 1 - \tfrac{1}{2} y^2 - \tfrac{1}{8} y^4 - \tfrac{1}{16} y^6 - \dots ,
+$$
+and indeed $(1 - \frac{1}{2}t - \frac{1}{8}t^2 - \frac{1}{16}t^3)^2 \equiv 1 - t \pmod{t^4}$ for $t = y^2$. The solution is unique: if $u^2 = x^2$ and $u \equiv x \equiv 1$, then $(u - x)(u + x) = 0$ and $u + x \equiv 2$ is a unit, so $u = x$.
+
+So $x - 1 = -\frac{1}{2}y^2(1 + \frac{1}{4}y^2 + \frac{1}{8}y^4 + \dots)$ is $y^2$ times a unit, and $(x - 1)\hat{A} = y^2 \hat{A}$. The tangent line $x = 1$ meets the circle at $p$ with multiplicity $\ell(\hat{A}/(x - 1)\hat{A}) = \ell(k[[y]]/(y^2)) = 2$. Part 2 of Theorem P1.6.18 below gives $(x - 1)\hat{A} \cap A = (x - 1)A$, and the first step shows directly that $(x - 1)A = y^2 A$, so $\ell(A/(x - 1)A) = 2$ as well. For $k = \mathbb{C}$ the series for $x$ converges for $|y| < 1$, so the ring $\mathbb{C}\{y\}$ of convergent power series lies between $A$ and $\hat{A}$: $y$ is a holomorphic coordinate on the circle near $p$.
+
 ### Statement
 
 Throughout, $A$ is a Noetherian ring, $I$ an ideal and $\hat{\ }$ the $I$-adic completion.
@@ -117,7 +134,7 @@ For a local ring the completion is again local, with the same residue field and 
 
 ### Lean
 
-Mathlib proves the exactness of adic completion on finite modules over a Noetherian ring as `AdicCompletion.map_exact`, the tensor product formula as `AdicCompletion.ofTensorProductEquivOfFiniteNoetherian`, and the flatness of the completion as the instance `AdicCompletion.flat_of_isNoetherian`. For a Noetherian local ring it proves that the completion is local, with the extended maximal ideal and the same residue field, and with the same minimal number of generators of the maximal ideal. The Noetherian property of the completion, the faithful flatness and the equality of dimensions are not yet in Mathlib. The handbook adds no `MinimalModel` node here.
+Mathlib proves the exactness of adic completion on finite modules over a Noetherian ring as `AdicCompletion.map_exact`, the tensor product formula as `AdicCompletion.ofTensorProductEquivOfFiniteNoetherian`, and the flatness of the completion as the instance `AdicCompletion.flat_of_isNoetherian`. For a Noetherian local ring it proves that the completion is local, with the extended maximal ideal and the same residue field, and with the same minimal number of generators of the maximal ideal. The Noetherian property of the completion, the faithful flatness and the equality of dimensions are not yet in Mathlib. The ring of convergent power series lies between the local ring of a complex variety and its completion. mmp-lean proves that it is Noetherian, the Rückert basis theorem `ConvergentPowerSeries.isNoetherianRing` (`MinimalModel/ForMathlib/RuckertBasis.lean`, over an infinite normed field such as $\mathbb{C}$), that it is local, `ConvergentPowerSeries.instIsLocalRing` (`MinimalModel/ForMathlib/ConvergentPowerSeries.lean`), and that its dimension is the number of variables, `ConvergentPowerSeries.ringKrullDim_eq_card` (`MinimalModel/ForMathlib/NoetherNormalization.lean`), as for its completion, the formal power series ring. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
