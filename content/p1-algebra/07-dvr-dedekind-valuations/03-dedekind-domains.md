@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Dedekind domains and the class group
 
+In which domains does every nonzero ideal factor uniquely into primes, even when the elements do not, and how far are these ideals from being principal? This section defines Dedekind domains, characterizes them by their local rings, proves the unique factorization of ideals, and measures the failure of principality by the class group.
+
+### A worked example
+
+**The real circle.** Let $A = \mathbb{R}[x, y]/(x^2 + y^2 - 1)$, the coordinate ring of the circle. It is a Noetherian domain of dimension $1$. It is normal: $A[i] = A \otimes_{\mathbb{R}} \mathbb{C}$ is $\mathbb{C}[x, y]/(x^2 + y^2 - 1) \cong \mathbb{C}[t, t^{-1}]$ with $t = x + iy$ and $t^{-1} = x - iy$, a principal ideal domain. An element of the fraction field of $A$ that is integral over $A$ lies in $A[i] = A \oplus iA$ and is fixed by complex conjugation, so it lies in $A$. So $A$ is a Dedekind domain.
+
+- The point $P = (1, 0)$ has the ideal $\mathfrak{m} = (x - 1, y)$ with $A/\mathfrak{m} = \mathbb{R}$. Since $y^2 = -(x - 1)(x + 1)$,
+$$
+\mathfrak{m}^2 = \big((x - 1)^2, (x - 1)y, y^2\big) = (x - 1)\,(x - 1, y, x + 1) = (x - 1) ,
+$$
+because $(x + 1) - (x - 1) = 2$ is a unit. The tangent line $x = 1$ meets the circle only at $P$, twice, as in the worked example of Section 6.2.
+- The line $x = 0$ meets the circle at $(0, \pm 1)$, with ideals $\mathfrak{n}_\pm = (x, y \mp 1)$. Since $y^2 - 1 = -x^2$, $\mathfrak{n}_+\mathfrak{n}_- = (x^2, x(y + 1), x(y - 1)) = x\,(x, y + 1, y - 1) = (x)$.
+- The line $x = 2$ misses the real circle. The ideal $(x - 2)$ is maximal, with $A/(x - 2) \cong \mathbb{R}[y]/(y^2 + 3) \cong \mathbb{C}$: one closed point of $A$, a pair of conjugate complex points.
+
+The ideal $\mathfrak{m}$ is not principal. Suppose $\mathfrak{m} = (h)$. Then $h$ vanishes at no real point $Q \neq P$, since otherwise $\mathfrak{m} \subseteq \mathfrak{m}_Q$. In the DVR $A_\mathfrak{m}$ the element $y$ is a uniformizer, since $x - 1 = -y^2/(x + 1)$, and $h$ generates $\mathfrak{m}A_\mathfrak{m}$, so $h = yu$ with $u$ a unit of $A_\mathfrak{m}$, a function with $u(P) \neq 0$. Put $\varphi(\theta) = h(\cos\theta, \sin\theta)$. Near $\theta = 0$, $\varphi(\theta) = \sin\theta \cdot u(\cos\theta, \sin\theta)$ changes sign. But $\varphi$ has no zero in $(0, 2\pi)$, so it has one sign there, and $\varphi$ is $2\pi$-periodic, so it has the same sign just to the left and just to the right of $0$. This is a contradiction. So the class of $\mathfrak{m}$ in $\operatorname{Cl}(A)$ has order exactly $2$, as for $\mathfrak{p}$ in $\mathbb{Z}[\sqrt{-5}]$ below. Over $\mathbb{C}$ the obstruction disappears: in $\mathbb{C}[t, t^{-1}]$ the point $P$ is $t = 1$, and $x - 1 = (t - 1)^2/(2t)$, $y = (t - 1)(t + 1)/(2it)$ generate the principal ideal $(t - 1)$.
+
 ### Statement
 
 **Definition P1.7.20 (Dedekind domain).** A *Dedekind domain* is a Noetherian normal domain of dimension at most $1$.
@@ -118,7 +134,7 @@ since $x^2 - (x^2 - 1) = 1$. So the class of $\mathfrak{m}$ in $\operatorname{Cl
 
 ### Lean
 
-Mathlib defines `IsDedekindDomain` as a Noetherian domain of dimension at most one that is integrally closed, as here, and proves its equivalence with two other definitions: `isDedekindDomain_iff_isDedekindDomainInv`, every nonzero fractional ideal is invertible, and `isDedekindDomain_iff_isDiscreteValuationRing_atPrime`, every localization at a nonzero prime is a DVR. The ideals of a Dedekind domain form a unique factorization monoid, `Ideal.uniqueFactorizationMonoid`. Fractional ideals are `FractionalIdeal`, and `ClassGroup` is defined for every domain by invertible fractional ideals, with `card_classGroup_eq_one_iff` for principal ideal domains. Mathlib proves that the integral closure of a Dedekind domain in a finite separable extension is Dedekind, `IsIntegralClosure.isDedekindDomain`, and that the class group of a ring of integers is finite. The handbook adds no `MinimalModel` node here.
+Mathlib defines `IsDedekindDomain` as a Noetherian domain of dimension at most one that is integrally closed, as here, and proves its equivalence with two other definitions: `isDedekindDomain_iff_isDedekindDomainInv`, every nonzero fractional ideal is invertible, and `isDedekindDomain_iff_isDiscreteValuationRing_atPrime`, every localization at a nonzero prime is a DVR. The ideals of a Dedekind domain form a unique factorization monoid, `Ideal.uniqueFactorizationMonoid`. Fractional ideals are `FractionalIdeal`, and `ClassGroup` is defined for every domain by invertible fractional ideals, with `card_classGroup_eq_one_iff` for principal ideal domains. Mathlib proves that the integral closure of a Dedekind domain in a finite separable extension is Dedekind, `IsIntegralClosure.isDedekindDomain`, and that the class group of a ring of integers is finite. mmp-lean identifies the normalized discrete valuations of the fraction field that are at most one on a Dedekind domain with its primes of height one: `IsDedekindDomain.HeightOneSpectrum.eq_valuation` (`MinimalModel/ForMathlib/FundamentalIdentity.lean`) says that such a valuation with centre a height one prime $\mathfrak{p}$ is $v_\mathfrak{p}$, and `IsDedekindDomain.valuation_eq_of_ltOneIdeal_eq` (`MinimalModel/ForMathlib/FinitePoles.lean`) that two such valuations with the same centre are equal. In the same file, `IsDedekindDomain.finite_valuation_lt_one` says that a nonzero element lies in only finitely many of them, which is why the factorization of a principal ideal is a finite product. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
