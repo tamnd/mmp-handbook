@@ -12,6 +12,26 @@ reviewed_by: []
 ---
 ## Hensel's lemma and the Cohen structure theorem
 
+When does a solution modulo the maximal ideal lift to an exact solution, and what does a complete local ring look like? This section proves Hensel's lemma by Newton's method, in a form for roots and a form for factors, and the Cohen structure theorem, which writes a complete local ring that contains a field as a quotient of a power series ring.
+
+### A worked example
+
+**Separating the points of a fibre.** Let $\operatorname{char} k \neq 2$, and let $C$ be the curve $x = y^2(y - 1)$, the zero set of $f = y^3 - y^2 - x$. The projection $(x, y) \mapsto x$ makes $C$ a triple cover of the line. Over $x = 0$ the fibre is $f(0, y) = y^2(y - 1)$: a double point at the origin and a simple point at $(0, 1)$. To see the cover near $x = 0$, work over $A = k[[x]]$, with $\mathfrak{m} = (x)$. Then $f \in A[y]$ is monic and $\bar{f} = y^2(y - 1)$, with the coprime factors $g_0 = y^2$ and $h_0 = y - 1$.
+
+- The simple point lifts by Newton's method. Here $f(1) = -x \in \mathfrak{m}$ and $f'(y) = 3y^2 - 2y$, so $f'(1) = 1$. The first step gives $a_1 = 1 - f(1)/f'(1) = 1 + x$. Then $f(1 + x) = (1 + x)^2 x - x = 2x^2 + x^3$ and $f'(1 + x) = 1 + 4x + 3x^2$, so
+$$
+a_2 = 1 + x - \frac{2x^2 + x^3}{1 + 4x + 3x^2} \equiv 1 + x - 2x^2 + 7x^3 \pmod{x^4} .
+$$
+The proof of Hensel's lemma gives $f(a_2) \in \mathfrak{m}^4$, so the root is $a = 1 + x - 2x^2 + 7x^3 + \dots$, a branch of $C$ through $(0, 1)$ that is the graph of a function of $x$. As a check, $e = a - 1$ satisfies $e + 2e^2 + e^3 = x$, which holds modulo $x^4$ for $e = x - 2x^2 + 7x^3$.
+- The double point does not lift by the first form, since $f'(0) = 0$. The factorization form gives it. Write $f = (y - a)(y^2 + by + c)$ and compare coefficients: $b - a = -1$, $c - ab = 0$ and $ac = x$. So $b = e$, $c = ae$, and
+$$
+f = h g, \qquad h = y - a, \qquad g = y^2 + e y + ae ,
+$$
+with $\bar{h} = y - 1$ and $\bar{g} = y^2$, since $e \in \mathfrak{m}$.
+- The factor $g$ does not split further. Its discriminant is $e^2 - 4ae = -e(4 + 3e)$, which has order $1$ in $x$, since $4 + 3e$ is a unit. A series of odd order is not a square in $k[[x]]$, so $g$ has no root in $k[[x]]$ and is irreducible. So the two sheets through the origin do not separate over $k[[x]]$, and the projection is ramified at the origin. The node of Example P1.6.30 below behaves differently: there the formal neighbourhood splits into two branches.
+
+In $k[[x, y]]$ the factor $h = y - a$ has constant term $-1$, so it is a unit, and $k[[x, y]]/(f) = k[[x, y]]/(g)$: near the origin only $g$ matters. This is the Weierstrass preparation theorem for $f$: a unit times a monic polynomial in $y$ whose degree $2$ is the order of $f(0, y)$. Since $f = y^2(y - 1) - x$, also $k[[x, y]]/(f) \cong k[[y]]$ with $x = y^3 - y^2$: the curve is smooth at the origin, and $g$ records that the function $x$ vanishes to order $2$ there.
+
 ### Statement
 
 Throughout, $(A, \mathfrak{m}, k)$ is a *complete local ring*: a Noetherian local ring with $A = \hat{A}$ for the $\mathfrak{m}$-adic completion. Then $\mathfrak{m}^n$ is the kernel of $A \to A/\mathfrak{m}^n$, every compatible sequence of classes modulo the $\mathfrak{m}^n$ comes from a unique element of $A$, and $\bigcap_n \mathfrak{m}^n = 0$ (Sections 6.1 and 6.2). For $a \in A$ write $\bar{a}$ for its class in $k$, and for $f \in A[x]$ write $\bar{f} \in k[x]$.
@@ -106,7 +126,7 @@ The series $s = y - xu$ and $t = y + xu$ have linear parts $y - x$ and $y + x$, 
 
 ### Lean
 
-Mathlib defines Henselian rings by the root lifting property, `HenselianRing` and `HenselianLocalRing`, and proves that a ring that is adically complete along an ideal is Henselian at it, `IsAdicComplete.henselianRing`, by the Newton iteration used here. For the $p$-adic integers it has the sharper `hensels_lemma`, with norms in place of the maximal ideal. Coefficient fields, Cohen rings and the Cohen structure theorem are not in Mathlib. The handbook adds no `MinimalModel` node here.
+Mathlib defines Henselian rings by the root lifting property, `HenselianRing` and `HenselianLocalRing`, and proves that a ring that is adically complete along an ideal is Henselian at it, `IsAdicComplete.henselianRing`, by the Newton iteration used here. For the $p$-adic integers it has the sharper `hensels_lemma`, with norms in place of the maximal ideal. Coefficient fields, Cohen rings and the Cohen structure theorem are not in Mathlib. The worked example is a case of the Weierstrass preparation theorem. Mathlib proves it for power series in one variable over a complete local ring, `PowerSeries.exists_isWeierstrassFactorization` with the uniqueness `PowerSeries.IsWeierstrassFactorization.unique`, together with Weierstrass division, `PowerSeries.exists_isWeierstrassDivision`, all in `Mathlib/RingTheory/PowerSeries/WeierstrassPreparation.lean`. For convergent power series in several variables over a normed field such as $\mathbb{C}$, mmp-lean proves Weierstrass division, `MvPowerSeries.IsRegularOfOrder.exists_div` and `ConvergentPowerSeries.existsUnique_div`, and Weierstrass preparation, `MvPowerSeries.IsRegularOfOrder.exists_weierstrass` with the uniqueness `MvPowerSeries.IsRegularOfOrder.weierstrass_unique`, all in `MinimalModel/ForMathlib/WeierstrassDivision.lean`. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
