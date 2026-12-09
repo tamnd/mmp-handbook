@@ -12,6 +12,17 @@ reviewed_by: []
 ---
 ## Valuation rings
 
+Which subrings of a field behave like the functions that are regular at a point, and how is the order of a function at that point measured? This section defines valuation rings and valuations, shows that the two notions match, and shows that there are many of them: every prime of a subring lies under a valuation ring, and the integral closure of a subring is the intersection of the valuation rings that contain it.
+
+### A worked example
+
+**The valuation rings of $k(x)$ are the points of $\mathbb{P}^1$.** Let $K = k(x)$ and let $V \neq K$ be a valuation ring of $K$ that contains $k$.
+
+- Suppose $x \in V$. Then $k[x] \subseteq V$, and $\mathfrak{m}_V \cap k[x]$ is a prime of $k[x]$. It is not $0$, since otherwise every nonzero polynomial is a unit of $V$ and $V = K$. So it is $(\pi)$ for a monic irreducible $\pi$. A polynomial outside $(\pi)$ is a unit of $V$, so $k[x]_{(\pi)} \subseteq V$. Every $f \in K^*$ is $\pi^n u$ with $n \in \mathbb{Z}$ and $u$ a unit of $k[x]_{(\pi)}$. If $f \in V$ had $n < 0$, then $\pi^n = f u^{-1} \in V$ and $\pi^{-1} = \pi^n \pi^{-n-1} \in V$, which is false since $\pi \in \mathfrak{m}_V$. So $V = k[x]_{(\pi)}$, the ring of the order of vanishing at the closed point $\pi = 0$.
+- Suppose $x \notin V$. Then $x^{-1} \in \mathfrak{m}_V$, and the same argument with $k[x^{-1}]$, in which $(x^{-1})$ is a maximal ideal, gives $V = k[x^{-1}]_{(x^{-1})}$, the ring of $v_\infty$ in Example P1.7.7 below.
+
+So if $k$ is algebraically closed, the valuation rings of $k(x)$ that contain $k$, other than $k(x)$ itself, are the rings $k[x]_{(x - a)}$ for $a \in k$ and the ring at $\infty$: one for each point of $\mathbb{P}^1$. Let $\operatorname{char} k \neq 2$ and $f = (x^2 - 1)/x^3$. Then $v_0(f) = -3$, $v_1(f) = v_{-1}(f) = 1$, $v_\infty(f) = 3 - 2 = 1$, and $v_a(f) = 0$ at every other point. The sum is $0$: $f$ has three zeros, at $1$, $-1$ and $\infty$, and a triple pole at $0$. Three is the degree $[k(x) : k(f)]$, since $x$ is a root of $fT^3 - T^2 + 1$ over $k(f)$, which is irreducible because it has degree $1$ in $f$ and its coefficients $T^3$ and $T^2 - 1$ have no common factor. The corollary on integral closure also has a concrete meaning here: the valuation rings that contain $k[x]$ are $K$ and the $k[x]_{(\pi)}$, so a rational function with no pole in the affine line is a polynomial, and if it has no pole at $\infty$ either, it is a constant.
+
 ### Statement
 
 Throughout, $K$ is a field. A subring of $K$ is a domain, and for a subring $A$ write $A^*$ for its group of units.
@@ -110,7 +121,7 @@ with the lexicographic order: $(a, b) < (a', b')$ if $a < a'$, or $a = a'$ and $
 
 ### Lean
 
-Mathlib has both forms of the definition. `ValuationRing` is a class on a domain, defined by divisibility, and `ValuationSubring K` is the type of valuation rings of a field $K$. Valuations are `Valuation K Γ₀`, written multiplicatively, with values in a linearly ordered group with zero, so a value $\gamma$ here corresponds to an element $e^{-\gamma}$ there. The value group of a valuation ring is `ValuationRing.ValueGroup`. The facts that valuation rings are local and Bézout are `ValuationRing.isLocalRing` and `ValuationRing.iff_local_bezout_domain`. The existence theorem is `LocalSubring.exists_le_valuationSubring`, proved by the same maximality argument, and the description of the integral closure is `iInf_valuationSubring_superset`. The handbook adds no `MinimalModel` node here.
+Mathlib has both forms of the definition. `ValuationRing` is a class on a domain, defined by divisibility, and `ValuationSubring K` is the type of valuation rings of a field $K$. Valuations are `Valuation K Γ₀`, written multiplicatively, with values in a linearly ordered group with zero, so a value $\gamma$ here corresponds to an element $e^{-\gamma}$ there. The value group of a valuation ring is `ValuationRing.ValueGroup`. The facts that valuation rings are local and Bézout are `ValuationRing.isLocalRing` and `ValuationRing.iff_local_bezout_domain`. The existence theorem is `LocalSubring.exists_le_valuationSubring`, proved by the same maximality argument, and the description of the integral closure is `iInf_valuationSubring_superset`. mmp-lean proves facts on the valuations of function fields that the worked example uses. In `MinimalModel/ForMathlib/FinitePoles.lean`, `Valuation.ltOneIdeal_isPrime` says that for a valuation that is at most one on a ring $B$, the elements of $B$ where it is less than one form a prime ideal, the centre, and `Valuation.le_one_of_isIntegral` says that a valuation that is at most one on $A$ is at most one on every element integral over $A$, one half of the corollary on integral closure. In `MinimalModel/ForMathlib/FundamentalIdentity.lean`, `Valuation.finsum_pole_eq_finrank` is the count of the example in general: over an algebraically closed field of characteristic $0$, for a field $K$ of transcendence degree at most one and $s \in K$ transcendental, the poles of $s$, counted with their orders, add up to $[K : k(s)]$. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
