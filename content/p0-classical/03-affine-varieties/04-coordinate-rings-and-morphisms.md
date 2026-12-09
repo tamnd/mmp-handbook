@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Coordinate rings and morphisms
 
+Two algebraic sets can look different and still be the same variety. This section first shows that the circle of Section 1.1 and the hyperbola $xy = 1$ are isomorphic, by maps in both directions and by their rings of functions. Then it defines the coordinate ring and morphisms, and proves that the ring determines the variety.
+
+### A worked example
+
+Let $k$ be algebraically closed with $\operatorname{char} k \neq 2$, and let $i \in k$ be a square root of $-1$. Take the circle and the hyperbola
+$$C = V(x^2 + y^2 - 1), \qquad H = V(uv - 1).$$
+Define two maps by polynomials:
+$$\varphi \colon C \to H, \ (x, y) \mapsto (x + iy, \ x - iy), \qquad \psi \colon H \to C, \ (u, v) \mapsto \Big(\frac{u + v}{2}, \ \frac{u - v}{2i}\Big).$$
+Check that they land in the right place. On $C$, $(x + iy)(x - iy) = x^2 + y^2 = 1$. On $H$,
+$$\Big(\frac{u + v}{2}\Big)^2 + \Big(\frac{u - v}{2i}\Big)^2 = \frac{(u + v)^2 - (u - v)^2}{4} = uv = 1.$$
+Check that they are inverse. $\psi(\varphi(x, y)) = (2x/2, \ 2iy/2i) = (x, y)$, and $\varphi(\psi(u, v)) = \big(\frac{u + v}{2} + \frac{u - v}{2}, \ \frac{u + v}{2} - \frac{u - v}{2}\big) = (u, v)$. So $C$ and $H$ are isomorphic.
+
+Now read the same maps on functions. A polynomial $g(u, v)$ on $H$ gives the function $g(x + iy, x - iy)$ on $C$. This is the pullback
+$$\varphi^* \colon k[u, v]/(uv - 1) \to k[x, y]/(x^2 + y^2 - 1), \qquad u \mapsto x + iy, \ v \mapsto x - iy,$$
+and $\psi^*$ sends $x \mapsto (u + v)/2$ and $y \mapsto (u - v)/2i$. The two pullbacks are inverse isomorphisms of $k$-algebras. The ring of $H$ is $k[u, u^{-1}]$, because $v = u^{-1}$ there. So
+$$k[C] \cong k[t, t^{-1}], \qquad t = x + iy.$$
+This ring has the unit $t$, which is not a constant. The ring $k[t]$ of $\mathbb{A}^1$ has only the nonzero constants as units. So the circle is not isomorphic to the line. This agrees with Section 1.1: the parametrization of the circle by the line has denominators $1 + t^2$, and its projective closure (Chapter 4) adds the two points at infinity where $x + iy = 0$ or $x - iy = 0$. Theorem P0.3.31 says that this is the general rule: the variety and its ring of functions carry the same information.
+
 ### Statement
 
 **Definition P0.3.24 (coordinate ring).** Let $X \subseteq \mathbb{A}^n$ be an algebraic set. The coordinate ring of $X$ is the $k$-algebra
@@ -83,10 +101,12 @@ The hyperbola $H = V(xy - 1)$ has $k[H] \cong k[x, x^{-1}]$. The element $x$ is 
 4. (B) Let $\mathrm{char}\, k = p > 0$. Show that the Frobenius map $\mathbb{A}^1 \to \mathbb{A}^1$, $t \mapsto t^p$, is a bijective morphism that is not an isomorphism.
 5. (B) Show that the nodal cubic $N = V(y^2 - x^2(x + 1))$ is not isomorphic to $\mathbb{A}^1$, and that $t \mapsto (t^2 - 1, t(t^2 - 1))$ is a surjective morphism $\mathbb{A}^1 \to N$ that is not injective.
 6. (B) Let $X \subseteq \mathbb{A}^n$ be an algebraic set and $f \in k[X]$. Show that $X_f = \{a \in X : f(a) \neq 0\}$ is in bijection with the algebraic set $V(I(X), tf - 1) \subseteq \mathbb{A}^{n+1}$, and that its coordinate ring is $k[X][1/f]$.
+7. (A) Let $\operatorname{char} k = 2$. Show that $x^2 + y^2 - 1 = (x + y + 1)^2$, that $V(x^2 + y^2 - 1)$ is the line $x + y = 1$, and that $k[x, y]/(x^2 + y^2 - 1)$ is not the coordinate ring of this line. Which step of the worked example fails?
+8. (C) Let $C = V(y^2 - x^3)$ and $\varphi \colon \mathbb{A}^1 \to C$, $t \mapsto (t^2, t^3)$. Show that every morphism $\alpha \colon \mathbb{A}^1 \to C$ is $\varphi \circ \gamma$ for a morphism $\gamma \colon \mathbb{A}^1 \to \mathbb{A}^1$. (Hint: write $\alpha = (a(t), b(t))$ with $b^2 = a^3$ in $k[t]$. If $a = 0$ then $b = 0$. Otherwise compare the multiplicity of each root in $a$ and in $b$ to get $a = u c^2$ and $b = w c^3$ with $u, w \in k^\times$ and $w^2 = u^3$, and put $\gamma = (w/u) c$.)
 
 ### Lean
 
-Mathlib does not have classical affine varieties as sets of points with coordinate rings. It has the scheme version: the affine scheme `AlgebraicGeometry.Spec` of a ring and the anti-equivalence `AlgebraicGeometry.AffineScheme.equivCommRingCat` between affine schemes and commutative rings. The classical theorem is the special case of finitely generated reduced $k$-algebras, restricted to closed points. The handbook uses these Mathlib names and adds no `MinimalModel` node here.
+Mathlib does not have classical affine varieties as sets of points with coordinate rings. It has the scheme version: the affine scheme `AlgebraicGeometry.Spec` of a ring and the anti-equivalence `AlgebraicGeometry.AffineScheme.equivCommRingCat` between affine schemes and commutative rings. The classical theorem is the special case of finitely generated reduced $k$-algebras, restricted to closed points. mmp-lean builds its first varieties in this way, as the spectrum of a polynomial ring: `MinimalModel.affineSpace` is $\mathbb{A}^n = \operatorname{Spec} k[T_0, \dots, T_{n-1}]$ and `MinimalModel.affinePlane` is $\mathbb{A}^2 = \operatorname{Spec} k[T_0, T_1]$, each as a `MinimalModel.NormalVariety` over $k$. The map `MinimalModel.toPlaneΓ` identifies $k[T_0, T_1]$ with the global functions on $\mathbb{A}^2$, which is the statement $k[\mathbb{A}^2] = k[x, y]$ of Example P0.3.25 for the scheme. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## Hilbert's Nullstellensatz
 
+The Nullstellensatz answers two questions. When do polynomial equations have no common solution? Which polynomials vanish on the solutions? This section answers both on small examples first, and then proves the theorem.
+
+### Two worked examples
+
+**No common zero.** Let $\operatorname{char} k \neq 3$, and take
+$$f_1 = x^2 + y^2 - 1, \qquad f_2 = x - 2, \qquad f_3 = y.$$
+A common zero has $x = 2$ and $y = 0$, and then $f_1 = 3 \neq 0$. So there is no common zero. The algebra gives a certificate. Since $x^2 - 4 = (x + 2)(x - 2)$,
+$$f_1 = (x + 2) f_2 + y f_3 + 3, \qquad\text{so}\qquad 1 = \tfrac13 f_1 - \tfrac13 (x + 2) f_2 - \tfrac13 y f_3.$$
+An identity $1 = \sum g_i f_i$ shows at once that the $f_i$ have no common zero, because the right side vanishes at a common zero and the left side does not. The weak Nullstellensatz (Theorem P0.3.12) says that over an algebraically closed field such an identity always exists when there is no common zero.
+
+**A polynomial that vanishes on the zero set.** Take $J = (x, y^2)$. Its zero set is the origin, and $f = y$ vanishes there, but $y \notin J$. The trick of Rabinowitsch adds a variable $t$ and the equation $1 - ty$. The system $x = 0$, $y^2 = 0$, $ty = 1$ has no solution, and here is the identity:
+$$1 = t^2 \cdot y^2 + (1 + ty)(1 - ty).$$
+Put $t = 1/y$ and multiply by $y^2$. The second term goes away, and we get $y^2 = 1 \cdot y^2 \in J$. So a power of $f$ lies in $J$, as the Nullstellensatz (Theorem P0.3.13) says: $I(V(J)) = \sqrt{J} = (x, y)$.
+
 ### Statement
 
 The proof uses two facts of commutative algebra from P1 Chapter 4. Both hold over any field $k$.
@@ -68,10 +82,12 @@ A failure when $k$ is not algebraically closed: in $\mathbb{R}[x]$ the ideal $(x
 4. (B) Let $k$ be algebraically closed and let $f, g \in k[x, y]$ have no common factor. Show that $V(f, g)$ is finite. (Hint: in $k(x)[y]$ write $1 = a f + b g$ and clear denominators to get a nonzero polynomial in $x$ alone in $(f, g)$.)
 5. (B) Let $k$ be uncountable and algebraically closed. Prove the weak Nullstellensatz without Noether normalization: show that $K = k[x_1, \dots, x_n]/\mathfrak{m}$ has countable dimension over $k$, and that $\{1/(t - c) : c \in k\}$ is linearly independent in $k(t)$.
 6. (B) Show that an ideal $J$ of $k[x_1, \dots, x_n]$ is the ideal $I(X)$ of some subset $X$ if and only if $J$ is radical.
+7. (B) Let $\operatorname{char} k = 0$ and $J = (x^2, y^3)$. Show that $f = x + y$ vanishes on $V(J)$, and find the smallest $N$ with $(x + y)^N \in J$. (Hint: expand $(x + y)^N$ and look at each monomial.)
+8. (C) Let $k = \mathbb{R}$. Show that each maximal ideal of $\mathbb{R}[x, y]$ is either $\mathfrak{m}_a$ for a point $a \in \mathbb{R}^2$, or the ideal of the real polynomials that vanish at a point $a \in \mathbb{C}^2 \setminus \mathbb{R}^2$. (Hint: by Zariski's lemma the residue field is $\mathbb{R}$ or $\mathbb{C}$.)
 
 ### Lean
 
-Mathlib proves both forms of the Nullstellensatz for polynomial rings in finitely many variables over a field $k$, with points in an algebraically closed extension $K$. The names are `MvPolynomial.isMaximal_iff_eq_vanishingIdeal_singleton` and `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`. Noether normalization is `exists_integral_inj_algHom_of_fg`. The handbook uses these Mathlib names and adds no `MinimalModel` node here.
+Mathlib proves both forms of the Nullstellensatz for polynomial rings in finitely many variables over a field $k$, with points in an algebraically closed extension $K$. The names are `MvPolynomial.isMaximal_iff_eq_vanishingIdeal_singleton` and `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`. Noether normalization is `exists_integral_inj_algHom_of_fg`. mmp-lean adds two small facts of the proof of Theorem P0.3.12 in `MinimalModel/ForMathlib/MvPolynomialPoint.lean`: if an ideal contains each $x_i - a_i$, then it contains $f - f(a)$ for each $f$ (`MvPolynomial.sub_C_eval_mem`), and a proper ideal that contains it is equal to it (`MvPolynomial.le_of_X_sub_C_mem`). Together they say that $\mathfrak{m}_a$ is the kernel of evaluation at $a$ and is maximal. The scheme form of Zariski's lemma is `AlgebraicGeometry.surjective_residue_germ_appTop` in `MinimalModel/ForMathlib/ClosedPointResidueField.lean`: over an algebraically closed field $k$, at a closed point of a scheme locally of finite type, every element of the residue field comes from $k$. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
