@@ -12,6 +12,21 @@ reviewed_by: []
 ---
 ## Flat modules
 
+Which families have fibres that do not jump? This section defines flat modules, the modules for which the tensor product keeps injective maps injective, and proves that over a local ring a finitely presented flat module is free. The worked example compares two families of points over a line: in one the fibres keep their size, in the other they jump.
+
+### A worked example
+
+Let $k$ be a field, let $A = k[t]$, and consider two $A$-algebras:
+$$B = k[t, x]/(x^2 - tx), \qquad C = k[t, x]/(x^2, tx).$$
+
+The family $B$ is two points that collide. Since $x^2 - tx$ is monic in $x$ of degree $2$, division by it shows that every element of $B$ is $a(t) + b(t) x$ for unique $a, b \in k[t]$. So $B$ is free over $A$ with basis $1, x$, and it is flat by the proposition on free modules below. The fibre over the point $t = c$ is
+$$B \otimes_A A/(t - c) \cong k[x]/(x^2 - cx) = k[x]/\big(x(x - c)\big).$$
+For $c \neq 0$ this is $k \times k$ by the Chinese remainder theorem, the two points $x = 0$ and $x = c$. For $c = 0$ it is $k[x]/(x^2)$, one point with a nilpotent. The dimension over $k$ is $2$ for every $c$: the two points come together into a double point, and nothing is lost.
+
+The family $C$ keeps only the point $x = 0$, with an extra nilpotent at $t = 0$. The fibre over $t = c$ is
+$$C \otimes_A A/(t - c) \cong k[x]/(x^2, cx),$$
+which is $k[x]/(x) \cong k$ for $c \neq 0$, because $x = c^{-1} \cdot cx$, and $k[x]/(x^2)$ for $c = 0$. The dimension jumps from $1$ to $2$ at $c = 0$. The algebra sees the jump as torsion: in $C$ we have $t \cdot x = 0$, while $x \neq 0$ since $x \notin (x^2, tx)$. So $C$ is not torsion free over the principal ideal domain $k[t]$, and by the proposition on principal ideal domains below it is not flat. Geometrically $\operatorname{Spec} C$ is the line $x = 0$ with an embedded point at the origin, and the embedded point sits inside the single fibre $t = 0$.
+
 ### Statement
 
 **Definition P1.1.43 (flat module, flat homomorphism).** An $A$-module $N$ is *flat* if for every injective linear map $u: M' \to M$ the map $u \otimes 1: M' \otimes_A N \to M \otimes_A N$ is injective. A ring homomorphism $A \to B$ is *flat* if $B$ is a flat $A$-module.
@@ -102,14 +117,16 @@ The geometric meaning is continuity of fibres. Let $\pi: X = \operatorname{Spec}
 
 1. (A) Show that $\mathbb{Z}[x]$ and $\mathbb{Z}[1/2]$ are flat $\mathbb{Z}$-modules and that $\mathbb{Z}[x]/(2x)$ is not.
 2. (A) Let $A \to B$ be flat and $N$ a flat $B$-module. Show that $N$ is flat over $A$. Show that if $M$ is a flat $A$-module then $B \otimes_A M$ is a flat $B$-module.
-3. (B) Let $A = k[t]$ and $B = k[x, y, t]/(y^2 - x^3 - t)$. Show that $B$ is flat over $A$ and describe the fibres. Which fibre is singular?
+3. (B) Let $k$ be algebraically closed with $\operatorname{char} k \neq 2, 3$, let $A = k[t]$ and $B = k[x, y, t]/(y^2 - x^3 - t)$. Show that $B$ is flat over $A$ and describe the fibres. Which fibre is singular? What changes when $\operatorname{char} k = 2$ or $3$?
 4. (B) Let $(A, \mathfrak{m})$ be a local domain that is not a field. Show that the residue field $A/\mathfrak{m}$ is not a flat $A$-module.
 5. (B) Let $N$ be flat and $u: M \to M'$ a linear map. Show that $\ker(u) \otimes N \cong \ker(u \otimes 1)$ and $\operatorname{coker}(u) \otimes N \cong \operatorname{coker}(u \otimes 1)$.
 6. (C) Let $A \to B$ be faithfully flat. Show that a sequence of $A$-modules is exact if it becomes exact after tensoring with $B$, and that $A \to B$ is injective. Deduce that for an ideal $I$ of $A$, $IB \cap A = I$.
+7. (A) Let $k$ be algebraically closed with $\operatorname{char} k \neq 3$, and let $B = k[t, x]/(x^3 - t)$ over $A = k[t]$. Show that $B$ is free over $A$ with basis $1, x, x^2$. Show that the fibre over $t = c$ is three reduced points for $c \neq 0$ and one point with ring $k[x]/(x^3)$ for $c = 0$.
+8. (B) Let $A = k[x, y]$ and $\mathfrak{m} = (x, y)$. Show that $\mathfrak{m}$ is torsion free but not flat over $A$. (Hint: apply the proposition on intersections with $N = \mathfrak{m}$, $I = (x)$ and $J = (y)$, and look at the element $xy$.)
 
 ### Lean
 
-Mathlib defines `Module.Flat` and proves `Module.Flat.of_free`, `Module.Flat.of_projective` and `Module.Flat.directSum_iff`. The ideal criterion is `Module.Flat.iff_rTensor_injective'`, proved there with character modules rather than Tor. The torsion criterion is `Module.Flat.flat_iff_torsion_eq_bot_of_isBezout`, and for Dedekind domains `IsDedekindDomain.flat_iff_torsion_eq_bot`. The local theorem is `Module.free_of_flat_of_isLocalRing`, in the general finitely generated form. Faithful flatness is `Module.FaithfullyFlat`, with the test `Module.FaithfullyFlat.iff_flat_and_proper_ideal`. The handbook adds no `MinimalModel` node here.
+Mathlib defines `Module.Flat` and proves `Module.Flat.of_free`, `Module.Flat.of_projective` and `Module.Flat.directSum_iff`. The ideal criterion is `Module.Flat.iff_rTensor_injective'`, proved there with character modules rather than Tor. The torsion criterion is `Module.Flat.flat_iff_torsion_eq_bot_of_isBezout`, and for Dedekind domains `IsDedekindDomain.flat_iff_torsion_eq_bot`. The local theorem is `Module.free_of_flat_of_isLocalRing`, in the general finitely generated form. Faithful flatness is `Module.FaithfullyFlat`, with the test `Module.FaithfullyFlat.iff_flat_and_proper_ideal`. mmp-lean has one count of the fibre of a finite family over a line, in `MinimalModel/ForMathlib/FundamentalIdentity.lean`. Let $k$ be algebraically closed and let $B$ be a Dedekind domain that is finite over $k[X]$, with fraction field $K$. Then $B$ is torsion free, so it is free over $k[X]$ of rank $[K : k(X)]$, and the fibre over $X = 0$ has this dimension. The theorem `finsum_eq_finrank` says that the zeros of $X$ at the places of $K$, counted with their orders, add up to $[K : k(X)]$: the points of the fibre, with multiplicities, add up to the rank, as in the worked example. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
