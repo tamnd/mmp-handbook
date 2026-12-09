@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## The homotopy category and triangles
 
+This section answers the question: how are complexes built from simpler ones by cones, and how does a triangle compute the cohomology of what it builds? It starts with the Koszul complex of $x$ and $y$, a free resolution of the origin of the plane, built as a cone of a cone.
+
+### A worked example
+
+Let $A = k[x, y]$ for a field $k$, and let $C = \operatorname{Cone}(x: A \to A)$, the cone (Definition P2.8.2 below) of multiplication by $x$ on the complex $A$ in degree $0$. Its terms are $C^{-1} = A$ and $C^0 = A$, with differential $d(a) = x a$. So $H^{-1}(C) = 0$, since $x$ is a nonzerodivisor, and $H^0(C) = A/(x) \cong k[y]$. Multiplication by $y$ commutes with $d$, so it is a map of complexes $y: C \to C$. Its cone $K = \operatorname{Cone}(y: C \to C)$ has $K^n = C^{n+1} \oplus C^n$, that is,
+$$K^{-2} = A, \qquad K^{-1} = A \oplus A, \qquad K^0 = A,$$
+and the rule $d(c, c') = (-d c, \ y c + d c')$ gives
+$$d^{-2}(a) = (-x a, \ y a), \qquad d^{-1}(a, b) = y a + x b.$$
+Indeed $d^{-1} d^{-2}(a) = -y x a + x y a = 0$. This is the Koszul complex of $x$ and $y$.
+
+The standard triangle $C \xrightarrow{y} C \to K \to C[1]$ gives, by Proposition P2.8.4 below, the exact sequence
+$$H^{-1}(C) \to H^{-1}(K) \to H^0(C) \xrightarrow{y} H^0(C) \to H^0(K) \to H^1(C).$$
+The two outer terms are $0$. On $H^0(C) = k[y]$ the middle map is multiplication by $y$, which is injective with cokernel $k[y]/(y) = k$. So $H^{-1}(K) = 0$ and $H^0(K) = k$. In degree $-2$ the sequence $H^{-2}(C) \to H^{-2}(K) \to H^{-1}(C)$ has both ends $0$, so $H^{-2}(K) = 0$. So $K$ is a free resolution of $k = A/(x, y)$, the ring of functions on the origin of $\mathbb{A}^2$. No kernel in $K$ itself was computed: the triangle reduced everything to the facts that $x$ is a nonzerodivisor on $A$ and $y$ is a nonzerodivisor on $A/(x)$. The same complex resolves $k$ in Exercise 3 of Section 8.3 and computes $R\operatorname{Hom}_A(k, A)$ in the worked example of Section 8.3. Exercise 8 shows what goes wrong when the second element is $x$ again.
+
 ### Statement
 
 Let $\mathcal{A}$ be an abelian category and $\mathsf{C}(\mathcal{A})$ its category of complexes, indexed by $\mathbb{Z}$, with cohomological differentials. Homotopic maps induce the same maps on cohomology (Proposition P2.3.4). So the first step is to identify them.
@@ -84,10 +98,11 @@ For the functor $\operatorname{Hom}(W, -)$, it suffices by TR2 to show exactness
 5. (B) Let $0 \to K \xrightarrow{f} L \xrightarrow{g} M \to 0$ be an exact sequence of complexes that splits in each degree, with $L^n = K^n \oplus M^n$. Write $d_L(k, m) = (d k + \tau(m), d m)$. Show that $\tau: M \to K[1]$ is a map of complexes and that $K \to L \to M \xrightarrow{\tau} K[1]$ is distinguished, possibly after a sign.
 6. (B) Show that in a triangulated category, a monomorphism is a split monomorphism. Deduce that $K(\mathsf{Ab})$ is not abelian.
 7. (C) Let $\mathcal{A} = \mathsf{Ab}$ and let $P$ be a bounded above complex of projective modules. Show that every exact complex $E$ satisfies $\operatorname{Hom}_{K(\mathcal{A})}(P, E) = 0$, by constructing a null homotopy degree by degree, from the top. This is the dual of the key lemma of Section 8.2.
+8. (B) Let $A = k[x, y]$ and $C = \operatorname{Cone}(x: A \to A)$, as in the worked example. Show that multiplication by $x$ on $C$ is homotopic to $0$, with homotopy the identity $C^0 \to C^{-1}$. Deduce that $\operatorname{Cone}(x: C \to C)$ is isomorphic in $K(A)$ to $\operatorname{Cone}(0: C \to C) = C[1] \oplus C$, and that its cohomology is $A/(x)$ in degrees $-1$ and $0$. Compare with the worked example, where $y$ is a nonzerodivisor on $A/(x)$.
 
 ### Lean
 
-Mathlib has the homotopy category `HomotopyCategory` with its quotient functor `HomotopyCategory.quotient` and cohomology functors `HomotopyCategory.homologyFunctor`. The mapping cone is `CochainComplex.mappingCone`, with the standard triangles `CochainComplex.mappingCone.triangle` and `CochainComplex.mappingCone.triangleh`. Triangles are `CategoryTheory.Pretriangulated.Triangle`, pretriangulated categories are `CategoryTheory.Pretriangulated`, and the octahedral axiom is `CategoryTheory.IsTriangulated`. Mathlib proves that the homotopy category of cochain complexes indexed by $\mathbb{Z}$ is triangulated. The handbook adds no `MinimalModel` node here.
+Mathlib has the homotopy category `HomotopyCategory` with its quotient functor `HomotopyCategory.quotient` and cohomology functors `HomotopyCategory.homologyFunctor`. The mapping cone is `CochainComplex.mappingCone`, with the standard triangles `CochainComplex.mappingCone.triangle` and `CochainComplex.mappingCone.triangleh`. Triangles are `CategoryTheory.Pretriangulated.Triangle`, pretriangulated categories are `CategoryTheory.Pretriangulated`, and the octahedral axiom is `CategoryTheory.IsTriangulated`. Mathlib proves that the homotopy category of cochain complexes indexed by $\mathbb{Z}$ is triangulated. `HomotopyCategory.mappingCone_triangleh_distinguished` says that the standard triangle of a map of complexes is distinguished, which is the triangle used in the worked example, and `CochainComplex.mappingCone.inr` is the map $\iota: L \to \operatorname{Cone}(f)$. In any pretriangulated category, `CategoryTheory.Pretriangulated.Triangle.coyoneda_exact₂` and `CategoryTheory.Pretriangulated.Triangle.yoneda_exact₂` give the exactness of the sequences of Proposition P2.8.4 for $\operatorname{Hom}(W, -)$ and $\operatorname{Hom}(-, W)$ at the middle term. `CategoryTheory.Pretriangulated.Triangle.isZero₃_iff_isIso₁` says that the third term of a distinguished triangle is $0$ exactly when the first map is an isomorphism, the analogue of the statement that $f$ is a quasi-isomorphism if and only if its cone is exact. `CategoryTheory.Pretriangulated.exists_iso_binaryBiproduct_of_distTriang` is Exercise 4, and `CategoryTheory.Pretriangulated.binaryProductTriangle_distinguished` says that $X \to X \oplus Y \to Y \xrightarrow{0} X[1]$ is distinguished, the triangle of $\operatorname{Cone}(0)$ in Exercise 8. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
