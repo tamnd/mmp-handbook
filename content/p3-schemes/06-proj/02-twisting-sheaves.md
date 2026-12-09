@@ -12,6 +12,23 @@ reviewed_by: []
 ---
 ## The sheaves O(n) and graded modules
 
+This section answers the question of how a graded module gives a sheaf on $\operatorname{Proj} S$, and which sheaves arise in this way. Every quasi-coherent sheaf arises (Theorem P3.6.14), and on projective space the twists $\mathcal{O}(m)$ of the structure sheaf have the forms of degree $m$ as global sections (Theorem P3.6.12).
+
+### A worked example
+
+Let $k$ be a field, $S = k[x_0, x_1, x_2]$, $X = \mathbb{P}^2_k$, and let $I = (x_0, x_1)$, the homogeneous ideal of the point $p = [0 : 0 : 1]$. We compute the sheaf $\widetilde{I}$, a resolution of it by twisting sheaves, and its twisted global sections.
+
+On the charts, with $c_i = x_i/x_2$, the module $I_{(x_0)}$ contains $x_0/x_0 = 1$, so $\widetilde{I} = \mathcal{O}$ on $D_+(x_0)$, and in the same way on $D_+(x_1)$. On $D_+(x_2) = \operatorname{Spec} k[c_0, c_1]$ it is the ideal $I_{(x_2)} = (c_0, c_1)$ of the origin. So $\widetilde{I}$ is the ideal sheaf $\mathcal{I}_p$ of the reduced point $p$, as part 1 of Corollary P3.6.15 says. It is not invertible: its stalk at $p$ is the maximal ideal of $k[c_0, c_1]_{(c_0, c_1)}$, which needs two generators.
+
+The ideal $I$ has a resolution by graded modules,
+$$0 \to S(-2) \xrightarrow{\ \beta\ } S(-1)^{\oplus 2} \xrightarrow{\ \alpha\ } I \to 0, \qquad \alpha(u, v) = u x_0 + v x_1, \quad \beta(w) = (x_1 w, -x_0 w).$$
+The map $\alpha$ preserves degrees, because $u, v \in S(-1)_d = S_{d-1}$, and it is surjective by the definition of $I$. If $u x_0 + v x_1 = 0$, then $x_0$ divides $v x_1$, so $v = -x_0 w$ and then $u = x_1 w$ for some $w$. So the kernel of $\alpha$ is the image of $\beta$, and $\beta$ is injective. Since $M \mapsto \widetilde{M}$ is exact (part 3 of Proposition P3.6.11), this gives an exact sequence of sheaves
+$$0 \to \mathcal{O}(-2) \to \mathcal{O}(-1)^{\oplus 2} \to \mathcal{I}_p \to 0.$$
+
+The twisted global sections are the forms that vanish at $p$. The ideal $I$ is prime and does not contain $x_2$, so it is saturated, and part 1 of Corollary P3.6.15 gives $\Gamma(X, \mathcal{I}_p(m)) = I_m$ inside $\Gamma(X, \mathcal{O}(m)) = S_m$. Directly: a form $F \in S_m$ is a section of $\mathcal{I}_p(m)$ exactly when $F/x_2^m = F(c_0, c_1, 1)$ lies in $(c_0, c_1)$, that is, when $F(0, 0, 1) = 0$. So $\dim_k \Gamma(X, \mathcal{I}_p(m)) = \binom{m + 2}{2} - 1$ for $m \geq 0$. For $m = 1$ the sections are spanned by $x_0$ and $x_1$, the lines through $p$, and for $m = 2$ they form the $5$-dimensional space of conics through $p$.
+
+Another ideal gives the same sheaf. Let $J = I \cdot (x_0, x_1, x_2) = (x_0^2, x_0 x_1, x_0 x_2, x_1^2, x_1 x_2)$. Since $x_i I \subseteq J \subseteq I$ for every $i$, the two ideals agree after inverting any $x_i$, so $\widetilde{J} = \widetilde{I} = \mathcal{I}_p$, and $J^{\mathrm{sat}} = I$. The two modules differ only in degree $1$: $J_1 = 0$, while $\Gamma(X, \widetilde{J}(1)) = \Gamma(X, \mathcal{I}_p(1)) = k x_0 \oplus k x_1$, and $J_m = I_m$ for $m \geq 2$, because $S_{m - 1}$ is spanned by multiples of the $x_i$. So the map $J_m \to \Gamma(X, \widetilde{J}(m))$ is an isomorphism for $m \geq 2$ but not for $m = 1$, as Exercise 7 predicts for large $m$.
+
 ### Statement
 
 Let $S$ be a graded ring and $X = \operatorname{Proj} S$. A *graded $S$-module* is an $S$-module $M = \bigoplus_{n \in \mathbb{Z}} M_n$ with $S_d M_n \subseteq M_{d + n}$. For an integer $l$, the *twist* $M(l)$ is the same module with $M(l)_n = M_{l + n}$. For $f \in S_d$ with $d > 0$, the localization $M_f$ is graded by $\deg(m/f^k) = \deg m - kd$, and $M_{(f)} = (M_f)_0$ is an $S_{(f)}$-module.
@@ -31,7 +48,7 @@ Lean: not in Lean as stated.
 
 **Theorem P3.6.12 (sections of $\mathcal{O}(m)$ on projective space).** Let $A$ be a ring, $S = A[x_0, \dots, x_n]$ with $n \geq 1$, and $X = \mathbb{P}^n_A$. For every $m \in \mathbb{Z}$ the map $S_m \to \Gamma(X, \mathcal{O}_X(m))$ is an isomorphism. In particular $\Gamma(X, \mathcal{O}_X(m)) = 0$ for $m < 0$, and $\Gamma_*(\mathcal{O}_X) = \bigoplus_m \Gamma(X, \mathcal{O}_X(m)) \cong S$ as graded rings.
 
-Lean: not in Lean as stated.
+Lean: not in Lean in this generality. For $\mathbb{P}^2_k$ over a field $k$, in the language of divisors, mmp-lean proves the dimension count as `MinimalModel.h0_planeLine` and the vanishing for $m < 0$ as `MinimalModel.sections_planeLine_eq_bot`, in `MinimalModel/Fidelity/ProjectivePlaneSections.lean`; see the Lean part of this section.
 
 For an invertible sheaf $\mathcal{L}$ on a scheme $X$ and $s \in \Gamma(X, \mathcal{L})$, let $X_s$ be the set of points $x$ where $s_x \notin \mathfrak{m}_x \mathcal{L}_x$, that is, where $s$ generates $\mathcal{L}_x$. If $e$ generates $\mathcal{L}$ on an open $U$ and $s|_U = g e$, then $X_s \cap U = U_g$, so $X_s$ is open.
 
@@ -115,10 +132,13 @@ To see that $\beta$ is an isomorphism, it suffices to show that $\Gamma_*(\mathc
 5. (B) For $S = k[x, y, z]$ with degrees $1, 1, 2$, show that the map $\mathcal{O}(1) \otimes \mathcal{O}(1) \to \mathcal{O}(2)$ is not an isomorphism at the vertex, and that $\mathcal{O}(2)$ is the pullback of $\mathcal{O}_{\mathbb{P}^3}(1)$ under the embedding of Example P3.6.7.
 6. (B) Let $Z = \operatorname{Proj} S/I \subseteq \mathbb{P}^n_A$. Show that the kernel of $S \to \Gamma_*(\mathcal{O}_Z)$ is $I^{\mathrm{sat}}$. For the twisted cubic, the image of $[s : t] \mapsto [s^3 : s^2 t : s t^2 : t^3]$, find three quadrics that generate its saturated ideal.
 7. (C) (Serre.) Let $A$ be Noetherian, $S = A[x_0, \dots, x_n]$ and $M$ a finitely generated graded $S$-module. Show that the natural map $M_d \to \Gamma(X, \widetilde{M}(d))$ is an isomorphism for $d \gg 0$ (Hartshorne, Exercise II.5.9), and deduce that two such modules $M, N$ have $\widetilde{M} \cong \widetilde{N}$ if and only if $M_{\geq d} \cong N_{\geq d}$ as graded modules for some $d$.
+8. (B) Let $k$ be a field, $p = [0 : 0 : 1]$ and $q = [0 : 1 : 0]$ in $\mathbb{P}^2_k$, and $I = (x_0, x_1) \cap (x_0, x_2)$. Show that $I = (x_0, x_1 x_2)$ and that $I$ is saturated. Show that $\Gamma(\mathbb{P}^2_k, \widetilde{I}(1))$ is spanned by $x_0$ and that $\Gamma(\mathbb{P}^2_k, \widetilde{I}(2))$ has dimension $4$. Show that $\widetilde{I}(2)$ is generated by global sections and that $\widetilde{I}(1)$ is not.
 
 ### Lean
 
-Mathlib has the degree $0$ part of homogeneous localizations, `HomogeneousLocalization.Away`, and the scheme `AlgebraicGeometry.Proj`. The sheaf of a graded module, the twisting sheaves $\mathcal{O}(l)$, the computation of their sections and the equivalence $\Gamma_*(\mathcal{F})^\sim \cong \mathcal{F}$ are not in Lean as stated. The handbook adds no `MinimalModel` node here.
+Mathlib has the degree $0$ part of homogeneous localizations, `HomogeneousLocalization.Away`, and the scheme `AlgebraicGeometry.Proj`. The sheaf of a graded module, the twisting sheaves $\mathcal{O}(l)$, the computation of their sections and the equivalence $\Gamma_*(\mathcal{F})^\sim \cong \mathcal{F}$ are not in Lean as stated.
+
+mmp-lean works with divisors instead of sheaves, in the language of Chapter 9. On $\mathbb{P}^2_k$ the sheaf $\mathcal{O}(d)$ corresponds to the divisor $dL$ of the line $L = V_+(x_0)$, and a section of $dL$ is a rational function $\varphi$ with $dL + \operatorname{div} \varphi \geq 0$ (`MinimalModel.sections` and `MinimalModel.h0`, Statements/Basic.lean). In these terms Theorem P3.6.12 for $\mathbb{P}^2_k$ is proved in Fidelity/ProjectivePlaneSections.lean. For $d \geq 0$ the sections of $dL$ are the polynomials of degree at most $d$ in the coordinates of the chart $D_+(x_0)$ (`MinimalModel.sections_planeLine_eq_map`), which are the functions $F/x_0^d$ with $F \in S_d$. There are none for $d < 0$ (`MinimalModel.sections_planeLine_eq_bot`), and the dimension is $\binom{d + 2}{2}$ (`MinimalModel.h0_planeLine`). `MinimalModel.h0_projectivePlane` extends the count to every divisor of $\mathbb{P}^2_k$ by its degree.
 
 ### Notes and history
 
