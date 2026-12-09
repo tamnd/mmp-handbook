@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## The blow-up of a point of the plane
 
+What does the projective plane look like after one point is blown up, and what happens to the plane curves through that point? This section computes the class group of the blow-up and the pullback of a curve, in terms of its degree and its multiplicity at the point. The example computes the divisors of two rational functions on the blow-up, chart by chart.
+
+### A worked example
+
+Keep the notation of the statement below: $p = [0 : 0 : 1]$, $\pi \colon \tilde X \to \mathbb{P}^2_k$, and $x, y$ for $x/z, y/z$ on $D_+(z)$. The blow-up is covered by three open sets: the charts $W_1 = \operatorname{Spec} k[x, t]$ with $y = x t$ and $W_2 = \operatorname{Spec} k[y, s]$ with $x = y s$, which cover $\pi^{-1}(D_+(z))$, and $V = \tilde X \setminus E \cong \mathbb{P}^2_k \setminus \{p\}$. In $W_1$, $E = V(x)$, and in $W_2$, $E = V(y)$. Write $L_x = V_+(x)$, $L_y = V_+(y)$, two lines through $p$, and $L_z = V_+(z)$, a line not through $p$, so that $H = \pi^* L_z$.
+
+The function $g = \pi^*(x/z)$. On $W_1$ it is $x$, with divisor $V(x) = E \cap W_1$. On $W_2$ it is $y s$, with divisor $V(y) + V(s)$. The curve $V(s)$ is the strict transform $\tilde L_x$: the total transform of $L_x$ on $W_2$ is $V(y s) = E \cup V(s)$. On $V$ the divisor is $L_x - L_z$. The coefficient of $E$ is $1$ on both charts, so
+$$
+\operatorname{div}(g) = \tilde L_x + E - H, \qquad H \sim \tilde L_x + E .
+$$
+So the strict transform of a line through $p$ has class $H - E$, as part 2 of Theorem P3.11.19 says for $d = m = 1$.
+
+The function $h = \pi^*(y/x)$. On $W_1$ it is $t$, with divisor $V(t) = \tilde L_y \cap W_1$. On $W_2$ it is $1/s$, with divisor $-V(s) = -\tilde L_x \cap W_2$. On $V$ it is $L_y - L_x$. So
+$$
+\operatorname{div}(h) = \tilde L_y - \tilde L_x ,
+$$
+and $E$ does not appear: both lines pass through $p$ with multiplicity $1$, and the two copies of $E$ cancel. On $\mathbb{P}^2$ the function $y/x$ has no value at $p$. On $\tilde X$ it is regular at the generic point of $E$, and its restriction to $E \cap W_1 = \operatorname{Spec} k[t]$ is the coordinate $t = v/u$ of $E \cong \mathbb{P}^1_k$: the value of $y/x$ at a point of $E$ is the slope of the direction that the point stands for.
+
 ### Statement
 
 Let $k$ be a field, $\mathbb{P}^2_k$ with coordinates $x, y, z$, $p = [0 : 0 : 1]$, and $\pi \colon \tilde X = \operatorname{Bl}_p \mathbb{P}^2_k \to \mathbb{P}^2_k$ the blow-up of the reduced point $p$, with exceptional divisor $E$. On $D_+(z) = \operatorname{Spec} k[x, y]$ write $x$ and $y$ for $x/z$ and $y/z$. For a line $L \subseteq \mathbb{P}^2_k$ write $H = \pi^* L$ when $p \notin L$.
@@ -23,7 +41,7 @@ Let $k$ be a field, $\mathbb{P}^2_k$ with coordinates $x, y, z$, $p = [0 : 0 : 1
 3. The second projection $q \colon \tilde X \to \mathbb{P}^1_k$ has fibre over $[a : b] \in \mathbb{P}^1(k)$ the strict transform of the line $V_+(b x - a y)$ through $p$, and each such fibre is isomorphic to $\mathbb{P}^1_k$.
 4. $\operatorname{Pic}(\tilde X) \cong \operatorname{Cl}(\tilde X) = \mathbb{Z} H \oplus \mathbb{Z} E$.
 
-Lean: not in Lean as stated.
+Lean: not in Lean as stated. For this surface, the smoothness in part 2 is `MinimalModel.isSmooth_blowUpPlane`, and part 4, in the basis $E$ and $H - E$, is `MinimalModel.exists_isPrincipal_sub_blowUp` with `MinimalModel.eq_zero_of_isDivOn_blowUp`; see the Lean part below.
 
 **Definition P3.11.18 (multiplicity at a point).** Let $f \in k[x, y]$ be nonzero, $f = \sum_{j \geq 0} f_j$ with $f_j$ homogeneous of degree $j$. The *multiplicity* of $f$ at the origin is the least $m$ with $f_m \neq 0$, and $f_m$ is the *initial form*. For a curve $C = V_+(F) \subseteq \mathbb{P}^2_k$, $F$ homogeneous of degree $d$, the multiplicity of $C$ at $p$ is that of $f = F(x, y, 1)$. The lines $V(\ell)$ for the linear factors $\ell$ of $f_m$ are the *tangent lines* of $C$ at $p$.
 
@@ -84,10 +102,11 @@ The polynomial $f_m(1, t) = \sum_i c_i t^i$, for $f_m = \sum_i c_i x^{m - i} y^i
 5. (B) Show that $q^* \mathcal{O}_{\mathbb{P}^1}(1) \cong \mathcal{O}_{\tilde X}(H - E)$, and that $\pi^* \mathcal{O}_{\mathbb{P}^2}(1) \cong \mathcal{O}_{\tilde X}(H)$.
 6. (B) Show that $\Gamma(\tilde X, \mathcal{O}(E)) = k$, so that $E$ is the only effective divisor in its class, while $\Gamma(\tilde X, \mathcal{O}(H - E))$ has dimension $2$.
 7. (C) Let $p_1, p_2$ be two distinct $k$-points of $\mathbb{P}^2_k$ and $Y$ the blow-up of $\mathbb{P}^2_k$ along the reduced subscheme $\{p_1, p_2\}$. Show that $\operatorname{Cl}(Y) = \mathbb{Z} H \oplus \mathbb{Z} E_1 \oplus \mathbb{Z} E_2$, and that the strict transform $\tilde L$ of the line through $p_1$ and $p_2$ satisfies $\tilde L \sim H - E_1 - E_2$ and $\Gamma(Y, \mathcal{O}(\tilde L)) = k$.
+8. (B) Let $k$ be algebraically closed of characteristic not $3$, and $C = V_+(z (x^3 - y^3) + x^4 + y^4)$. Show that $C$ has multiplicity $3$ at $p$ with three distinct tangent lines, that $\tilde C \sim 4 H - 3 E$, and that on $W_1$ the strict transform is $V(1 - t^3 + x (1 + t^4))$. Deduce that $\tilde C$ meets $E$ in the three points $t^3 = 1$, and that it is smooth at each of them.
 
 ### Lean
 
-Blow-ups, multiplicities of plane curves and the class group of a blow-up are not in Lean as stated. Mathlib has Weil divisors, `AlgebraicGeometry.AlgebraicCycle.weilDivisors`, which would carry part 4 of Theorem P3.11.17. The handbook adds no `MinimalModel` node here.
+Blow-ups of general schemes and multiplicities of plane curves are not in Lean as stated. Mathlib has Weil divisors, `AlgebraicGeometry.AlgebraicCycle.weilDivisors`. mmp-lean has the surface of Theorem P3.11.17, the blow-up at $[1 : 0 : 0]$ built as the Proj of a monoid algebra, as `MinimalModel.blowUpPlane` in `MinimalModel/Fidelity/BlowUpPlane.lean`, with `MinimalModel.isProper_blowUpPlane`, `MinimalModel.isSmooth_blowUpPlane` and `MinimalModel.blowUpPlane_dim` for part 2, and `MinimalModel.isProjective_blowUpPlane` in `MinimalModel/Fidelity/BlowUpPlaneTorus.lean`. In `MinimalModel/Fidelity/BlowUpPlaneDivisors.lean`, `MinimalModel.blowUpExceptional` is $E$, `MinimalModel.blowUpFibre` is the strict transform $F$ of a line through the point, of class $H - E$, `MinimalModel.exists_isPrincipal_sub_blowUp` says that every divisor is linearly equivalent to $a E + b F$, and `MinimalModel.isCartier_blowUpPlane` says that every Weil divisor is Cartier. `MinimalModel.eq_zero_of_isDivOn_blowUp` in `MinimalModel/Fidelity/BlowUpPlaneLine.lean` says that $a E + b F$ is principal only for $a = b = 0$; with the previous statement this is part 4 in the basis $E$, $F = H - E$. The same file has the strict transform of a line not through the point, `MinimalModel.blowUpLine`, of class $E + F = H$ (`MinimalModel.blowUpClass_blowUpLine`). The intersection number $E^2 = -1$ of the notes below is `MinimalModel.dot_exceptional_exceptional` in `MinimalModel/Fidelity/BlowUpPlaneIntersection.lean`, in characteristic $0$. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
