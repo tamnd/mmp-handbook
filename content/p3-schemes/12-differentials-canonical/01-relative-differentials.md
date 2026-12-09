@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## The sheaf of relative differentials
 
+How do the modules of differentials of P1 Ch. 12 glue to a sheaf on a scheme, and what does the sheaf say about a morphism? This section builds the sheaf $\Omega_{X/S}$, proves its universal property and its base change, and globalizes the two exact sequences. The example computes the relative differentials of the squaring map of the projective line, which live at the two points where the map is ramified.
+
+### A worked example
+
+Let $k$ be a field with $\operatorname{char} k \neq 2$, and let $f \colon X = \mathbb{P}^1_k \to Y = \mathbb{P}^1_k$ be the morphism $[x_0 : x_1] \mapsto [x_0^2 : x_1^2]$. On $X$ use $t = x_1/x_0$ and $s = x_0/x_1$, as in Example P3.12.6, and on $Y$ use $u = y_1/y_0$ and $v = y_0/y_1$. The preimage of $D_+(y_0)$ is $D_+(x_0^2) = D_+(x_0)$, and there $f$ is $\operatorname{Spec} k[t] \to \operatorname{Spec} k[u]$ with $u \mapsto t^2$. Over $D_+(y_1)$ it is $\operatorname{Spec} k[s] \to \operatorname{Spec} k[v]$ with $v \mapsto s^2$.
+
+On $\operatorname{Spec} k[t]$ the first sequence of Theorem P3.12.4 is
+$$
+k[t]\,(1 \otimes du) \longrightarrow k[t]\,dt \longrightarrow \Omega_{X/Y} \longrightarrow 0 , \qquad 1 \otimes du \mapsto d(t^2) = 2t\,dt .
+$$
+As $2$ is a unit, $\Omega_{X/Y} = k[t]\,dt/(2t\,dt) \cong k[t]/(t)$ there. In the same way $\Omega_{X/Y} \cong k[s]/(s)$ on $\operatorname{Spec} k[s]$. So $\Omega_{X/Y}$ is zero away from the two points $0 = [1 : 0]$ and $\infty = [0 : 1]$, and its stalk at each of them is $k$. These are the points where $f$ is ramified. Over a point $u = c \neq 0$ the fibre is $\operatorname{Spec} k[t]/(t^2 - c)$, which is reduced because $2t$ is a unit modulo $t^2 - c$, while over $u = 0$ the fibre is the double point $\operatorname{Spec} k[t]/(t^2)$.
+
+The first map is injective here, since in the bases it is multiplication by $2t$ and by $2s$, so the sequence
+$$
+0 \longrightarrow f^* \Omega_Y \longrightarrow \Omega_X \longrightarrow \Omega_{X/Y} \longrightarrow 0
+$$
+is exact. Both sheaves on the left are invertible. On the overlap $dv = -u^{-2}\,du$ and $u = t^2$, so $1 \otimes dv = -t^{-4}\,(1 \otimes du)$, while $ds = -t^{-2}\,dt$. Comparing with Example P3.12.6, the transition functions are those of $\mathcal{O}(-4)$ and $\mathcal{O}(-2)$. The cokernel has length $2 = -2 - (-4)$, one for each ramification point: this is a first case of the Riemann-Hurwitz formula. In characteristic $2$ the first map sends $du$ to $d(t^2) = 0$, and $\Omega_{X/Y} = \Omega_X$, as for the Frobenius morphism of Example P3.12.8.
+
 ### Statement
 
 Let $f \colon X \to S$ be a morphism of schemes. A *pair of affine opens* for $f$ is a pair $(U, V)$ of affine opens $V = \operatorname{Spec} A \subseteq S$ and $U = \operatorname{Spec} B \subseteq f^{-1}(V)$, so that $B$ is an $A$-algebra. For an $\mathcal{O}_X$-module $\mathcal{F}$, an *$S$-derivation* $D \colon \mathcal{O}_X \to \mathcal{F}$ is a morphism of sheaves of abelian groups with $D(gh) = g D(h) + h D(g)$ for local sections $g, h$ of $\mathcal{O}_X$, and with $D(f^\sharp a) = 0$ for every local section $a$ of $f^{-1} \mathcal{O}_S$. The $S$-derivations form a group $\operatorname{Der}_S(\mathcal{O}_X, \mathcal{F})$. Write $\Omega_{B/A}$ for the module of Kähler differentials of Definition P1.12.2.
@@ -57,7 +75,7 @@ On an affine piece the sheaf is the module of differentials, and the only point 
 
 ### Examples
 
-**Example P3.12.5 (the fibres of a family).** Let $k$ be a field, $S = \operatorname{Spec} k[t]$, and $X = V(xy - t) \subseteq \mathbb{A}^2_S$, so $X = \operatorname{Spec} B$ with $B = k[t, x, y]/(xy - t) \cong k[x, y]$. By parts 2 and 5 of Theorem P3.12.4 and Theorem P3.12.2,
+**Example P3.12.5 (the fibres of a family).** Let $k$ be a field, $S = \operatorname{Spec} k[t]$, and $X = V(xy - t) \subseteq \mathbb{A}^2_S$, so $X = \operatorname{Spec} B$ with $B = k[t, x, y]/(xy - t) \cong k[x, y]$. By part 2 of Theorem P3.12.4 and part 5 of Theorem P3.12.2,
 $$
 \Omega_{X/S} = (B\,dx \oplus B\,dy)/(y\,dx + x\,dy) ,
 $$
@@ -116,10 +134,11 @@ and $\Omega_{A'/A} = 0$ by Lemma P3.12.1 for $A \to A \to A'$. So the second map
 5. (B) Let $f \colon X \to Y$ be an open immersion of schemes over $S$. Show that $\Omega_{X/Y} = 0$ and that $f^* \Omega_{Y/S} \to \Omega_{X/S}$ is an isomorphism. Show that the same holds for the morphism $\operatorname{Spec} k[t, t^{-1}] \to \operatorname{Spec} k[u]$, $u \mapsto t^2$, over a field with $\operatorname{char} k \neq 2$, which is not an open immersion.
 6. (B) Let $X = \operatorname{Spec} k[t]/(t^2)$ and $Y = \operatorname{Spec} k$. Compute $\Omega_{X/Y}$, and show that in characteristic $2$ it is free of rank one over $k[t]/(t^2)$, while in characteristic not $2$ it is $k\,dt$, which is not free.
 7. (C) Let $X = V(F) \subseteq \mathbb{P}^n_k$ be a hypersurface of degree $e$. Show that the conormal sheaf of $X$ is $\mathcal{O}_X(-e)$, and write the conormal sequence of $X$ in $\mathbb{P}^n_k$ on the chart $D_+(x_0)$.
+8. (A) Let $\operatorname{char} k \neq 3$ and $f \colon \mathbb{P}^1_k \to \mathbb{P}^1_k$ the morphism $[x_0 : x_1] \mapsto [x_0^3 : x_1^3]$. As in the worked example, show that $\Omega_{X/Y}$ is $k[t]/(t^2)$ near $0$, $k[s]/(s^2)$ near $\infty$ and zero elsewhere, that the first sequence is exact on the left, and that the transition functions of $f^* \Omega_Y$ and $\Omega_X$ are those of $\mathcal{O}(-6)$ and $\mathcal{O}(-2)$. Compare the length $4$ of $\Omega_{X/Y}$ with $-2 - (-6)$.
 
 ### Lean
 
-Mathlib has the module of Kähler differentials `Ω[B⁄A]`, its universal property through `Derivation`, the base change `KaehlerDifferential.tensorKaehlerEquiv`, the localization `KaehlerDifferential.isLocalizedModule`, the two exact sequences `KaehlerDifferential.exact_mapBaseChange_map` and `KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange`, and the bases of `KaehlerDifferential.mvPolynomialBasis` and `KaehlerDifferential.polynomialEquiv`, all proved. Mathlib does not glue these modules into a sheaf on a scheme. The statements of mmp-lean do not use the sheaf either: `MinimalModel.TopForm` is the top exterior power of `Ω[k(X)⁄k]` for the function field, and the canonical divisor of Section 12.4 is defined from it. The handbook adds no `MinimalModel` node here.
+Mathlib has the module of Kähler differentials `Ω[B⁄A]`, its universal property through `Derivation`, the base change `KaehlerDifferential.tensorKaehlerEquiv`, the localization `KaehlerDifferential.isLocalizedModule`, the two exact sequences `KaehlerDifferential.exact_mapBaseChange_map` and `KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange`, and the bases of `KaehlerDifferential.mvPolynomialBasis` and `KaehlerDifferential.polynomialEquiv`, all proved. Mathlib does not glue these modules into a sheaf on a scheme. The statements of mmp-lean do not use the sheaf either: `MinimalModel.TopForm` is the top exterior power of `Ω[k(X)⁄k]` for the function field, and the canonical divisor of Section 12.4 is defined from it. In `MinimalModel/Fidelity/ProjectiveLineCanonical.lean` the gluing $dt = -t^2\, d(1/t)$ of Example P3.12.6 is `MinimalModel.chartForm_zero_eq`. The names above were checked at Mathlib 56a0058. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

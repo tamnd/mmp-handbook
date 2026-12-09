@@ -12,6 +12,30 @@ reviewed_by: []
 ---
 ## The Euler sequence
 
+Which sheaf is the sheaf of differentials of projective space, and which invertible sheaf is its canonical sheaf? This section proves the Euler sequence, which presents $\Omega_{\mathbb{P}^n}$ as the kernel of a map $\mathcal{O}(-1)^{n+1} \to \mathcal{O}$, and deduces $\bigwedge^n \Omega_{\mathbb{P}^n} \cong \mathcal{O}(-n-1)$. The example follows the forms $dt/t$ through the Euler sequence and finds a top form whose poles are the $n + 1$ coordinate hyperplanes.
+
+### A worked example
+
+Let $k$ be a field, $P = \mathbb{P}^n_k$ and $H_i = V_+(x_i)$. On $D_+(x_0)$ put $t_i = x_i/x_0$ for $1 \leq i \leq n$, and consider the rational $1$-forms
+$$
+\theta_i = \frac{dt_i}{t_i} = \frac{x_0}{x_i}\, d(x_i/x_0) .
+$$
+By the formula for $\alpha$ in Theorem P3.12.20 below,
+$$
+\alpha(\theta_i) = \frac{x_0}{x_i} \cdot \frac{x_0 e_i - x_i e_0}{x_0^2} = \frac{e_i}{x_i} - \frac{e_0}{x_0} ,
+$$
+and $\beta(e_i/x_i - e_0/x_0) = x_i/x_i - x_0/x_0 = 0$, as it must be. The right side does not prefer a chart. In the same way $\alpha$ sends $d(x_a/x_b)/(x_a/x_b)$ to $e_a/x_a - e_b/x_b$ for all $a \neq b$, which is additive: $x_a/x_b = t_a/t_b$, and $e_a/x_a - e_b/x_b = (e_a/x_a - e_0/x_0) - (e_b/x_b - e_0/x_0)$.
+
+Now take the top form
+$$
+\theta = \theta_1 \wedge \dots \wedge \theta_n = \frac{dt_1 \wedge \dots \wedge dt_n}{t_1 \cdots t_n} .
+$$
+On $D_+(x_0)$ the form $dt_1 \wedge \dots \wedge dt_n$ generates $\bigwedge^n \Omega_P$, so there $\theta$ has a simple pole along each $H_i$, $i \geq 1$, and no other zeros or poles. To see $H_0$, move to $D_+(x_1)$ with coordinates $u_j = x_j/x_1$ for $j \neq 1$. There $t_1 = 1/u_0$ and $t_i = u_i/u_0$ for $i \geq 2$, so with $a_j = du_j/u_j$,
+$$
+\theta_1 = -a_0, \qquad \theta_i = a_i - a_0 \ (i \geq 2), \qquad \theta = -a_0 \wedge (a_2 - a_0) \wedge \dots \wedge (a_n - a_0) = -a_0 \wedge a_2 \wedge \dots \wedge a_n ,
+$$
+since every other term of the expansion contains $a_0$ twice. So $\theta$ has a simple pole along $H_0$ as well, and its divisor is $-(H_0 + H_1 + \dots + H_n)$, of degree $-(n + 1)$. As a check, $\theta = (t_1 \cdots t_n)^{-1}\, dt_1 \wedge \dots \wedge dt_n$, where $t_i$ has divisor $H_i - H_0$, and $dt_1 \wedge \dots \wedge dt_n$ has divisor $-(n + 1) H_0$ by Example P1.12.28. The sum is $-\sum_{i \geq 1} H_i + n H_0 - (n + 1) H_0$, the same divisor. Each $H_i$ is linearly equivalent to a hyperplane $H$, so both forms give the class $-(n + 1) H$, which is part 1 of Corollary P3.12.22 in the language of divisors of Section 12.4.
+
 ### Statement
 
 Let $A$ be a ring, $S = A[x_0, \dots, x_n]$ with $n \geq 1$, and $P = \mathbb{P}^n_A = \operatorname{Proj} S$. Write $\Omega_P = \Omega_{P/A}$. On $D_+(x_j) = \operatorname{Spec} A[x_0/x_j, \dots, x_n/x_j]$ the sheaf $\Omega_P$ is free with basis the $d(x_i/x_j)$, $i \neq j$, by part 5 of Theorem P3.12.2. Let $e_0, \dots, e_n$ be the standard basis of the graded module $S(-1)^{n+1}$, each $e_i$ of degree $1$, so that $\widetilde{S(-1)^{n+1}} = \mathcal{O}_P(-1)^{n+1}$ by Proposition P3.6.11. A section of $\mathcal{O}_P(-1)$ on $D_+(x_j)$ is an element of degree $-1$ of $S_{x_j}$, such as $1/x_j$.
@@ -34,14 +58,14 @@ $$
 $$
 where $\det \mathcal{F} = \bigwedge^{\operatorname{rank} \mathcal{F}} \mathcal{F}$ and $\tilde e''_j$ are local lifts of the $e''_j$ to $\mathcal{E}$.
 
-Lean: Mathlib has the exterior powers `exteriorPower` with notation `⋀[R]^n M` (definition). The lemma is not in Lean as stated.
+Lean: Mathlib has the exterior powers `ExteriorAlgebra.exteriorPower` with notation `⋀[R]^n M` (definition). The lemma is not in Lean as stated.
 
 **Corollary P3.12.22 (the canonical sheaf of projective space).**
 
 1. $\bigwedge^n \Omega_{P/A} \cong \mathcal{O}_P(-n - 1)$.
 2. $\Gamma(P, \Omega_P(m)) = \ker\big(S_{m-1}^{n+1} \to S_m\big)$ for every $m$, the map being $(g_i) \mapsto \sum_i g_i x_i$. In particular $\Gamma(P, \Omega_P) = \Gamma(P, \Omega_P(1)) = 0$, and for $A = k$ a field, $\Gamma(P, \Omega_P(2))$ has dimension $\binom{n+1}{2}$, with basis the sections $x_j e_i - x_i e_j$, $i < j$, which Example P3.12.25 writes as the forms $x_j\,dx_i - x_i\,dx_j$.
 
-Lean: not in Lean as stated.
+Lean: not in Lean as stated. For $A = k$, part 1 in the language of divisors, $K_{\mathbb{P}^n} = -(n + 1) H$, is `MinimalModel.projectiveSpaceCanonical`; see the Lean part below.
 
 **Proposition P3.12.23 (differentials of a product).** Let $X$ and $Y$ be schemes over $S$, $P = X \times_S Y$ with projections $p$ and $q$. Then the map
 $$
@@ -120,11 +144,20 @@ If $X$ and $Y$ are smooth over $k$ of pure dimensions $a$ and $b$, then $P$ has 
 3. (A) Show that $\Gamma(\mathbb{P}^n_k, \Omega_{\mathbb{P}^n}(m)) = 0$ for $m \leq 1$.
 4. (B) Show that $\Omega_{\mathbb{P}^n_k}$ is not isomorphic to a direct sum of invertible sheaves for $n \geq 2$. Hint: by Theorem P3.8.20 and Corollary P3.9.11 every invertible sheaf is some $\mathcal{O}(a)$; use $\Gamma(\Omega(1)) = 0$ and part 1 of Corollary P3.12.22.
 5. (B) Show that $\mathcal{T}_{\mathbb{P}^n_k}(-1)$ is generated by $n + 1$ global sections, and that these are linearly independent in $\Gamma(\mathbb{P}^n_k, \mathcal{T}(-1))$.
+7. (A) Let $a_1, \dots, a_m \in k$ be distinct, $m \geq 0$, and $\theta = dt/\prod_i (t - a_i)$ on $\mathbb{P}^1_k$, with $t = x_1/x_0$. Show that $\theta$ has a simple pole at each $a_i$, and that near $\infty$ it is $-s^{m-2}\, ds/\prod_i (1 - a_i s)$ with $s = 1/t$, so it has order $m - 2$ at $\infty$. Check that the orders add up to $-2$ for every $m$, and compare with the worked example for $n = 1$.
 6. (C) Let $Y$ be a scheme, $\mathcal{E}$ a locally free sheaf of rank $r + 1$ on $Y$, and $\pi \colon \mathbb{P}(\mathcal{E}) = \operatorname{Proj} \operatorname{Sym} \mathcal{E} \to Y$ the projective bundle of Section 6.4. Prove the relative Euler sequence $0 \to \Omega_{\mathbb{P}(\mathcal{E})/Y} \to \pi^* \mathcal{E} \otimes \mathcal{O}(-1) \to \mathcal{O} \to 0$, and deduce $\bigwedge^r \Omega_{\mathbb{P}(\mathcal{E})/Y} \cong \pi^* \det \mathcal{E} \otimes \mathcal{O}(-r - 1)$.
 
 ### Lean
 
-Projective space is in Mathlib as the scheme `AlgebraicGeometry.Proj` of a graded ring; the twisting sheaves, the sheaf of differentials and the Euler sequence are not. The exterior powers are `exteriorPower` (definition). In mmp-lean the canonical divisor is the divisor of a rational top form, `MinimalModel.CanonicalDivisor`, and the fidelity checks of `MinimalModel/Fidelity/ToricCone.lean` use the canonical divisor of the toric model of $\mathbb{P}^2$, minus the sum of the three boundary lines, whose degree on a line is $-3$. Corollary P3.12.22 for $n = 2$ is the same fact, $K_{\mathbb{P}^2} = -3H$. The handbook adds no `MinimalModel` node here.
+Projective space is in Mathlib as the scheme `AlgebraicGeometry.Proj` of a graded ring; the twisting sheaves, the sheaf of differentials and the Euler sequence are not. The exterior powers are `ExteriorAlgebra.exteriorPower` (definition), with notation `⋀[R]^n M`.
+
+In mmp-lean the canonical divisor is the divisor of a rational top form, `MinimalModel.CanonicalDivisor`, and part 1 of Corollary P3.12.22 is there in this form, for projective space over a field.
+
+- `MinimalModel/Fidelity/ProjectiveSpaceCanonical.lean`: `MinimalModel.projectiveSpaceCanonical` is the canonical divisor $-(n + 2) H$ of $\mathbb{P}^{n+1}_k$, the divisor of $dT_0 \wedge \dots \wedge dT_n$ on the chart $X_0 \neq 0$, with $H = V_+(X_0)$, as in Example P1.12.28. The change of chart is `MinimalModel.spaceWedge_spaceQuotCoord`: replacing $T_p$ with $1/T_p$ and each other $T_l$ with $T_l/T_p$ multiplies the top form by $-T_p^{-(n+2)}$. In characteristic $0$, `MinimalModel.dot_projectiveSpaceCanonical` gives $K \cdot C = -(n + 2) \deg C$ for every curve $C$.
+- `MinimalModel/Fidelity/ProjectivePlaneCanonical.lean`: `MinimalModel.projectivePlaneCanonical` is $K_{\mathbb{P}^2} = -3L$, with the change of chart `MinimalModel.planeChartForm_two_eq`, $dS_0 \wedge dS_1 = S_0^3\, dT_0 \wedge dT_1$.
+- `MinimalModel/Fidelity/ProjectiveLineCanonical.lean`: `MinimalModel.projectiveLineCanonical` is $K_{\mathbb{P}^1} = -2[\infty]$, the divisor of $dt$.
+
+The fidelity checks of `MinimalModel/Fidelity/ToricCone.lean` use the toric canonical divisor `MinimalModel.Toric.Fan.canonical` (`MinimalModel/Toric/Divisor.lean`), minus the sum of the torus invariant prime divisors. For $\mathbb{P}^2$ this is the divisor $-(H_0 + H_1 + H_2)$ of the worked example, and `MinimalModel.Toric.P2.degree_neg_canonical` says that $-K$ has degree $3$ on each wall. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

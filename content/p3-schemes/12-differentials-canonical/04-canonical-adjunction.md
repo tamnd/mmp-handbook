@@ -12,6 +12,26 @@ reviewed_by: []
 ---
 ## The canonical sheaf and adjunction
 
+What is the canonical divisor of a variety, and how does it restrict to a divisor? This section defines $\omega_X$ and $K_X$ for smooth and for normal varieties, proves the adjunction formula $\omega_Y \cong (\omega_X \otimes \mathcal{O}_X(Y))|_Y$, and computes how $K$ changes under the blow-up of a point of a surface. The example applies adjunction to two curves on the quadric surface $\mathbb{P}^1 \times \mathbb{P}^1$.
+
+### A worked example
+
+Let $X = \mathbb{P}^1_k \times_k \mathbb{P}^1_k$ with coordinates $([x_0 : x_1], [y_0 : y_1])$, and write $\mathcal{O}(a, b)$ as in Example P3.12.26, which gives $\omega_X \cong \mathcal{O}(-2, -2)$. Under the Segre embedding $z_{ij} = x_i y_j$, $X$ is the quadric $V_+(z_{00} z_{11} - z_{01} z_{10}) \subseteq \mathbb{P}^3_k$, and $\mathcal{O}(1, 1) = \mathcal{O}_{\mathbb{P}^3}(1)|_X$.
+
+The diagonal. Let $\Delta = V_+(x_0 y_1 - x_1 y_0)$, the points with $[x_0 : x_1] = [y_0 : y_1]$. Its equation is $z_{01} - z_{10}$, linear in the Segre coordinates, so $\Delta$ is a hyperplane section of $X$ and $\mathcal{O}_X(\Delta) \cong \mathcal{O}_{\mathbb{P}^3}(1)|_X = \mathcal{O}(1, 1)$. Either projection maps $\Delta$ isomorphically to $\mathbb{P}^1_k$, so $\Delta$ is smooth of dimension $1$, and Theorem P3.12.30 below gives
+$$
+\omega_\Delta \cong \big(\mathcal{O}(-2, -2) \otimes \mathcal{O}(1, 1)\big)|_\Delta = \mathcal{O}(-1, -1)|_\Delta .
+$$
+The two projections restrict to the same isomorphism $\Delta \to \mathbb{P}^1_k$, so $p^* \mathcal{O}(1)$ and $q^* \mathcal{O}(1)$ both restrict to $\mathcal{O}_{\mathbb{P}^1}(1)$, and $\omega_\Delta \cong \mathcal{O}_{\mathbb{P}^1}(-2)$, as Example P3.12.6 says.
+
+The residue in coordinates. On the chart $x_0 y_0 \neq 0$ put $s = x_1/x_0$ and $t = y_1/y_0$. There $\omega_X$ is free on $ds \wedge dt$, and $\Delta = V(f)$ with $f = (x_0 y_1 - x_1 y_0)/(x_0 y_0) = t - s$. As $ds \wedge df = ds \wedge dt$, the isomorphism of Theorem P3.12.30 with $\tau = ds$ sends $(ds \wedge dt) \otimes f^{-1}$ to the residue $ds|_\Delta$, which is the generator $ds$ of $\Omega_\Delta$ on this chart.
+
+A curve of bidegree $(2, 2)$. Let $G$ be bihomogeneous of bidegree $(2, 2)$, with $C = V_+(G)$ smooth over $k$ of pure dimension $1$. Every monomial $x_a x_b y_c y_d$ of bidegree $(2, 2)$ is the product $z_{ac} z_{bd}$, so $G$ is the restriction of a quadratic form in the $z_{ij}$, $C$ is the intersection of $X$ with a quadric surface of $\mathbb{P}^3_k$, and $\mathcal{O}_X(C) \cong \mathcal{O}_{\mathbb{P}^3}(2)|_X = \mathcal{O}(2, 2)$. So
+$$
+\omega_C \cong \mathcal{O}(0, 0)|_C = \mathcal{O}_C ,
+$$
+and $C$ has a nowhere vanishing $1$-form, like a smooth plane cubic (Example P3.12.33). This is the case $n = 3$ of the two quadrics in Exercise 3.
+
 ### Statement
 
 In this section $k$ is a perfect field and a variety is an integral separated scheme of finite type over $k$. A smooth variety $X$ is regular by part 3 of Theorem P3.7.24, so it is normal (Proposition P3.7.32) and locally factorial (Corollary P3.9.11), and every Weil divisor on it is Cartier. Write $K = k(X)$ for the function field and $d = \dim X$. The $K$-vector space $\Omega^d_{K/k}$ has dimension one: by Theorem P3.12.12 and part 4 of Theorem P3.12.2, $\Omega_{K/k}$ is the stalk of $\Omega_X$ at the generic point, of dimension $d$. Its nonzero elements are the *rational $d$-forms* on $X$.
@@ -56,7 +76,7 @@ K_{\tilde X} = \pi^* K_X + E, \qquad \omega_{\tilde X} \cong \pi^* \omega_X \oti
 $$
 More precisely, if $\omega$ is a rational $2$-form on $X$, then $\operatorname{div}_{\tilde X}(\omega) = \pi^* \operatorname{div}_X(\omega) + E$, where $\omega$ is a rational $2$-form on $\tilde X$ through the isomorphism $k(\tilde X) = k(X)$.
 
-Lean: not in Lean as stated.
+Lean: not in Lean as stated. For the blow-up of $\mathbb{P}^2_k$ at a point, the canonical divisor $-2E - 3F$ of Example P3.12.36 is `MinimalModel.blowUpPlaneCanonical`; see the Lean part below.
 
 ### Proof in words
 
@@ -132,10 +152,19 @@ Write $\omega = g \sigma$ on $W$ with $g \in K^*$. Then $\operatorname{div}_X(\o
 4. (B) Let $X$ be a smooth variety of dimension $n$ and $p$ a $k$-point. Show that $\operatorname{Bl}_p X$ is smooth and $K_{\operatorname{Bl}_p X} = \pi^* K_X + (n - 1) E$. Hint: in the chart of $x_1$, $x_i = x_1 t_i$ for $i \geq 2$, and $dx_1 \wedge \dots \wedge dx_n = x_1^{n-1}\, dx_1 \wedge dt_2 \wedge \dots \wedge dt_n$.
 5. (B) More generally, let $Z \subseteq X$ be a smooth closed subvariety of codimension $r \geq 2$. Show that $K_{\operatorname{Bl}_Z X} = \pi^* K_X + (r - 1) E$, using part 2 of Theorem P3.12.14 and Theorem P3.11.4 for the local model.
 6. (C) Let $F \in k[x, y, z]$ be homogeneous of degree $e \geq 1$, with $V_+(F) \subseteq \mathbb{P}^2_k$ smooth, and $X = V(F) \subseteq \mathbb{A}^3_k$ the affine cone. Show that $X$ is normal with $K_X = 0$, that the blow-up $\pi \colon \tilde X \to X$ of the vertex is smooth with $E \cong V_+(F)$, and that $K_{\tilde X} = \pi^* K_X + (2 - e) E$. Hint: in the chart $x = zu$, $y = zv$, the form $dy \wedge dz / F_x$ is $z^{2 - e}\, dv \wedge dz / g_u$ with $g(u, v) = F(u, v, 1)$. For $e = 1, 2, 3$ the discrepancy $2 - e$ is $1$, $0$ and $-1$.
+7. (B) Let $X = \mathbb{P}^1_k \times_k \mathbb{P}^1_k$ as in the worked example, and $C = V_+(G)$ for a bihomogeneous $G$ of bidegree $(a, b)$, smooth over $k$ of pure dimension $1$. Show that $\mathcal{O}_X(C) \cong \mathcal{O}(a, b)$, using the local equations $G/(x_i^a y_j^b)$ as in Example P3.9.5, and that $\omega_C \cong \mathcal{O}(a - 2, b - 2)|_C$. For $G = x_0\, g(y_0, y_1) - x_1\, h(y_0, y_1)$ with $g, h$ of degree $b \geq 1$ and without common zero, show that $C$ is the graph of $[y_0 : y_1] \mapsto [h : g]$, isomorphic to $\mathbb{P}^1_k$ by the second projection, and check that $\mathcal{O}(-1, b - 2)|_C \cong \mathcal{O}_{\mathbb{P}^1}(-2)$.
 
 ### Lean
 
-In mmp-lean the rational top forms are `MinimalModel.TopForm X`, the top exterior power of `KaehlerDifferential k (FF X)` over the function field, of dimension one as in the statement. The regularity of a form at a prime divisor $P$ is membership in `MinimalModel.formLattice` of the image of the stalk at the generic point of $P$, the lattice of forms $g\,da_1 \wedge \dots \wedge da_d$ with $g$ and the $a_i$ regular there; at the smooth points of Proposition P3.12.13 this is $\mathcal{O}_{X, \eta_P}\, \omega_P$. `MinimalModel.IsDivOfForm D ω` says that $g\omega$ is regular at $P$ exactly when $\operatorname{ord}_P(g) \geq -D(P)$, which is part 4 of Proposition P3.12.29, and a `MinimalModel.CanonicalDivisor` is a divisor with such a form. So the Lean definition is the definition through codimension one points, and it needs neither the sheaf $\omega_X$ nor Proposition P3.12.13. The log canonical divisor of a pair is `MinimalModel.Pair.KΔ`, the canonical divisor plus the boundary. Adjunction and Theorem P3.12.32 are not in Lean; the toric fidelity checks of `MinimalModel/Fidelity/ToricCone.lean` take the canonical divisor of a toric surface to be minus the sum of its torus invariant prime divisors, which is the divisor of the form $\frac{dx}{x} \wedge \frac{dy}{y}$. The handbook adds no `MinimalModel` node here.
+In mmp-lean the rational top forms are `MinimalModel.TopForm X`, the top exterior power of `KaehlerDifferential k (FF X)` over the function field, of dimension one as in the statement. The regularity of a form at a prime divisor $P$ is membership in `MinimalModel.formLattice` of the image of the stalk at the generic point of $P$, the lattice of forms $g\,da_1 \wedge \dots \wedge da_d$ with $g$ and the $a_i$ regular there; at the smooth points of Proposition P3.12.13 this is $\mathcal{O}_{X, \eta_P}\, \omega_P$. `MinimalModel.IsDivOfForm D ω` says that $g\omega$ is regular at $P$ exactly when $\operatorname{ord}_P(g) \geq -D(P)$, which is part 4 of Proposition P3.12.29, and a `MinimalModel.CanonicalDivisor` is a divisor with such a form. So the Lean definition is the definition through codimension one points, and it needs neither the sheaf $\omega_X$ nor Proposition P3.12.13. The log canonical divisor of a pair is `MinimalModel.Pair.KΔ`, the canonical divisor plus the boundary. Adjunction and Theorem P3.12.32 are not in Lean. The toric fidelity checks of `MinimalModel/Fidelity/ToricCone.lean` take the canonical divisor of a toric variety to be `MinimalModel.Toric.Fan.canonical`, minus the sum of its torus invariant prime divisors, which is the divisor of the form $\frac{dx}{x} \wedge \frac{dy}{y}$ on a toric surface, as in the worked example of Section 12.3.
+
+The canonical divisor of the blow-up of $\mathbb{P}^2_k$ at a point is computed in `MinimalModel/Fidelity/BlowUpPlaneCanonical.lean`, on the surface `MinimalModel.blowUpPlane` of Section 11.3, by the chart computation of Theorem P3.12.32.
+
+- `MinimalModel.blowUpForm_zero_eq_two` and `MinimalModel.blowUpForm_zero_eq_one` are the changes of chart $dT_0 \wedge dT_1 = -S_0^{-2}\, dS_0 \wedge dS_1$ and $dT_0 \wedge dT_1 = -R_1^{-3}\, dR_0 \wedge dR_1$, where $E$ is $S_0 = 0$ and the fibre $F$ is $R_1 = 0$.
+- `MinimalModel.blowUpPlaneCanonical` is the canonical divisor $-2E - 3F$ of Example P3.12.36, the divisor of $dT_0 \wedge dT_1$.
+- In characteristic $0$, `MinimalModel.dot_blowUpPlaneCanonical_exceptional` and `MinimalModel.dot_blowUpPlaneCanonical_fibre` give $K \cdot E = -1$ and $K \cdot F = -2$, and `MinimalModel.blowUpPlanePairModel_castelnuovo_hyp` says that $E$ satisfies the hypotheses of Castelnuovo's contraction theorem.
+
+The canonical divisors of $\mathbb{P}^1$, $\mathbb{P}^2$ and $\mathbb{P}^{n+1}$ are in the Lean part of Section 12.3. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
