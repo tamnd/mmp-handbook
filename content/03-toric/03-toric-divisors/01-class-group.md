@@ -12,19 +12,41 @@ reviewed_by: []
 ---
 ## Torus-invariant divisors and the class group
 
+Every ray of a fan gives a prime divisor of $X_\Sigma$, and a character $\chi^m$ gives a rational function. This section answers the question: what is the divisor of $\chi^m$, and how do these divisors determine the class group $\operatorname{Cl}(X_\Sigma)$?
+
+### A worked example
+
+Take the five-ray fan of the worked examples of Sections 1.3 and 2.3, with
+
+$$u_1 = (1,0), \quad u_2 = (1,1), \quad u_3 = (0,1), \quad u_4 = (-1,0), \quad u_5 = (0,-1),$$
+
+the blow-up of $\mathbb{P}^1 \times \mathbb{P}^1$ at a fixed point. Write $D_i = D_{\rho_i}$, $x = \chi^{(1,0)}$ and $y = \chi^{(0,1)}$. The order of $\chi^m$ along $D_i$ is $\langle m, u_i \rangle$ (Proposition 3.3.3), so the pairings of $(1,0)$ with $u_1, \dots, u_5$, which are $1, 1, 0, -1, 0$, and those of $(0,1)$, which are $0, 1, 1, 0, -1$, give
+
+$$\operatorname{div}(x) = D_1 + D_2 - D_4, \qquad \operatorname{div}(y) = D_2 + D_3 - D_5.$$
+
+So $D_4 \sim D_1 + D_2$ and $D_5 \sim D_2 + D_3$, and Theorem 3.3.4 says that these are all the relations. Hence $\operatorname{Cl}(X_\Sigma) \cong \mathbb{Z}^3$, with the basis $[D_1], [D_2], [D_3]$, and the rank is $5 - 2 = 3$. Nothing is lost by going to a basis: eliminating $D_4$ and $D_5$ leaves no relation, so the group has no torsion.
+
+The coefficients can be checked in a chart. On $U_{\sigma_1} = \operatorname{Spec} k[a, b]$ with $a = x/y$ and $b = y$, the divisor $D_1$ is $\{a = 0\}$ and $D_2$ is $\{b = 0\}$, since $(1,-1)$ and $(0,1)$ take the value $1$ on $u_1$ and on $u_2$. There $x = ab$ vanishes to order one along each of $D_1$ and $D_2$, which matches the coefficients $1, 1$.
+
+A divisor that is not invariant moves into $\operatorname{Div}_T$ in the same way. The curve $C = \overline{\{x = -1\}}$ is the closure of a curve in the torus. The function $1 + x$ vanishes to order one along $C$ and has no other zero or pole in the torus. In the chart $U_{\sigma_3} = \operatorname{Spec} k[y, x^{-1}]$, where $D_4 = \{x^{-1} = 0\}$,
+
+$$1 + x = \frac{x^{-1} + 1}{x^{-1}},$$
+
+and the numerator does not vanish on $D_4$, so $1 + x$ has a simple pole along $D_4$. Along $D_1$, $D_2$, $D_3$ and $D_5$ the function $1 + x$ is regular, and its value there is not zero. So $\operatorname{div}(1 + x) = C - D_4$, and $[C] = [D_4] = [D_1] + [D_2]$. The curve $C$ is the fibre over $-1$ of the projection $X_\Sigma \to \mathbb{P}^1$ given by $x$, and $D_4$ and $D_1 + D_2$ are its fibres over $\infty$ and $0$.
+
 ### Statement
 
 **Definition 3.3.1 (the divisors $D_\rho$).** Let $\Sigma$ be a fan and $\rho \in \Sigma(1)$ a ray with minimal generator $u_\rho$. The *torus-invariant prime divisor* of $\rho$ is $D_\rho = V(\rho)$, the closure of the orbit $O(\rho)$ of dimension $n - 1$. A *torus-invariant divisor* is a Weil divisor $\sum_\rho a_\rho D_\rho$ with $a_\rho \in \mathbb{Z}$. They form the group $\operatorname{Div}_T(X_\Sigma) = \bigoplus_{\rho \in \Sigma(1)} \mathbb{Z} D_\rho$.
 
 **Proposition 3.3.2 (invariant prime divisors).** The prime divisors of $X_\Sigma$ that are invariant under $T_N$ are exactly the $D_\rho$, $\rho \in \Sigma(1)$, and their union is $X_\Sigma \setminus T_N$.
 
-Lean: not yet in Lean.
+Lean: `MinimalModel.Toric.Fan.rayDivisor` (in `MinimalModel/Toric/RayDivisor.lean`) is $D_\rho$ as a prime divisor of $X_\Sigma$. `MinimalModel.Toric.Fan.exists_torusPoint_or_eq_rayDivisor` (in `MinimalModel/Toric/CharacterDivisor.lean`) says that every prime divisor has its generic point in the torus or is some $D_\rho$, and `MinimalModel.Toric.Fan.rayDivisor_injective` says that different rays give different divisors. The action of $T_N$ is not in Lean, so the proposition is used in this form.
 
 **Proposition 3.3.3 (the divisor of a character).** For $m \in M$ and $\rho \in \Sigma(1)$, $\operatorname{ord}_{D_\rho}(\chi^m) = \langle m, u_\rho \rangle$. So
 
 $$\operatorname{div}(\chi^m) = \sum_{\rho \in \Sigma(1)} \langle m, u_\rho \rangle D_\rho.$$
 
-Lean: not yet in Lean.
+Lean: the character is `MinimalModel.Toric.Fan.character`, and `MinimalModel.Toric.Fan.ordAt_character` (both in `MinimalModel/Toric/Character.lean`) is $\operatorname{ord}_{D_\rho}(\chi^m) = \langle m, u_\rho \rangle$. `MinimalModel.Toric.Fan.ordAt_character_of_mem_torus` (in `MinimalModel/Toric/TorusOrder.lean`) gives order $0$ along a prime divisor that meets the torus. The formula for $\operatorname{div}(\chi^m)$ is `MinimalModel.Toric.Fan.isDivOn_character` (in `MinimalModel/Toric/CharacterDivisor.lean`), with the right side `MinimalModel.Toric.Fan.charDivisor` carried to $X_\Sigma$ by `MinimalModel.Toric.Fan.toDivisor`.
 
 **Theorem 3.3.4 (the class group).** The sequence
 
@@ -32,7 +54,7 @@ $$M \longrightarrow \operatorname{Div}_T(X_\Sigma) \longrightarrow \operatorname
 
 is exact. The first map is injective if and only if the vectors $u_\rho$, $\rho \in \Sigma(1)$, span $N_{\mathbb{R}}$. In particular $\operatorname{Cl}(X_\Sigma)$ is a finitely generated abelian group, and when the $u_\rho$ span $N_{\mathbb{R}}$ its rank is $|\Sigma(1)| - n$.
 
-Lean: not yet in Lean.
+Lean: that $\operatorname{div}(\chi^m)$ is principal is `MinimalModel.Toric.Fan.isPrincipal_charDivisor` (in `MinimalModel/Toric/CharacterDivisor.lean`). Exactness at $\operatorname{Cl}(X_\Sigma)$ is `MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor` (in `MinimalModel/Toric/ClassGroup.lean`): for every Weil divisor $E$ there is a torus-invariant $D$ with $E - D$ principal. Exactness in the middle and the kernel of the first map are not yet in Lean.
 
 ### Proof in words
 
@@ -84,11 +106,15 @@ The ring $k[M] \cong k[x_1^{\pm 1}, \dots, x_n^{\pm 1}]$ is a localization of a 
 2. (A) Show that $\operatorname{Cl}(U_\sigma) \cong \mathbb{Z}/n$ for the cone $\sigma = \operatorname{Cone}(e_2, n e_1 - q e_2)$ of $\frac1n(1,q)$, for every $q$ prime to $n$.
 3. (B) Let $\sigma \subset \mathbb{R}^n$ be a simplicial cone of dimension $n$. Show that $\operatorname{Cl}(U_\sigma)$ is a finite group of order $\operatorname{mult}(\sigma)$, and that it is isomorphic to $N / (\mathbb{Z} u_1 + \dots + \mathbb{Z} u_n)$.
 4. (B) Let $q_0, q_1, q_2$ be positive integers, pairwise coprime, and let $\Sigma$ be a complete fan in $\mathbb{R}^2$ with three rays whose minimal generators generate $N$ and satisfy $q_0 u_0 + q_1 u_1 + q_2 u_2 = 0$. Show that $\operatorname{Cl}(X_\Sigma) \cong \mathbb{Z}$, and find the class of each $D_i$ in terms of a generator. This $X_\Sigma$ is the weighted projective plane $\mathbb{P}(q_0, q_1, q_2)$.
+5. (A) Let $\sigma = \operatorname{Cone}(e_1, e_2, u_3)$ with $u_3 = (1,1,2)$, the cone of the worked example of Section 1.1. Show that $\operatorname{div}(\chi^{e_1^*}) = D_1 + D_3$, $\operatorname{div}(\chi^{e_2^*}) = D_2 + D_3$ and $\operatorname{div}(\chi^{e_3^*}) = 2 D_3$, and deduce that $\operatorname{Cl}(U_\sigma) \cong \mathbb{Z}/2$ with $[D_1] = [D_2] = [D_3]$ the nonzero class. Compare with Exercise 3. (Hint: the matrix of the three relations has determinant $2$, and $D_1 \sim -D_3 \sim D_3$.)
+6. (B) Let $f = \sum_m c_m \chi^m$ be a nonzero Laurent polynomial. Show that $\operatorname{ord}_{D_\rho}(f) = \min \{\langle m, u_\rho \rangle : c_m \neq 0\}$. On the surface of the worked example, deduce that $\operatorname{div}(1 + x + y) = C' - D_4 - D_5$, where $C'$ is the closure of the line $\{1 + x + y = 0\}$ of the torus, and that $[C'] = [D_1] + 2[D_2] + [D_3]$. (Hint: in the coordinates of the proof of Proposition 3.3.3, pull out $x_1^{\mu}$, with $\mu$ the minimum; the terms with $\langle m, u_\rho \rangle = \mu$ are different monomials in $x_2, \dots, x_n$, so what is left does not vanish on $\{x_1 = 0\}$. The minima for $1 + x + y$ along $D_1, \dots, D_5$ are $0, 0, 0, -1, -1$.)
 
 ### Lean
 
-- Status: the Lean library defines torus-invariant divisors on a fan as finitely supported functions on the rays, `MinimalModel.Toric.Fan.TDivisor`, with the prime divisor $D_\rho$ as `MinimalModel.Toric.Fan.primeDivisor` and its coefficients in `MinimalModel.Toric.Fan.primeDivisor_apply`. Real coefficients come from `MinimalModel.Toric.Fan.TDivisor.toReal`, with `MinimalModel.Toric.Fan.TDivisor.toReal_apply`. The rays are `MinimalModel.Toric.Fan.rays`, a finite set by `MinimalModel.Toric.Fan.rays_finite`. Proposition 3.3.2, Proposition 3.3.3 and Theorem 3.3.4 are not yet in Lean.
-- Fidelity: `MinimalModel.Toric.Fan.TDivisor ℤ` is $\operatorname{Div}_T(X_\Sigma)$ as a group of formal sums on the fan. Its comparison with the Weil divisors of the scheme $X_\Sigma$ is a later step of route R3. The map $m \mapsto \operatorname{div}(\chi^m)$ and the class group are not yet in Lean.
+- Status, on the fan: the Lean library defines torus-invariant divisors on a fan as finitely supported functions on the rays, `MinimalModel.Toric.Fan.TDivisor`, with the divisor $D_\rho$ as `MinimalModel.Toric.Fan.primeDivisor` and its coefficients in `MinimalModel.Toric.Fan.primeDivisor_apply`. Real coefficients come from `MinimalModel.Toric.Fan.TDivisor.toReal`, with `MinimalModel.Toric.Fan.TDivisor.toReal_apply`. The rays are `MinimalModel.Toric.Fan.rays`, a finite set by `MinimalModel.Toric.Fan.rays_finite` (all in `MinimalModel/Toric/Divisor.lean`).
+- Status, on the variety: Weil divisors of a normal variety are `MinimalModel.Divisor`, prime divisors are `MinimalModel.PrimeDivisor`, the order of a rational function along a prime divisor is `MinimalModel.ordAt`, and a principal divisor is `MinimalModel.IsPrincipal` (all in `MinimalModel/Statements/Basic.lean`). `MinimalModel.Toric.Fan.toDivisor` sends $\sum a_\rho D_\rho$ on the fan to the Weil divisor of $X_\Sigma$, and `MinimalModel.Toric.Fan.toDivisor_rayDivisor` reads off its coefficients. The names after Proposition 3.3.2, Proposition 3.3.3 and Theorem 3.3.4 carry the three statements. In the proof of Theorem 3.3.4, `MinimalModel.Toric.uniqueFactorizationMonoid_dualMonoid_bot` says that $k[M]$ is a unique factorization domain, and `MinimalModel.Toric.Fan.exists_isPrincipal_single_add_toDivisor` moves a prime divisor that meets the torus into $\operatorname{Div}_T$, as the worked example does with $C$ (both in `MinimalModel/Toric/ClassGroup.lean`).
+- Mathlib: `MinimalModel.ordAt` is `AlgebraicGeometry.Scheme.ord`, the order of vanishing of a rational function at a point of coheight one, with `AlgebraicGeometry.Scheme.ord_mul` (in `Mathlib/AlgebraicGeometry/OrderOfVanishing.lean`). Unique factorization is `UniqueFactorizationMonoid` (in `Mathlib/RingTheory/UniqueFactorizationDomain/Defs.lean`).
+- Fidelity: `MinimalModel.Toric.Fan.TDivisor ℤ` is $\operatorname{Div}_T(X_\Sigma)$ as a group of formal sums on the fan, and `MinimalModel.Toric.Fan.toDivisor` is its inclusion into the Weil divisors. Lean has no quotient group $\operatorname{Cl}(X_\Sigma)$: it states linear equivalence as "the difference is principal", which is how Theorem 3.3.4 is used.
 - No node of the map covers this section.
 
 ### Notes and history
