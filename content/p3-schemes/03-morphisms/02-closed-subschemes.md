@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Closed immersions and closed subschemes
 
+This section answers the question of what a closed subscheme is. On an affine scheme it is given by an ideal, and in general by ideals on affine pieces that agree on overlaps. The worked example builds non-reduced closed subschemes that do not lie in one affine chart.
+
+### A worked example
+
+Let $k$ be a field and let $\widetilde{X}$ be the blow-up of $\mathbb{A}^2_k = \operatorname{Spec} k[a, b]$ at the origin, glued from the charts $X_1 = \operatorname{Spec} k[x, u]$ and $X_2 = \operatorname{Spec} k[y, v]$ along $D(u) \cong D(v)$ by $y = xu$ and $v = u^{-1}$, so that $x = yv$. The map down $\pi \colon \widetilde{X} \to \mathbb{A}^2_k$ is given by $a \mapsto x$, $b \mapsto xu$ on $X_1$ and by $a \mapsto yv$, $b \mapsto y$ on $X_2$. Chapter 11 constructs blow-ups in general.
+
+For $m \geq 1$, take the ideal $(x^m)$ of $k[x, u]$ and the ideal $(y^m)$ of $k[y, v]$. On the overlap, $k[x, u]_u = k[y, v]_v$ and $y^m = u^m x^m$ with $u$ a unit, so the two ideals generate the same ideal there. So the closed subschemes $\operatorname{Spec} k[x, u]/(x^m)$ of $X_1$ and $\operatorname{Spec} k[y, v]/(y^m)$ of $X_2$ agree on the overlap, they glue to a scheme $mE$ with a morphism $mE \to \widetilde{X}$, and this morphism is a closed immersion by part 1 of Proposition P3.3.11. Write $E = 1E$.
+
+The subscheme $E$ is $\operatorname{Spec} k[u]$ and $\operatorname{Spec} k[v]$ glued by $v = u^{-1}$, that is $\mathbb{P}^1_k$. It is reduced, and its support is $\pi^{-1}(0)$, the set where $x = 0$ on $X_1$ and $y = 0$ on $X_2$. So $E$ is the reduced induced structure on $\pi^{-1}(0)$, by the uniqueness in Proposition P3.3.12.
+
+For $m \geq 2$ the scheme $mE$ has the same support and is not reduced, since $x$ is a nonzero nilpotent of $k[x, u]/(x^m)$. Its global functions see the plane. Take $m = 2$. A function on $2E$ is $f_0(u) + x f_1(u)$ on $X_1$ and $g_0(v) + y g_1(v)$ on $X_2$, with polynomials $f_0, f_1, g_0, g_1$, since $x^2 = 0$ and $y^2 = 0$. On the overlap $y g_1(v) = x u\, g_1(u^{-1})$, so the two agree if and only if
+$$f_0(u) = g_0(u^{-1}), \qquad f_1(u) = u\, g_1(u^{-1})$$
+in $k[u, u^{-1}]$. The first equation forces $f_0 = g_0$ to be a constant. In the second, the left side has no negative powers of $u$, and the term $v^j$ of $g_1$ gives the power $u^{1 - j}$ on the right, so $g_1 = \beta + \alpha v$ and $f_1 = \alpha + \beta u$ for constants $\alpha, \beta$. So
+$$\Gamma(2E, \mathcal{O}) = k \oplus k\, x \oplus k\, xu,$$
+with $x \cdot x = x \cdot xu = xu \cdot xu = 0$. The functions $a$ and $b$ of the plane pull back to $x$ and $xu$, so $k[a, b] \to \Gamma(2E, \mathcal{O})$ is surjective with kernel $(a, b)^2$, and $\Gamma(2E, \mathcal{O}) \cong k[a, b]/(a, b)^2$, of dimension $3$ over $k$. In contrast $\Gamma(E, \mathcal{O}) = k$, by Theorem P3.2.11. So the thickening $2E$ remembers the first order neighbourhood of the origin in the plane, and $E$ forgets it. Exercise 8 treats every $mE$. In the intersection theory of P8 the curve $E$ satisfies $E^2 = -1$.
+
 ### Statement
 
 **Definition P3.3.9 (closed immersion, closed subscheme, immersion).** A morphism $i \colon Z \to X$ of schemes is a *closed immersion* if its map of spaces is a homeomorphism onto a closed subset of $X$ and $i^\# \colon \mathcal{O}_X \to i_* \mathcal{O}_Z$ is surjective. A *closed subscheme* of $X$ is a closed immersion into $X$, up to isomorphism over $X$. For closed subschemes $Z, Z'$, write $Z \subseteq Z'$ if $Z \to X$ factors through $Z' \to X$. A morphism is an *immersion* if it is a closed immersion followed by an open immersion, and a *locally closed subscheme* is an immersion up to isomorphism.
@@ -86,10 +102,13 @@ Gluing. Let $U, U'$ be affine open sets. The open set $U \cap U'$ is covered by 
 5. (B) Let $Z_1 = V(I)$ and $Z_2 = V(J)$ be closed subschemes of $\operatorname{Spec} A$. Show that $V(I + J)$ is the largest closed subscheme contained in both, and that $V(I \cap J)$ is the smallest closed subscheme that contains both. Compute both for $I = (y)$ and $J = (y - x^2)$ in $k[x, y]$.
 6. (B) Let $X$ be a scheme and $T$ a reduced scheme. Show that every morphism $T \to X$ factors uniquely through $X_{\mathrm{red}} \to X$. More generally, if the image of $T \to X$ lies in a closed set $Z$, show that the morphism factors uniquely through the reduced induced structure on $Z$.
 7. (C) Show that a morphism $i \colon Z \to X$ is an immersion if and only if it is a homeomorphism onto a locally closed subset and the stalk maps $\mathcal{O}_{X, i(z)} \to \mathcal{O}_{Z, z}$ are surjective. (For the converse, find an open $U \subseteq X$ in which $i(Z)$ is closed, and use part 1 of Proposition P3.3.11.)
+8. (B) In the worked example, show that $\Gamma(mE, \mathcal{O}) \cong k[a, b]/(a, b)^m$ for every $m \geq 1$, a ring of dimension $m(m + 1)/2$ over $k$. (Write a function on $X_1$ as $\sum_{j < m} x^j f_j(u)$, and show that the condition on the overlap is $\deg f_j \leq j$.)
 
 ### Lean
 
-Mathlib has the classes `AlgebraicGeometry.IsClosedImmersion` and `AlgebraicGeometry.IsImmersion`. The description of closed immersions into an affine scheme is `AlgebraicGeometry.IsClosedImmersion.Spec_iff`, with `AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine` for the affineness of the source and the surjectivity on global sections. Closed subschemes are treated through ideal sheaves, `AlgebraicGeometry.Scheme.IdealSheafData`, with the subscheme `AlgebraicGeometry.Scheme.IdealSheafData.subscheme` and the vanishing ideal of a closed set `AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal`. The handbook adds no `MinimalModel` node here.
+Mathlib has the classes `AlgebraicGeometry.IsClosedImmersion` and `AlgebraicGeometry.IsImmersion`. The description of closed immersions into an affine scheme is `AlgebraicGeometry.IsClosedImmersion.Spec_iff`, with `AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine` for the affineness of the source and the surjectivity on global sections. Closed subschemes are treated through ideal sheaves, `AlgebraicGeometry.Scheme.IdealSheafData`, with the subscheme `AlgebraicGeometry.Scheme.IdealSheafData.subscheme` and the vanishing ideal of a closed set `AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal`. The closed immersion $\operatorname{Spec} A/I \to \operatorname{Spec} A$, and more generally $\operatorname{Spec}$ of a surjective ring map, is `AlgebraicGeometry.IsClosedImmersion.spec_of_surjective`.
+
+mmp-lean uses this for toric varieties. For two cones $\sigma, \sigma'$, `MinimalModel.Toric.isClosedImmersion_interToProd` (Toric/ToricVarietySeparated.lean) proves that the morphism $U_{\sigma \cap \sigma'} \to U_\sigma \times_k U_{\sigma'}$ is a closed immersion when the map $k[S_\sigma] \otimes_k k[S_{\sigma'}] \to k[S_{\sigma \cap \sigma'}]$ is surjective, and `MinimalModel.Toric.Fan.interTensorMap_surjective` (Toric/InterTensor.lean) proves the surjectivity for two cones of a fan. This is the step that makes toric varieties separated in Chapter 4.
 
 ### Notes and history
 
