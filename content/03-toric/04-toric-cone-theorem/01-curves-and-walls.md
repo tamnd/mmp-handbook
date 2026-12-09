@@ -12,6 +12,30 @@ reviewed_by: []
 ---
 ## Invariant curves and the wall relation
 
+The cone theorem tests divisors on the curves that the torus leaves invariant. This section answers the question: which curves are these, and how does one read the degree of a torus-invariant divisor on one of them off the fan?
+
+### A worked example
+
+In $N_{\mathbb{R}} = \mathbb{R}^3$ take the two cones
+
+$$\sigma = \operatorname{Cone}(e_1, e_2, e_3), \qquad \sigma' = \operatorname{Cone}(e_1, e_2, u_4), \qquad u_4 = (1, 2, -3).$$
+
+They lie on the two sides of the plane $z = 0$ and meet in $\tau = \operatorname{Cone}(e_1, e_2)$. So $(\sigma, \sigma')$ is a wall pair in the sense of Definition 3.4.1 below, with the standard labels $u_1 = e_1$, $u_2 = e_2$, $u_3 = e_3$ and $u_4$. The cone $\sigma$ is smooth, $\operatorname{mult}(\sigma') = |\det(e_1, e_2, u_4)| = 3$ and $\operatorname{mult}(\tau) = 1$. The lattice $N(\tau) = N / (\mathbb{Z} e_1 + \mathbb{Z} e_2)$ is $\mathbb{Z}$, by the third coordinate. The images of $u_3$ and $u_4$ are $1$ and $-3$, so $w = 1$, $w' = -1$, and the integers of Lemma 3.4.3 are $k' = 1$ and $k = 3$, which matches $\operatorname{mult}(\sigma) = 1$ and $\operatorname{mult}(\sigma') = 3$. The curve $V(\tau) \cong \mathbb{P}^1$ joins the smooth point $\gamma_\sigma$ to the point $\gamma_{\sigma'}$, a quotient singularity of order $3$.
+
+First compute $D_3 \cdot V(\tau)$ with the first formula of Theorem 3.4.4. The data of $D_3$ on $\sigma$ solves $\langle m, e_1 \rangle = \langle m, e_2 \rangle = 0$ and $\langle m, e_3 \rangle = -1$, so $m_\sigma = (0, 0, -1)$. On $\sigma'$ it solves $\langle m, e_1 \rangle = \langle m, e_2 \rangle = 0$ and $\langle m, u_4 \rangle = 0$, so $m_{\sigma'} = 0$. The difference $(0, 0, -1)$ lies in $\tau^\perp$, and $w'$ is the image of $-e_3$, so $D_3 \cdot V(\tau) = \langle (0, 0, -1), -e_3 \rangle = 1$. For $D_4$ the data are $m_\sigma = 0$ and $m_{\sigma'} = (0, 0, \frac13)$, since $\langle (0, 0, r), u_4 \rangle = -3r$ must be $-1$. So $D_4 \cdot V(\tau) = \langle (0, 0, -\frac13), -e_3 \rangle = \frac13$. The data of $D_4$ on $\sigma'$ is not in $M$, because $D_4$ is only $\mathbb{Q}$-Cartier on $U_{\sigma'}$.
+
+Now the second formula. Here $u_4 = e_1 + 2 e_2 - 3 e_3$, so $c = (1, 2, -3)$, and $c_3 < 0$ as Lemma 3.4.3 says. For $D = \sum a_\rho D_\rho$,
+
+$$D \cdot V(\tau) = \frac13 \bigl( a_4 - a_1 - 2 a_2 + 3 a_3 \bigr).$$
+
+For $D_1$, $D_2$, $D_3$, $D_4$ this gives $-\frac13$, $-\frac23$, $1$, $\frac13$, the last two as above. These are the numbers $b_\rho$ of Theorem 3.4.5, and they form a relation:
+
+$$-\tfrac13 e_1 - \tfrac23 e_2 + e_3 + \tfrac13 u_4 = 0,$$
+
+since $\frac13 u_4 = (\frac13, \frac23, -1)$. The coefficients at the two rays off the wall are $b_{u_3} = \operatorname{mult}(\tau) / \operatorname{mult}(\sigma) = 1$ and $b_{u_4} = \operatorname{mult}(\tau) / \operatorname{mult}(\sigma') = \frac13$. So $K \cdot V(\tau) = -(-\frac13 - \frac23 + 1 + \frac13) = -\frac13$. The data of $K = -\sum D_\rho$ give the same number: $m_\sigma = (1, 1, 1)$, and $m_{\sigma'} = (1, 1, \frac23)$ since $1 + 2 - 3r = 1$ gives $r = \frac23$. Then $\langle m_\sigma - m_{\sigma'}, w' \rangle = \langle (0, 0, \frac13), -e_3 \rangle = -\frac13$.
+
+The Lean library uses the number in the large brackets of Theorem 3.4.4 without the factor. Its degree of $D$ on this wall is $a_4 - a_1 - 2 a_2 + 3 a_3$, which is $3 = \operatorname{mult}(\sigma') / \operatorname{mult}(\tau)$ times $D \cdot V(\tau)$. Its class of the wall is $(-1, -2, 3, 1)$, the relation above scaled to have the coefficient $1$ at $u_4$.
+
 ### Statement
 
 Let $\Sigma$ be a fan in $N_{\mathbb{R}} \cong \mathbb{R}^n$. For a cone $\tau \in \Sigma$, $V(\tau)$ is the closure of the orbit $O(\tau)$, of dimension $n - \dim \tau$ (Theorem 3.2.29). So the torus-invariant curves of $X_\Sigma$ are the $V(\tau)$ with $\dim \tau = n - 1$. This section computes the intersection numbers of divisors with these curves.
@@ -24,7 +48,7 @@ with the $u_i$ the minimal generators of the rays. These are the *standard label
 
 **Lemma 3.4.2 (walls of a complete fan).** Let $\Sigma$ be complete. Every cone $\tau \in \Sigma$ of dimension $n - 1$ lies in exactly two cones of $\Sigma$ of dimension $n$, one on each side of the hyperplane $\operatorname{span}(\tau)$. So every such $\tau$ is the wall of exactly one wall pair, up to order.
 
-Lean: not yet in Lean.
+Lean: the existence of the pair is `MinimalModel.Toric.Fan.exists_isWallPair_of_le_of_isComplete` (in `MinimalModel/Toric/FlipSupport.lean`): in a complete fan, a cone $\tau$ of dimension $n - 1$ in a cone $\sigma$ of dimension $n$ is $\sigma \cap \sigma'$ for a wall pair $(\sigma, \sigma')$. `MinimalModel.Toric.Fan.IsWallPair.symm` (same file) exchanges the two cones. The uniqueness of $\sigma'$ is not yet in Lean.
 
 **Lemma 3.4.3 (the curve of a wall).** Let $(\sigma, \sigma')$ be a wall pair with wall $\tau$. Then $V(\tau) \cong \mathbb{P}^1$. It is the union of $O(\tau) \cong k^*$ and the two fixed points $\gamma_\sigma$ and $\gamma_{\sigma'}$. If $\sigma$ and $\sigma'$ are simplicial with the standard labels, write $u_{n+1} = \sum_{i=1}^n c_i u_i$ with $c_i \in \mathbb{Q}$. Then $c_n < 0$, and
 
@@ -32,7 +56,7 @@ $$\operatorname{mult}(\sigma') = k \cdot \operatorname{mult}(\tau), \qquad \oper
 
 where $k$ and $k'$ are the positive integers with $\bar u_{n+1} = k w'$ and $\bar u_n = k' w$ in $N(\tau)$, and $w$, $w' = -w$ are the two primitive vectors of the rank one lattice $N(\tau)$.
 
-Lean: not yet in Lean.
+Lean: `MinimalModel.Toric.Fan.IsWallPair.wallCurve` (in `MinimalModel/Toric/WallCurve.lean`) is the curve $V(\tau)$ of $X_\Sigma$, given by its generic point, the point of $U_\sigma$ of the prime ideal of $\tau$. It is defined when the pair has wall data, which holds for simplicial cones by `MinimalModel.Toric.Fan.IsWallPair.nonempty_wallData` (in `MinimalModel/Toric/ConeTheorem.lean`). `MinimalModel.Toric.Fan.IsWallPair.wallCurve_isRational` (in `MinimalModel/Toric/WallCurve.lean`) says that its function field is $k(t)$, where $t$ is the restriction of $\chi^{m_0}$ and $m_0$ is the generator of $\tau^\perp \cap M$ given by `MinimalModel.Toric.Fan.IsWallPair.exists_wallCharacter` (same file), with $m_0 \in S_\sigma$ and $-m_0 \in S_{\sigma'}$. The isomorphism $V(\tau) \cong \mathbb{P}^1$, the two fixed points and the multiplicities are not yet in Lean.
 
 **Theorem 3.4.4 (intersection with a wall curve).** Let $(\sigma, \sigma')$ be a wall pair with wall $\tau$, and let $D = \sum_\rho a_\rho D_\rho$ be a torus-invariant $\mathbb{Q}$-Cartier divisor with data $m_\sigma, m_{\sigma'} \in M_{\mathbb{Q}}$ on $\sigma$ and $\sigma'$ (Definition 3.3.11, with $\langle m_\sigma, u_\rho \rangle = -a_\rho$ for $\rho \in \sigma(1)$). Then $m_\sigma - m_{\sigma'} \in \tau^\perp$, and
 
@@ -42,7 +66,7 @@ where $w'$ is the primitive vector of $N(\tau)$ on the side of $\sigma'$, and $\
 
 $$D \cdot V(\tau) = \frac{\operatorname{mult}(\tau)}{\operatorname{mult}(\sigma')} \Big( a_{n+1} - \sum_{i=1}^n c_i a_i \Big).$$
 
-Lean: not yet in Lean. The number in the large brackets is the degree `MinimalModel.Toric.Fan.WallData.degree` of the Lean library, so the Lean degree is $\operatorname{mult}(\sigma') / \operatorname{mult}(\tau)$ times $D \cdot V(\tau)$.
+Lean: on the fan, the number in the large brackets is the degree `MinimalModel.Toric.Fan.WallData.degree` (in `MinimalModel/Toric/Cone.lean`), so the Lean degree is $\operatorname{mult}(\sigma') / \operatorname{mult}(\tau)$ times $D \cdot V(\tau)$. `MinimalModel.Toric.Fan.WallData.degree_eq` (same file) writes it as $a_{n+1} + \langle m_\sigma, u_{n+1} \rangle = \langle m_\sigma - m_{\sigma'}, u_{n+1} \rangle$, the first formula with $u_{n+1}$ in place of $w'$. On the variety, `MinimalModel.Toric.Fan.exists_isIntersectionNumber` (in `MinimalModel/Toric/IntersectionData.lean`) gives every Cartier divisor of a projective $X_\Sigma$ an intersection number with every curve, but the equality of $D \cdot V(\tau)$ with the degree is not yet in Lean.
 
 **Theorem 3.4.5 (the wall relation).** Let $(\sigma, \sigma')$ be a wall pair of simplicial cones with wall $\tau$ and the standard labels.
 
@@ -62,7 +86,7 @@ Then $D_{u_i} \cdot V(\tau) = -b_i$ for $i \le n - 1$.
 
 Node: MMFAWNT87R · Lean: `MinimalModel.Toric.Fan.exists_unique_wall_relation`
 
-The relation of part 1 is the *wall relation* of $\tau$. In the smooth case it is the relation $u_n + u_{n+1} - \sum b_i u_i = 0$ of part 2. Part 2 is the statement of the node, and the Lean theorem proves the existence and uniqueness of the integers $b_i$. The identification $D_{u_i} \cdot V(\tau) = -b_i$ is not in Lean.
+The relation of part 1 is the *wall relation* of $\tau$. In the smooth case it is the relation $u_n + u_{n+1} - \sum b_i u_i = 0$ of part 2. Part 2 is the statement of the node, and the Lean theorem proves the existence and uniqueness of the integers $b_i$. On the fan, the relation of part 1 is `MinimalModel.Toric.Fan.WallData.curveClass` (in `MinimalModel/Toric/FlipRay.lean`), scaled to have the coefficient $1$ at $u_{n+1}$ (`MinimalModel.Toric.Fan.WallData.curveClass_ray`). `MinimalModel.Toric.Fan.WallData.sum_curveClass_smul_generator` (same file) says that it is a linear relation among the $u_\rho$, and `MinimalModel.Toric.Fan.WallData.curveClass_eq_degree` (in `MinimalModel/Toric/FlipExists.lean`) says that its value at $\rho$ is the degree of $D_\rho$. The identification with the intersection numbers $D_\rho \cdot V(\tau)$ on $X_\Sigma$ is not yet in Lean.
 
 ### Proof in words
 
@@ -140,11 +164,14 @@ Part 3 follows from $K_{X_\Sigma} = -\sum_\rho D_\rho$ (Theorem 3.3.26) and line
 4. (B) Let $(\sigma, \sigma')$ be a wall pair of simplicial cones. Show that $D_{u_n} \cdot V(\tau) \cdot \operatorname{mult}(\sigma) = D_{u_{n+1}} \cdot V(\tau) \cdot \operatorname{mult}(\sigma')$, and interpret it with the two points $\gamma_\sigma$, $\gamma_{\sigma'}$ of $V(\tau)$ and the cyclic quotient singularities there.
 5. (B) Let $\sigma_n = \operatorname{Cone}(e_2, n e_1 - e_2)$ and let $\Sigma$ be its star subdivision at $e_1$, the minimal resolution of $\frac1n(1,1)$ (Example 3.2.41). Show that the exceptional curve $E = V(\mathbb{R}_{\ge 0} e_1)$ has the wall relation $e_2 + (n e_1 - e_2) - n e_1 = 0$, so $E^2 = -n$ and $K \cdot E = n - 2$.
 6. (C) Drop the simplicial hypothesis. Let $\sigma$, $\sigma'$ be a wall pair with $\sigma'$ simplicial and $\sigma$ arbitrary of dimension $n$. Show that the second formula of Theorem 3.4.4 still holds, with $m_\sigma$ any data of $D$ on $\sigma$ and $u_{n+1} = \sum c_i u_i$ any expression in the rays of $\sigma$.
+7. (A) In the worked example, replace $u_4$ by $(1, 1, -2)$. Find $\operatorname{mult}(\sigma')$, the four numbers $D_\rho \cdot V(\tau)$ and $K \cdot V(\tau)$, and check $K \cdot V(\tau)$ with the data $m_\sigma - m_{\sigma'}$. (Hint: $\operatorname{mult}(\sigma') = 2$, and the relation is $-\frac12 e_1 - \frac12 e_2 + e_3 + \frac12 u_4 = 0$, so $K \cdot V(\tau) = -\frac12$. The data of $K$ are $(1, 1, 1)$ and $(1, 1, \frac12)$.)
+8. (B) Let $\sigma = \operatorname{Cone}(e_1, e_2, e_3)$ and $\sigma' = \operatorname{Cone}(e_1, e_2, u)$ with $u = (a, b, -c)$ primitive and $c \ge 1$. Show that the wall relation is $-\frac{a}{c} e_1 - \frac{b}{c} e_2 + e_3 + \frac1c u = 0$ and that $K \cdot V(\tau) = \frac{a + b - c - 1}{c}$. For which $(a, b, c)$ is $K \cdot V(\tau) \ge 0$? (Hint: $\operatorname{mult}(\sigma') = c$ and $\operatorname{mult}(\tau) = 1$. The answer is $a + b \ge c + 1$; for $u = (1, 2, -3)$ the formula gives $-\frac13$, as in the worked example.)
 
 ### Lean
 
-- Status: the wall relation for two smooth cones is `MinimalModel.Toric.Fan.exists_unique_wall_relation`, proved. Its hypotheses are two cones of the fan spanned by lattice bases $v, u_1, \dots, u_k$ and $v', u_1, \dots, u_k$ with $v \neq v'$. It does not assume that the cones meet in a wall, because the proof does not need it. The fan of $\mathbb{P}^2$ checks the hypotheses (`MinimalModel.Toric.P2.wall_c12_c20`, with $e_1 + e_0 = (-1) \cdot e_2$). The Lean structure `MinimalModel.Toric.Fan.WallData` records the relation $u_{n+1} = \sum c_i u_i$ of a simplicial wall, and `MinimalModel.Toric.Fan.WallData.degree` is the number $a_{n+1} - \sum c_i a_i$. Lemmas 3.4.2 and 3.4.3 and Theorem 3.4.4 are not in Lean, since the curves $V(\tau)$ and their intersection numbers need the toric variety as a scheme.
-- Fidelity: the Lean theorem states $v + v' = \sum b_i u_i$, so its $b_i$ are the integers of part 2, and $D_{u_i} \cdot V(\tau) = -b_i$. The Lean degree is $\operatorname{mult}(\sigma') / \operatorname{mult}(\tau)$ times the intersection number, and the two agree for smooth cones. For the cone theorem of Section 2 only the sign of the degree matters, so the factor is harmless there.
+- Status: the wall relation for two smooth cones is `MinimalModel.Toric.Fan.exists_unique_wall_relation` (in `MinimalModel/Toric/Wall.lean`), proved. Its hypotheses are two cones of the fan spanned by lattice bases $v, u_1, \dots, u_k$ and $v', u_1, \dots, u_k$ with $v \neq v'$. It does not assume that the cones meet in a wall, because the proof does not need it. The fan of $\mathbb{P}^2$ checks the hypotheses (`MinimalModel.Toric.P2.wall_c12_c20`, with $e_1 + e_0 = (-1) \cdot e_2$). The Lean structure `MinimalModel.Toric.Fan.WallData` records the relation $u_{n+1} = \sum c_i u_i$ of a simplicial wall, and `MinimalModel.Toric.Fan.WallData.degree` is the number $a_{n+1} - \sum c_i a_i$ (both in `MinimalModel/Toric/Cone.lean`). The class of the wall is `MinimalModel.Toric.Fan.WallData.curveClass` (in `MinimalModel/Toric/FlipRay.lean`), and on a simplicial fan it does not depend on the wall data, by `MinimalModel.Toric.Fan.WallData.curveClass_eq` (in `MinimalModel/Toric/FlipSupport.lean`).
+- Status, on the variety: a curve of a variety is a `MinimalModel.Curve` and a Cartier divisor has the intersection number `MinimalModel.IsIntersectionNumber` with it (both in `MinimalModel/Statements/Basic.lean`). Lemma 3.4.2 is `MinimalModel.Toric.Fan.exists_isWallPair_of_le_of_isComplete` without the uniqueness. For Lemma 3.4.3, the curve $V(\tau)$ of $X_\Sigma$ is `MinimalModel.Toric.Fan.IsWallPair.wallCurve`, and `MinimalModel.Toric.Fan.IsWallPair.wallCurve_isRational` says that it is rational, in the sense of `MinimalModel.Curve.IsRational` (in `MinimalModel/Statements/Curves.lean`). Theorem 3.4.4 on $X_\Sigma$, the equality of $D \cdot V(\tau)$ with the formula, is not yet in Lean.
+- Fidelity: the Lean theorem states $v + v' = \sum b_i u_i$, so its $b_i$ are the integers of part 2, and $D_{u_i} \cdot V(\tau) = -b_i$. The Lean class of a wall is $\operatorname{mult}(\sigma') / \operatorname{mult}(\tau)$ times the relation of part 1, as in the worked example. The Lean degree is $\operatorname{mult}(\sigma') / \operatorname{mult}(\tau)$ times the intersection number, and the two agree for smooth cones. For the cone theorem of Section 2 only the sign of the degree matters, so the factor is harmless there.
 - Node MMFAWNT87R is the wall relation of part 2. The fan itself is node MMH8EFW2JT, `MinimalModel.Toric.Fan`.
 
 ### Notes and history
