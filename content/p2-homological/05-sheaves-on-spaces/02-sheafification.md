@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Sheafification
 
+This section answers the question: a presheaf that fails the sheaf condition still has germs at every point, so what is the best sheaf with the same germs? It starts with the regular functions modulo those that vanish at two points of the projective line. Taken open set by open set this quotient is not a sheaf, and its sheafification, computed by hand, is the ring of functions on the two points.
+
+### A worked example
+
+Let $X = \mathbb{P}^1$ over an algebraically closed field $k$, with $\mathcal{O}_X$, $U_0 = X \setminus \{\infty\}$ and $U_1 = X \setminus \{0\}$ as in the worked example of Section 5.1. Let $p = 0$, $q = \infty$ and $Z = \{p, q\}$. Let $\mathcal{I} \subseteq \mathcal{O}_X$ be the functions that vanish on $Z$: $\mathcal{I}(U)$ is the set of $f \in \mathcal{O}_X(U)$ with $f(z) = 0$ for $z \in U \cap Z$. Vanishing at a point is a local condition, so $\mathcal{I}$ is a sheaf. Let $\mathcal{P}$ be the presheaf quotient, $\mathcal{P}(U) = \mathcal{O}_X(U)/\mathcal{I}(U)$. On four open sets:
+$$\mathcal{P}(U_0) = k[t]/(t) = k, \qquad \mathcal{P}(U_1) = k[t^{-1}]/(t^{-1}) = k, \qquad \mathcal{P}(U_0 \cap U_1) = 0, \qquad \mathcal{P}(X) = k/0 = k.$$
+The first two are evaluation at $p$ and at $q$. The third holds because $U_0 \cap U_1$ misses $Z$, so $\mathcal{I} = \mathcal{O}_X$ there. The last holds because $\mathcal{O}_X(X) = k$ and no nonzero constant vanishes at $p$. The restriction maps from $\mathcal{P}(X)$ to $\mathcal{P}(U_0)$ and to $\mathcal{P}(U_1)$ are the identity of $k$.
+
+$\mathcal{P}$ is not a sheaf. The sections $1 \in \mathcal{P}(U_0)$ and $0 \in \mathcal{P}(U_1)$ agree on $U_0 \cap U_1$, where everything is $0$, but no $c \in \mathcal{P}(X) = k$ restricts to both.
+
+Its stalks. A point $x \notin Z$ has the neighbourhood $X \setminus Z$, on which $\mathcal{P}$ is $0$, so $\mathcal{P}_x = 0$. The neighbourhoods $U$ of $p$ that do not contain $q$ are cofinal, and on them $f \mapsto f(p)$ is a bijection $\mathcal{P}(U) \to k$: onto because the constants are regular, and injective by the definition of $\mathcal{I}$. So $\mathcal{P}_p = k$, and likewise $\mathcal{P}_q = k$.
+
+Its sheafification. By the proof of Theorem P2.5.12 below, a section of $\mathcal{P}^+$ over $U$ is a choice of an element of $\mathcal{P}_x$ at each $x \in U$ that is locally the family of germs of one section of $\mathcal{P}$. Every choice of values $a$ at $p$ and $b$ at $q$ (when these points lie in $U$) and $0$ elsewhere is allowed: near $p$ it is given by the class of the constant $a$ on $U \cap U_0$, whose germ is $a$ at $p$ and $0$ at the other points; near $q$ by the class of $b$ on $U \cap U_1$; and near the other points by $0$ on $U \setminus Z$. So
+$$\mathcal{P}^+(U) = k^{U \cap Z}, \qquad \mathcal{P}^+(X) = k^2, \qquad \theta_X: \mathcal{P}(X) = k \to k^2, \quad c \mapsto (c, c).$$
+The pair $(1, 0)$ that failed to glue in $\mathcal{P}$ is a section of $\mathcal{P}^+$ outside the image of $\theta_X$. Section 5.3 defines the quotient sheaf $\mathcal{O}_X/\mathcal{I}$ as this sheafification, and Example P2.5.25 identifies it with $i_* \mathcal{O}_Z$, the functions on the two points. The gap between $\mathcal{P}(X) = k$ and $\mathcal{P}^+(X) = k^2$ is measured there by $H^1(\mathbb{P}^1, \mathcal{I}) \cong k$.
+
 ### Statement
 
 Throughout, $X$ is a topological space, and presheaves take values in sets or in abelian groups. Write $\mathsf{PSh}(X)$ for the category of presheaves of sets.
@@ -80,10 +96,13 @@ For presheaves of abelian groups, add the functions in $\mathcal{F}^+(U)$ pointw
 5. (B) Let $\mathcal{F}$ be a presheaf of abelian groups whose stalks are all $0$. Show that $\mathcal{F}^+ = 0$. Find such an $\mathcal{F}$ with $\mathcal{F}(X) \neq 0$ on a space $X$ different from the example.
 6. (B) Show that sheafification commutes with finite limits: if $\mathcal{F} \to \mathcal{H} \leftarrow \mathcal{G}$ are presheaves, then $(\mathcal{F} \times_{\mathcal{H}} \mathcal{G})^+ \cong \mathcal{F}^+ \times_{\mathcal{H}^+} \mathcal{G}^+$.
 7. (C) For a presheaf $\mathcal{F}$ and open $U$, let $\mathcal{F}^\dagger(U) = \operatorname{colim}_{\mathcal{U}} \check{H}^0(\mathcal{U}, \mathcal{F})$, the colimit over the open covers $\mathcal{U}$ of $U$, ordered by refinement, of the sets of compatible families. Show that $\mathcal{F}^\dagger$ is separated, that $\mathcal{F}^\dagger$ is a sheaf if $\mathcal{F}$ is separated, and that $(\mathcal{F}^\dagger)^\dagger \cong \mathcal{F}^+$.
+8. (B) In the worked example take one point, $Z = \{p\}$. Show that the presheaf quotient $\mathcal{O}_X/\mathcal{I}$ is already a sheaf, the skyscraper sheaf $p_* k$ of Example P2.5.9. Then take three distinct points $Z = \{p, q, r\}$, and show that the presheaf quotient has value $k$ on $X$ while its sheafification has value $k^3$, so that $\theta_X$ has a cokernel of dimension $2$. (Hint: for $U \ni p$, the map $\mathcal{O}_X(U) \to k$, $f \mapsto f(p)$, is onto, since the constants are regular.)
 
 ### Lean
 
-Mathlib constructs the sheafification of a presheaf of types on a topological space as `TopCat.Presheaf.sheafify`, through local predicates on the family of stalks, which is the construction above. The morphism $\theta$ is `TopCat.Presheaf.toSheafify`, and `TopCat.Presheaf.sheafifyStalkIso` is part 2 of the theorem. For presheaves with values in a general category on a general site, sheafification is `CategoryTheory.presheafToSheaf`, with the adjunction `CategoryTheory.sheafificationAdjunction`. The construction of Exercise 7 on a general site is `CategoryTheory.GrothendieckTopology.plusObj`. The étalé space is `TopCat.Presheaf.EtaleSpace`. The handbook adds no `MinimalModel` node here.
+Mathlib constructs the sheafification of a presheaf of types on a topological space as `TopCat.Presheaf.sheafify`, through local predicates on the family of stalks, which is the construction above: the predicate "locally the germs of one section" is `TopCat.Presheaf.Sheafify.isLocallyGerm`. The morphism $\theta$ is `TopCat.Presheaf.toSheafify`, and `TopCat.Presheaf.sheafifyStalkIso` is part 2 of the theorem. For presheaves with values in a general category on a general site, sheafification is `CategoryTheory.presheafToSheaf`, with the adjunction `CategoryTheory.sheafificationAdjunction`, the morphism `CategoryTheory.toSheafify`, and `CategoryTheory.isIso_toSheafify` for part 1 of the corollary. The construction of Exercise 7 on a general site is `CategoryTheory.GrothendieckTopology.plusObj`. The étalé space is `TopCat.Presheaf.EtaleSpace`.
+
+The handbook adds no `MinimalModel` node here, but mmp-lean uses sheafification for the sheaf of a divisor. `MinimalModel.divisorialSheaf` (`MinimalModel/Statements/Cohomology.lean`) is `CategoryTheory.presheafToSheaf` applied to `MinimalModel.divisorialPresheaf`, the formula of Example P2.5.10 read literally, with value $k(X)$ on the empty set. By part 2 of the corollary the result is the sheaf of that example, with value $0$ on $\emptyset$: the identity on nonempty open sets is a morphism of presheaves that is bijective on stalks, since stalks do not see the empty set. In the same file `MinimalModel.HigherDirectImagesVanish` states the vanishing of the higher direct images of Example P2.5.16 for $\mathcal{O}_X(D)$, in the form $H^i(f^{-1}(W), \mathcal{O}_X(D)) = 0$ for $i > 0$ and every affine open $W$ of the target, which avoids the sheafification.
 
 ### Notes and history
 

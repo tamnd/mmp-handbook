@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Sheaves of abelian groups and exactness
 
+This section answers the question: in what sense do sheaves of abelian groups behave like abelian groups, with kernels, cokernels and exact sequences, and how can a sequence be exact as a sequence of sheaves but not on global sections? It starts with differentiation on the circle, which is onto near every point but not on the whole circle.
+
+### A worked example
+
+Let $X = S^1 = \mathbb{R}/\mathbb{Z}$, and let $\mathcal{C}^\infty$ be the sheaf of smooth real functions on $X$. A section over an open $U$ is a smooth function on the preimage of $U$ in $\mathbb{R}$ that is invariant under $\theta \mapsto \theta + 1$. Let $D: \mathcal{C}^\infty \to \mathcal{C}^\infty$ be the derivative $F \mapsto F'$ in $\theta$. It commutes with translation and with restriction, so it is a morphism in $\mathsf{Ab}(X)$.
+
+*Kernel.* By Definition P2.5.19 below, $(\ker D)(U)$ is the set of smooth functions with derivative $0$, the locally constant functions. So $\ker D$ is the constant sheaf $\underline{\mathbb{R}}$ of Example P2.5.8.
+
+*Epimorphism.* By Corollary P2.5.21 below it suffices that $D$ is locally surjective. Let $f \in \mathcal{C}^\infty(U)$ and $x \in U$. Choose an open arc $V$ with $x \in V \subseteq U$ and $V \neq S^1$. It is an open interval $(a, b)$ of $\mathbb{R}$ of length less than $1$, and $F(\theta) = \int_{\theta_0}^{\theta} f(u) \, du$, for a fixed $\theta_0 \in (a, b)$, is smooth on $V$ with $F' = f|_V$. So
+$$0 \to \underline{\mathbb{R}} \to \mathcal{C}^\infty \xrightarrow{D} \mathcal{C}^\infty \to 0$$
+is exact in $\mathsf{Ab}(X)$.
+
+*Global sections.* $\Gamma(S^1, \mathcal{C}^\infty)$ is the space of smooth functions on $\mathbb{R}$ of period $1$. If $F$ has period $1$, then $\int_0^1 F' = F(1) - F(0) = 0$. Conversely, if $\int_0^1 f = 0$, then $F(\theta) = \int_0^\theta f$ has $F(\theta + 1) - F(\theta) = \int_\theta^{\theta + 1} f = \int_0^1 f = 0$, by the periodicity of $f$, so $F$ is a global section with $F' = f$. Hence the sequence
+$$0 \to \mathbb{R} \to \Gamma(S^1, \mathcal{C}^\infty) \xrightarrow{D} \Gamma(S^1, \mathcal{C}^\infty) \xrightarrow{f \mapsto \int_0^1 f} \mathbb{R} \to 0$$
+is exact. The constant function $1$ is locally a derivative, of $\theta$ on each arc, but not globally, since $\theta$ is not a function on the circle. In the words of Definition P2.5.19, the presheaf image of $D$ has value $\{ f : \int_0^1 f = 0 \}$ on $X$, while the image sheaf is all of $\mathcal{C}^\infty$. The cokernel $\mathbb{R}$ on global sections is $H^1(S^1, \underline{\mathbb{R}})$, computed in Chapter 7 by Example P2.7.24 with $\mathbb{R}$ in place of $\mathbb{Z}$.
+
 ### Statement
 
 Throughout, $X$ is a topological space and $\mathsf{Ab}(X)$ is the category of sheaves of abelian groups on $X$. It is additive: $\operatorname{Hom}(\mathcal{F}, \mathcal{G})$ is an abelian group under sectionwise addition, and $(\mathcal{F} \oplus \mathcal{G})(U) = \mathcal{F}(U) \oplus \mathcal{G}(U)$ is a sheaf and a biproduct.
@@ -95,10 +111,13 @@ Finally, the morphism $\mathcal{F} \to \prod_x x_* I_x$ that corresponds to the 
 5. (B) On $X = \mathbb{C} \setminus \{0\}$, compute the cokernel of $\Gamma(X, \mathcal{O}) \xrightarrow{\exp} \Gamma(X, \mathcal{O}^\times)$ and show that it is isomorphic to $\mathbb{Z}$, through the winding number $\frac{1}{2 \pi i} \oint f'/f \, dz$ around $0$.
 6. (B) Show that the direct sum of a family of sheaves in $\mathsf{Ab}(X)$ is the sheafification of the sectionwise direct sum, and that the sectionwise direct sum is already a sheaf if the family is finite or if $X$ is a noetherian space.
 7. (C) A sheaf $\mathcal{F}$ is *flasque* if every restriction map $\mathcal{F}(U) \to \mathcal{F}(V)$ is surjective. Let $0 \to \mathcal{F}' \to \mathcal{F} \to \mathcal{F}'' \to 0$ be exact with $\mathcal{F}'$ flasque. Show that $\mathcal{F}(U) \to \mathcal{F}''(U)$ is surjective for every $U$. (Hint: apply Zorn's lemma to the pairs $(V, s)$ with $V \subseteq U$ open and $s \in \mathcal{F}(V)$ a preimage of the restriction of the given section.)
+8. (B) In the worked example, let $a \neq 0$ be real and let $D_a: \mathcal{C}^\infty \to \mathcal{C}^\infty$ be $F \mapsto F' + a F$. Show that $D_a$ is an epimorphism of sheaves, and that its kernel $\mathcal{L}$ has every stalk isomorphic to $\mathbb{R}$, spanned by the germ of $e^{-a \theta}$. Show that $\Gamma(S^1, \mathcal{L}) = 0$ and that $D_a$ is onto on global sections, unlike $D$. (Hint: on $\mathbb{R}$ the solutions of $F' + a F = f$ are $F(\theta) = e^{-a \theta} \big( C + \int_0^\theta e^{a u} f(u) \, du \big)$, and exactly one $C$ gives $F(1) = F(0)$. Then $F(\theta + 1)$ and $F(\theta)$ solve the same equation with the same value at $0$.)
 
 ### Lean
 
-Mathlib proves that sheaves with values in an abelian category, on any site, form an abelian category (`CategoryTheory.sheafIsAbelian`), and that sheaves on a space form a Grothendieck abelian category when the values do, so that `CategoryTheory.IsGrothendieckAbelian.enoughInjectives` applies. Exactness on stalks is `TopCat.Sheaf.exact_iff_stalkFunctor_map_exact`, and the characterization of epimorphisms by stalks is `TopCat.Presheaf.locally_surjective_iff_surjective_on_stalks`. Flasque sheaves are `TopCat.Presheaf.IsFlasque`, and Exercise 7 is `TopCat.Sheaf.IsFlasque.epi_of_shortExact`. The explicit embedding into a product of skyscraper sheaves is not stated in this form. The handbook adds no `MinimalModel` node here.
+Mathlib proves that sheaves with values in an abelian category, on any site, form an abelian category (`CategoryTheory.sheafIsAbelian`), and that sheaves on a space form a Grothendieck abelian category when the values do, so that `CategoryTheory.IsGrothendieckAbelian.enoughInjectives` applies. Exactness on stalks is `TopCat.Sheaf.exact_iff_stalkFunctor_map_exact`. Local surjectivity is `TopCat.Presheaf.IsLocallySurjective`, its characterization by stalks is `TopCat.Presheaf.locally_surjective_iff_surjective_on_stalks`, and `CategoryTheory.Sheaf.isLocallySurjective_iff_epi'` says that a morphism of sheaves, with values in a category such as abelian groups, is an epimorphism exactly when it is locally surjective, as in part 2 of the corollary. Flasque sheaves are `TopCat.Presheaf.IsFlasque`, and Exercise 7 is `TopCat.Sheaf.IsFlasque.epi_of_shortExact`. The explicit embedding into a product of skyscraper sheaves is not stated in this form.
+
+The handbook adds no `MinimalModel` node here, but mmp-lean has the first map of the restriction sequence of the introduction. For a nonzero rational function $\varphi$ with $E + \operatorname{div} \varphi \geq 0$ on $V$, `MinimalModel.mulSheafHom` (`MinimalModel/Statements/Cohomology.lean`) is multiplication by $\varphi$ as a morphism of sheaves of abelian groups $\mathcal{O}_V(D) \to \mathcal{O}_V(D + E)$. With $\varphi = 1$, $E = S$ and $D$ replaced by $m D - S$, it is the inclusion $\mathcal{O}_X(m D - S) \to \mathcal{O}_X(m D)$, a monomorphism in the sense of the corollary, whose cokernel is the sheaf $i_* \mathcal{O}_S(m D|_S)$ when $S$ and $D$ are Cartier divisors.
 
 ### Notes and history
 
