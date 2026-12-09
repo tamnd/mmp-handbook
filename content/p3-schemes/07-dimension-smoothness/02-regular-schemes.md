@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## Tangent spaces and regular schemes
 
+This section answers the question of how to tell a regular point from a singular one using only the local ring. The test compares the dimension of the Zariski tangent space with the dimension of the local ring, and on an affine scheme the tangent space at a rational point is the kernel of the Jacobian matrix.
+
+### A worked example
+
+Let $k$ be a field and $X = V(xy, yz, xz) \subseteq \mathbb{A}^3_k$. The ideal is an intersection of monomial ideals,
+$$(xy, yz, xz) = (x, y) \cap (y, z) \cap (x, z),$$
+since $(x, y) \cap (y, z) = (y, xz)$, and intersecting with $(x, z)$ gives the least common multiples $xy$, $yz$ and $xz$. So $X$ is reduced, and it is the union of the three coordinate axes, each isomorphic to $\mathbb{A}^1_k$. Then $\dim X = 1$ by part 3 of Proposition P3.7.2, and $\dim \mathcal{O}_{X, 0} = 1$ by part 4, as the longest chains of irreducible closed subsets that start at $\{0\}$ are $\{0\} \subsetneq L$ for an axis $L$.
+
+*At the origin.* The rows of the Jacobian matrix are the gradients $(y, x, 0)$, $(0, z, y)$ and $(z, 0, x)$, and all vanish at $0$. By Proposition P3.7.14, $T_0 X = k^3$, of dimension $3 > 1$, so the origin is singular. Proposition P3.7.13 shows the same vectors as morphisms. A $k$-morphism $\operatorname{Spec} k[\varepsilon] \to X$ that maps the point to $0$ is a $k$-algebra map with $x \mapsto \alpha \varepsilon$, $y \mapsto \beta \varepsilon$, $z \mapsto \gamma \varepsilon$, and the three relations hold for every $(\alpha, \beta, \gamma) \in k^3$, since $\varepsilon^2 = 0$. The vector $(1, 1, 1)$ is tangent to $X$, but not to any of the three axes.
+
+*At the other points.* Let $p = (c, 0, 0)$ with $c \neq 0$. The rows of $J(p)$ are $(0, c, 0)$, $(0, 0, 0)$ and $(0, 0, c)$, of rank $2$, so $T_p X = \{(\alpha, 0, 0)\}$ has dimension $1$. In dual numbers, $x \mapsto c + \alpha \varepsilon$, $y \mapsto \beta \varepsilon$ and $z \mapsto \gamma \varepsilon$ must satisfy $c \beta \varepsilon = 0$ and $c \gamma \varepsilon = 0$, so $\beta = \gamma = 0$. Near $p$ the scheme $X$ is the axis $V(y, z)$, so $\dim \mathcal{O}_{X, p} = 1$ and $p$ is regular. By symmetry every rational point other than the origin is regular.
+
+*A consequence.* A closed subscheme $Z$ of $\mathbb{A}^2_k$ has $\dim T_q Z \leq 2$ at every rational point $q$, by Proposition P3.7.14 with $n = 2$. The tangent space depends only on the local ring, so no open neighbourhood of the origin in $X$ is isomorphic to a closed subscheme of $\mathbb{A}^2_k$: the three axes in space cannot be flattened into the plane. Exercise 8 compares them with three lines in the plane.
+
 ### Statement
 
 **Definition P3.7.12 (tangent space, regular point).** Let $X$ be a scheme and $x \in X$, with local ring $(\mathcal{O}_{X, x}, \mathfrak{m}_x)$ and residue field $\kappa(x)$.
@@ -88,6 +102,7 @@ So the image of $I$ in $\mathfrak{M}/\mathfrak{M}^2 \cong k^n$ is the span of th
 5. (B) Let $X = \operatorname{Spec} \mathbb{R}[x]/(x^2 + 1)$ over $\mathbb{R}$. Show that its point is regular with $T X = 0$, and that there are no $\mathbb{R}$-morphisms $\operatorname{Spec} \mathbb{R}[\varepsilon] \to X$. Explain why this does not contradict Proposition P3.7.13.
 6. (B) Let $p$ be a prime with $p = 2$ or $p \equiv 3 \bmod 4$, and $A = \mathbb{Z}[x]/(x^2 - p)$. Show that $\operatorname{Spec} A$ is regular. Show that for $p \equiv 1 \bmod 4$ the point $(2, x - 1)$ is singular, as in Example P3.7.20. Let $B = \mathbb{Z}[x]/(x^2 - p^2)$ with $p$ odd. Show that $\operatorname{Spec} B$ has two irreducible components and find the points where they meet.
 7. (C) Let $X$ be a scheme of finite type over a perfect field $k$. Show that the set of regular points of $X$ is open, using Corollary P1.9.13 and part 3 of Proposition P3.7.15. Give an example of a subset of $\operatorname{Spec} k[x]$ that is stable under generization and not open, to show that part 3 alone does not imply openness.
+8. (B) Let $Y = V(xy(x - y)) \subseteq \mathbb{A}^2_k$, three lines through the origin in the plane. Show that $\dim T_0 Y = 2$ and that every other rational point of $Y$ is regular. Conclude that $Y$ is not isomorphic to the union $X$ of the three coordinate axes of the worked example, although both are unions of three lines, each isomorphic to $\mathbb{A}^1_k$, that meet pairwise only at the origin.
 
 ### Lean
 
