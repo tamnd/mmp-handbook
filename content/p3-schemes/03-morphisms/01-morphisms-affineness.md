@@ -12,6 +12,26 @@ reviewed_by: []
 ---
 ## Morphisms and the affineness criterion
 
+This section answers two questions: what a morphism of schemes looks like near a point, and how one can tell from global functions that a scheme is affine. The answer to the first is that a morphism is locally a ring map, and the answer to the second is the affineness criterion, Theorem P3.3.4.
+
+### A worked example
+
+Let $k$ be a field, let $F = x_0 x_2 - x_1^2$, let $C = V(F) \subseteq \mathbb{P}^2_k$ be the conic of Example P3.3.8, and let $X = \mathbb{P}^2_k \setminus C$. We show that $X$ is affine, although $\mathbb{P}^2_k$ is not.
+
+Global functions. For every homogeneous polynomial $m$ of degree $2$, the quotient $m/F$ is a regular function on $X$. On the chart $U_i = \operatorname{Spec} k[x_0/x_i, x_1/x_i, x_2/x_i]$ it is $(m/x_i^2)/(F/x_i^2)$, and $F/x_i^2$ is a unit on $X \cap U_i = D(F/x_i^2)$. These local expressions are the same element of $k(x_0, x_1, x_2)$, so they agree on overlaps and glue to an element of $\Gamma(X, \mathcal{O}_X)$. Take
+$$g = \frac{x_0 x_2}{F}, \qquad h = \frac{x_1^2}{F}, \qquad g - h = \frac{x_0 x_2 - x_1^2}{F} = 1.$$
+So $g$ and $h$ generate the unit ideal of $\Gamma(X, \mathcal{O}_X)$.
+
+The set $X_h$. On $X \cap U_i$ the function $h$ is $x_1^2/x_i^2$ times a unit, so $X_h$ is the set of points of $X$ where $x_1 \neq 0$, that is $X_h = X \cap U_1$. With $u = x_0/x_1$ and $w = x_2/x_1$, $U_1 = \operatorname{Spec} k[u, w]$ and $F/x_1^2 = uw - 1$, so
+$$X_h = D(uw - 1) = \operatorname{Spec} k[u, w]_{uw - 1},$$
+which is affine.
+
+The set $X_g$. In the same way $X_g$ is the set of points of $X$ where $x_0 x_2 \neq 0$, that is $X_g = X \cap U_0 \cap U_2$. With $p = x_1/x_0$ and $q = x_2/x_0$, $U_0 = \operatorname{Spec} k[p, q]$, $U_0 \cap U_2 = D(q)$ and $F/x_0^2 = q - p^2$, so
+$$X_g = D(q(q - p^2)) = \operatorname{Spec} k[p, q]_{q(q - p^2)},$$
+which is affine.
+
+By Theorem P3.3.4, $X$ is affine. Compare Example P3.3.5: there the two affine pieces $U_x$ and $U_y$ also cover, but $x$ and $y$ do not generate the unit ideal, and $\mathbb{A}^2_k \setminus \{0\}$ is not affine. Here the relation $g - h = 1$ makes the difference. The same argument shows that the complement of every hypersurface in $\mathbb{P}^n_k$ is affine (Exercise 8). This is the first case of the fact that the complement of an effective ample divisor on a projective variety is affine, which stands behind the ample divisors of Chapter 10.
+
 ### Statement
 
 **Definition P3.3.1 (schemes over a base).** Let $S$ be a scheme. An *$S$-scheme* is a scheme $X$ with a morphism $X \to S$, the *structure morphism*. A *morphism of $S$-schemes* is a morphism $X \to Y$ that commutes with the structure morphisms. Write $\mathsf{Sch}/S$ for this category and $\operatorname{Hom}_S(X, Y)$ for its sets of morphisms. For a ring $R$, an *$R$-scheme* is a $\operatorname{Spec} R$-scheme, that is, by Theorem P3.1.22, a scheme with an $R$-algebra structure on $\mathcal{O}_X$. For an $S$-scheme $T$, the set $X(T) = \operatorname{Hom}_S(T, X)$ is the set of *$T$-points of $X$ over $S$*.
@@ -47,7 +67,7 @@ The affineness criterion compares $X$ with $\operatorname{Spec} B$ through the c
 
 **Example P3.3.6 (the lemma needs finiteness).** Let $X = \bigsqcup_{n \geq 1} \operatorname{Spec} k[t]$ and $f = (t, t, \dots) \in \Gamma(X, \mathcal{O}) = \prod_n k[t]$. Then $X_f = \bigsqcup_n \operatorname{Spec} k[t, t^{-1}]$ and $\Gamma(X_f) = \prod_n k[t, t^{-1}]$. The element $(t^{-1}, t^{-2}, t^{-3}, \dots)$ is not of the form $s/f^m$, since that would need the bound $m$ on the exponents. So $\Gamma(X)_f \to \Gamma(X_f)$ is not surjective. Part 1 also fails without quasi-compactness. On $Y = \bigsqcup_{n \geq 1} \operatorname{Spec} k[t]/(t^n)$ the function $f = (t, t, \dots)$ vanishes at every point, so $Y_f = \emptyset$ and $s = 1$ restricts to $0$ on $Y_f$. But $f^m \cdot 1 \neq 0$ for every $m$, since $t^m \neq 0$ in $k[t]/(t^n)$ for $n > m$.
 
-**Example P3.3.7 (points over a base).** Let $S = \operatorname{Spec} \mathbb{R}$ and $X = \operatorname{Spec} \mathbb{R}[x, y]/(x^2 + y^2 + 1)$. Then $X(\mathbb{R}) = \emptyset$, since $a^2 + b^2 + 1 > 0$ for real $a, b$, while $X(\mathbb{C})$ is the complex conic. The scheme $X$ is not empty: its closed points have residue field $\mathbb{C}$. Over the base $\operatorname{Spec} \mathbb{C}$, the scheme $\operatorname{Spec} \mathbb{C}$ has two $\mathbb{R}$-morphisms to itself, the identity and complex conjugation, and only one $\mathbb{C}$-morphism. So the set of morphisms depends on the base.
+**Example P3.3.7 (points over a base).** Let $S = \operatorname{Spec} \mathbb{R}$ and $X = \operatorname{Spec} \mathbb{R}[x, y]/(x^2 + y^2 + 1)$. Then $X(\mathbb{R}) = \emptyset$, since $a^2 + b^2 + 1 > 0$ for real $a, b$, while $X(\mathbb{C})$ is the complex conic. The scheme $X$ is not empty: its closed points have residue field $\mathbb{C}$. The scheme $\operatorname{Spec} \mathbb{C}$ has two morphisms to itself over $\operatorname{Spec} \mathbb{R}$, the identity and complex conjugation, and only one over $\operatorname{Spec} \mathbb{C}$. So the set of morphisms depends on the base.
 
 **Example P3.3.8 (a morphism to projective space).** Let $k$ be a field. The morphism $\nu \colon \mathbb{P}^1_k \to \mathbb{P}^2_k$, $[s : t] \mapsto [s^2 : st : t^2]$, is given on the chart $U_0 = \operatorname{Spec} k[t/s]$ of $\mathbb{P}^1$ by the ring map from the chart $\operatorname{Spec} k[x_1/x_0, x_2/x_0]$ of $\mathbb{P}^2$ with $x_1/x_0 \mapsto t/s$ and $x_2/x_0 \mapsto (t/s)^2$, and on the chart $U_1$ in the same way through the chart where $x_2 \neq 0$. The two morphisms agree on $U_0 \cap U_1$, so they glue by Proposition P3.2.4. Its image is the conic $x_0 x_2 = x_1^2$ of Exercise 6 of Section 2.2. This is the Veronese map of Chapter 10.
 
@@ -76,10 +96,13 @@ Let $c = c_X \colon X \to \operatorname{Spec} B$ be the morphism of Corollary P3
 5. (B) Let $X = \operatorname{Spec} A \sqcup \operatorname{Spec} B$. Use Theorem P3.3.4 with the idempotents $(1, 0)$ and $(0, 1)$ of $\Gamma(X) = A \times B$ to show again that $X \cong \operatorname{Spec}(A \times B)$.
 6. (B) Show that the affine line with a doubled origin satisfies the hypothesis of part 2 of Lemma P3.3.3, so that $\Gamma(X_f) = k[x]_f$ for every $f \in k[x]$. Explain why this does not contradict Theorem P3.3.4. (Which $f$ make $X_f$ affine?)
 7. (C) Let $X$ be a scheme and $B = \Gamma(X, \mathcal{O}_X)$. Show that $X$ is affine if and only if $X$ is quasi-compact, every intersection of two affine open sets is quasi-compact, and there are $f_1, \dots, f_r \in B$ generating the unit ideal with every $X_{f_i}$ affine. Find a quasi-compact scheme in which two affine open sets meet in a set that is not quasi-compact. (Glue two copies of $\operatorname{Spec} k[x_1, x_2, \dots]$ along the complement of the origin.)
+8. (B) Let $F \in k[x_0, \dots, x_n]$ be homogeneous of degree $d \geq 1$. Show that $\mathbb{P}^n_k \setminus V(F)$ is affine. (Write $F = \sum_\alpha c_\alpha x^\alpha$ over the monomials of degree $d$. Then $1 = \sum_\alpha c_\alpha x^\alpha/F$, and the set where $x^\alpha/F$ does not vanish is a basic open subset of a chart $U_i$ with $x_i$ dividing $x^\alpha$.)
 
 ### Lean
 
-Mathlib proves the localization statement for quasi-compact and quasi-separated opens as `AlgebraicGeometry.isLocalization_basicOpen_of_qcqs`, and the affineness criterion as `AlgebraicGeometry.isAffine_of_isAffineOpen_basicOpen`, tagged with the Stacks project. Proposition P3.3.2 is not in Lean as stated; it follows from the adjunction `AlgebraicGeometry.ΓSpec.adjunction`. The handbook adds no `MinimalModel` node here.
+Mathlib proves the localization statement for quasi-compact and quasi-separated opens as `AlgebraicGeometry.isLocalization_basicOpen_of_qcqs`, and the affineness criterion as `AlgebraicGeometry.isAffine_of_isAffineOpen_basicOpen`, tagged with the Stacks project. Proposition P3.3.2 is not in Lean as stated; it follows from the adjunction `AlgebraicGeometry.ΓSpec.adjunction`. The sets $X_f$ are `AlgebraicGeometry.Scheme.basicOpen`, and `AlgebraicGeometry.IsAffineOpen.basicOpen` says that a basic open subset of an affine open set is affine, the fact used for $X_g$ and $X_h$ in the worked example.
+
+The complement of a hypersurface in the worked example and in Exercise 8 is the basic open set $D_+(F)$ of $\operatorname{Proj}$, `AlgebraicGeometry.Proj.basicOpen`, and Mathlib proves directly that it is affine: `AlgebraicGeometry.Proj.basicOpenIsoSpec` identifies $D_+(F)$ with the spectrum of the degree $0$ part of the localization at $F$, for $F$ homogeneous of positive degree. In mmp-lean, `MinimalModel.not_isAffineOpen_top_projectivePlane` (Fidelity/KleimanVariants.lean) proves that $\mathbb{P}^2_k$ itself is not affine, the contrast to the worked example.
 
 ### Notes and history
 
