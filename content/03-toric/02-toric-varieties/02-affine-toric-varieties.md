@@ -12,13 +12,36 @@ reviewed_by: []
 ---
 ## The affine toric variety of a cone
 
+Gordan's lemma gives a finitely generated algebra $k[S_\sigma]$ for each rational cone $\sigma$. This section answers the question: what does the variety $U_\sigma = \operatorname{Spec} k[S_\sigma]$ look like, which open sets do the faces of $\sigma$ give, and when is it smooth?
+
+### A worked example
+
+Let $\sigma = \operatorname{Cone}(e_2, 3e_1 - 2e_2) \subset \mathbb{R}^2$, the cone of the worked example of Section 1.2. There, $\sigma^\vee = \operatorname{Cone}((1,0), (2,3))$, the Hilbert basis of $S_\sigma$ is $(1,0)$, $(1,1)$, $(2,3)$, and the only relation is $(1,0) + (2,3) = 3 \cdot (1,1)$. Put
+
+$$u = \chi^{(1,0)} = x, \qquad v = \chi^{(1,1)} = xy, \qquad w = \chi^{(2,3)} = x^2 y^3.$$
+
+*The ring.* The ring $k[u, v, w]/(uw - v^3)$ is a domain of dimension 2, since $uw - v^3$ is irreducible. It maps onto $k[S_\sigma]$, a domain of dimension 2 by Theorem 3.2.11. As in Example 3.2.16 the map is an isomorphism, so $U_\sigma$ is the surface $uw = v^3$ in $\mathbb{A}^3$, the singularity $A_2$.
+
+*The open sets of the faces.* The cone $\sigma$ has the four faces $\{0\}$, $\tau_1 = \operatorname{Cone}(e_2)$, $\tau_2 = \operatorname{Cone}(3e_1 - 2e_2)$ and $\sigma$. Proposition 3.2.12 needs a form $m \in S_\sigma$ for each.
+
+| face $\tau$ | $m$ with $\tau = \sigma \cap m^\perp$ | $U_\tau \subset U_\sigma$ | $k[S_\tau]$ |
+|---|---|---|---|
+| $\sigma$ | $(0,0)$ | all of $U_\sigma$ | $k[u, v, w]/(uw - v^3)$ |
+| $\tau_1$ | $(1,0)$: $\langle m, e_2 \rangle = 0$, $\langle m, 3e_1 - 2e_2 \rangle = 3$ | $\{u \neq 0\}$ | $k[u^{\pm 1}, v/u]$ |
+| $\tau_2$ | $(2,3)$: $\langle m, e_2 \rangle = 3$, $\langle m, 3e_1 - 2e_2 \rangle = 0$ | $\{w \neq 0\}$ | $k[v, w^{\pm 1}]$ |
+| $\{0\}$ | $(1,1)$, in the interior of $\sigma^\vee$ | $\{v \neq 0\}$ | $k[x^{\pm 1}, y^{\pm 1}]$ |
+
+For $\tau_1$: $S_{\tau_1} = \{(a, b) : b \ge 0\}$, so $k[S_{\tau_1}] = k[x^{\pm 1}, y]$, and $x = u$, $y = v/u$. On $\{u \neq 0\}$ the equation gives $w = v^3/u$, so $U_{\tau_1} \cong k^* \times \mathbb{A}^1$ with the coordinates $(u, v/u)$. For $\tau_2$: the primitive vector $3e_1 - 2e_2$ and $(1, -1)$ form a basis of $\mathbb{Z}^2$, since $\det = -3 + 2 = -1$. The dual basis is $(1,1)$, $(-2,-3)$, so $S_{\tau_2} = \mathbb{N}(1,1) + \mathbb{Z}(2,3)$ and $k[S_{\tau_2}] = k[v, w^{\pm 1}]$. On $\{w \neq 0\}$ the equation gives $u = v^3/w$, and $U_{\tau_2} \cong \mathbb{A}^1 \times k^*$. For $\{0\}$: on $\{v \neq 0\}$ also $uw = v^3 \neq 0$, so this is the torus, with $x = u$ and $y = v/u$.
+
+*Smoothness.* The two open sets $\{u \neq 0\}$ and $\{w \neq 0\}$ are smooth, and they cover $U_\sigma$ minus the origin: if $u = w = 0$, then $v^3 = 0$. At the origin the Hilbert basis has $3 > 2$ elements, so $U_\sigma$ is singular there, as Theorem 3.2.13 says for a cone of multiplicity $|\det(e_2, 3e_1 - 2e_2)| = 3$. By Exercise 3 with $(n, q) = (3, 2)$, $U_\sigma$ is the quotient of $\mathbb{A}^2$ by $\zeta \cdot (a, b) = (\zeta a, \zeta^2 b)$, $\zeta^3 = 1$: the map $(c, d) \mapsto a^{3c - 2d} b^d$ sends $(1,0)$, $(1,1)$, $(2,3)$ to $a^3$, $ab$, $b^3$, and indeed $a^3 \cdot b^3 = (ab)^3$.
+
 ### Statement
 
 **Definition 3.2.10 (the affine toric variety $U_\sigma$).** Let $\sigma \subset N_{\mathbb{R}}$ be a strongly convex rational polyhedral cone and $S_\sigma = \sigma^\vee \cap M$ (Definition 3.1.9). The *affine toric variety of $\sigma$* is $U_\sigma = \operatorname{Spec} k[S_\sigma]$, where $k[S_\sigma] \subset k[M]$ is the semigroup algebra. A $k$-point of $U_\sigma$ is the same as a homomorphism of semigroups $S_\sigma \to (k, \cdot)$ that sends $0$ to $1$.
 
 **Theorem 3.2.11 (normality).** $U_\sigma$ is a normal affine toric variety of dimension $n$ with torus $T_N$. Every normal affine toric variety with torus $T_N$ is isomorphic to $U_\sigma$ for a unique strongly convex rational polyhedral cone $\sigma \subset N_{\mathbb{R}}$, by an isomorphism that is the identity on $T_N$.
 
-Lean: not yet in Lean.
+Lean: $U_\sigma$ is `MinimalModel.Toric.affineToric` (in `MinimalModel/Toric/Chart.lean`). It is normal, `MinimalModel.Toric.isNormalScheme_affineToric` (in `MinimalModel/Toric/ToricVarietyNormal.lean`), and of dimension $n$ for a strongly convex cone, `MinimalModel.Toric.topologicalKrullDim_affineToric` (in `MinimalModel/Toric/ToricVarietyDimension.lean`). The torus is a principal open set: `MinimalModel.Toric.IsRationalPolyhedral.isLocalization_away` (in `MinimalModel/Toric/DualMonoidAlgebra.lean`). The converse statement is not yet in Lean.
 
 **Proposition 3.2.12 (faces give open sets).** Let $\tau$ be a face of $\sigma$, and let $m \in S_\sigma$ with $\tau = \sigma \cap m^\perp$. Such an $m$ exists: any lattice point in the relative interior of the rational face $\tau^* = \sigma^\vee \cap \tau^\perp$ of Proposition 3.1.4 works. Then
 
@@ -26,7 +49,7 @@ $$S_\tau = S_\sigma + \mathbb{Z}_{\ge 0} (-m), \qquad k[S_\tau] = k[S_\sigma]_{\
 
 and the inclusion $k[S_\sigma] \subset k[S_\tau]$ makes $U_\tau$ the principal open subset $\{\chi^m \neq 0\}$ of $U_\sigma$. For $\tau = \{0\}$ this is the torus $T_N \subset U_\sigma$.
 
-Lean: not yet in Lean.
+Lean: `MinimalModel.Toric.isLocalization_away_of_eq_inf_ker` and `MinimalModel.Toric.IsRationalPolyhedral.exists_isLocalization_away_of_isFaceOf` (in `MinimalModel/Toric/FaceLocalization.lean`) say that $k[S_\tau] = k[S_\sigma]_{\chi^m}$. The image of $U_\tau$ is the open set $\{\chi^m \neq 0\}$ by `MinimalModel.Toric.opensRange_affineToricMap`, and the map $U_\tau \to U_\sigma$ is an open immersion by `MinimalModel.Toric.isOpenImmersion_affineToricMap` (both in `MinimalModel/Toric/Chart.lean`).
 
 **Theorem 3.2.13 (smoothness).** Let $\dim \sigma = k$. The following are equivalent.
 
@@ -79,11 +102,20 @@ Suppose that $U_\sigma$ is smooth. The lattice $N_\sigma = \operatorname{span}(\
 3. (B) Let $0 < q < n$ with $\gcd(n, q) = 1$, and let $\operatorname{char} k \nmid n$. Show that $U_\sigma$ for $\sigma = \operatorname{Cone}(e_2, n e_1 - q e_2)$ is the quotient of $\mathbb{A}^2$ by $\zeta \cdot (a, b) = (\zeta a, \zeta^q b)$.
 4. (B) Show that the embedding dimension of $U_\sigma$ at the point $x_\sigma$ of the proof of Theorem 3.2.13 is the number of elements of the Hilbert basis of $S_\sigma$, when $\dim \sigma = n$. Compute it for $\frac15(1,2)$.
 5. (C) Use the Jacobian criterion to show directly that $xz = yw$ is singular only at the origin, and that the cone over the rational normal curve of degree $n \ge 2$ is singular only at the vertex.
+6. (A) Use the Jacobian criterion to show that the surface $uw = v^3$ of the worked example is singular only at the origin, in every characteristic. Hint: in characteristic 3 the partial derivative in $v$ vanishes, so use the equation itself. Answer: the gradient is $(w, -3v^2, u)$, which vanishes on the surface only where $u = w = 0$, and then $v^3 = uw = 0$. At the origin the tangent space is all of $k^3$, of dimension $3 = |\mathcal{H}|$.
+7. (B) Let $\sigma = \operatorname{Cone}(e_1, e_2, (1,1,2)) \subset \mathbb{R}^3$, the cone of the worked example of Section 1.1, with $\sigma^\vee = \operatorname{Cone}((2,0,-1), (0,2,-1), (0,0,1))$. Show that $m \mapsto (\langle m, e_1 \rangle, \langle m, e_2 \rangle, \langle m, (1,1,2) \rangle)$ is an isomorphism of $S_\sigma$ onto the set of $(i, j, l) \in \mathbb{N}^3$ with $i + j + l$ even. Deduce that the Hilbert basis of $S_\sigma$ has six elements and that $U_\sigma$ is the cone over the Veronese surface, with embedding dimension 6 at its vertex. Hint: the image of $m = (a, b, c)$ is $(a, b, a + b + 2c)$. Answer: the inverse is $(i, j, l) \mapsto (i, j, \frac{l - i - j}2)$. The Hilbert basis is the preimage of the six vectors $(i, j, l)$ with $i + j + l = 2$: these are $(2,0,-1)$, $(0,2,-1)$, $(0,0,1)$, $(1,1,-1)$, $(1,0,0)$ and $(0,1,0)$. They correspond to the six monomials of degree 2 in three variables, so $U_\sigma = \mathbb{A}^3 / \pm 1$ when $\operatorname{char} k \neq 2$.
 
 ### Lean
 
-- Status: not yet in Lean. The Lean library has cones with lattice generators (`MinimalModel.Toric.latticeCone`) and strong convexity (`MinimalModel.Toric.IsStronglyConvex`), which are the hypotheses of Definition 3.2.10. It has no dual cone, no semigroup $S_\sigma$, no semigroup algebra and no scheme $U_\sigma$ yet.
-- Fidelity: the Lean notion of a smooth cone is still missing; `MinimalModel.Toric.IsSimplicial` is the closest notion in Lean.
+The semigroup $S_\sigma$ is `MinimalModel.Toric.dualMonoid` (in `MinimalModel/Toric/DualMonoid.lean`), and the scheme $U_\sigma$ is defined in `MinimalModel/Toric/Chart.lean`:
+
+```lean
+def affineToric (σ : PointedCone ℝ (NR n)) : Scheme.{u} :=
+  Spec (CommRingCat.of (AddMonoidAlgebra k (dualMonoid σ)))
+```
+
+- Status: for $\tau \subset \sigma$ the map $U_\tau \to U_\sigma$ is `MinimalModel.Toric.affineToricMap`. Theorem 3.2.11 is proved in the direction "$U_\sigma$ is a normal variety of dimension $n$": `MinimalModel.Toric.isDomain_dualMonoid` and `MinimalModel.Toric.IsRationalPolyhedral.isIntegrallyClosed` give a normal domain (in `MinimalModel/Toric/DualMonoidAlgebra.lean`), and `MinimalModel.Toric.isNormalScheme_affineToric` and `MinimalModel.Toric.topologicalKrullDim_affineToric` are the geometric forms. Proposition 3.2.12 is proved, as listed above. The converse part of Theorem 3.2.11 and Theorem 3.2.13 are not yet in Lean.
+- Fidelity: Lean works over a commutative ring $k$ in `MinimalModel/Toric/Chart.lean`, and over a field for normality and dimension. Mathlib's `AlgebraicGeometry.IsOpenImmersion.of_isLocalization` (in `Mathlib/AlgebraicGeometry/OpenImmersion.lean`) and `PrimeSpectrum.localization_away_comap_range` (in `Mathlib/RingTheory/Spectrum/Prime/Topology.lean`) turn the localization $k[S_\sigma]_{\chi^m}$ into the open set $\{\chi^m \neq 0\}$. The Lean notion of a smooth cone is still missing; `MinimalModel.Toric.IsSimplicial` is the closest notion in Lean.
 - No node of the map covers this section.
 
 ### Notes and history
