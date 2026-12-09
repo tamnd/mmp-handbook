@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## The 27 lines of the Fermat cubic
 
+This section finds all the lines on one cubic surface, the Fermat cubic, by hand. It first writes some of the lines down over $\mathbb{C}$ and finds the lines through one point. Then it proves that the surface has exactly 27 lines, and it finds which pairs of lines meet.
+
+### A worked example
+
+Let $k = \mathbb{C}$, let $\omega = e^{2\pi i/3}$, and let $S$ be the surface $x^3 + y^3 + z^3 + w^3 = 0$. The cube roots of $-1$ are $-1$, $-\omega$ and $-\omega^2$, because $(-\omega)^3 = -\omega^3 = -1$.
+
+Take $\alpha = -1$ and $\beta = -\omega$, and let $L$ be the line $\{x = -y, \ z = -\omega w\}$. It is spanned by the points $[-1 : 1 : 0 : 0]$ and $[0 : 0 : -\omega : 1]$, so its points are $[-s : s : -\omega t : t]$. At such a point
+$$x^3 + y^3 + z^3 + w^3 = -s^3 + s^3 - \omega^3 t^3 + t^3 = 0 ,$$
+so $L$ lies on $S$. The same computation works for each line $\{x = \alpha y, \ z = \beta w\}$ with $\alpha^3 = \beta^3 = -1$. Three choices of $\alpha$ and three of $\beta$ give nine lines. Two more families of nine come from the two other ways to split the four coordinates into two pairs: $\{x = \gamma z, \ y = \delta w\}$ and $\{x = \varepsilon w, \ y = \theta z\}$. So $S$ contains $3 \cdot 9 = 27$ lines. Theorem P0.8.11 shows that it contains no other line.
+
+Now find the lines of $S$ through the point $P = [-1 : 1 : 0 : 0]$. A line of $S$ through $P$ lies in the tangent plane $T_P S$ (Lemma P0.8.16 of Section 8.3 proves this). The gradient of $F = x^3 + y^3 + z^3 + w^3$ is $(3x^2, 3y^2, 3z^2, 3w^2)$. At $P$ it is $(3, 3, 0, 0)$, so $T_P S$ is the plane $x + y = 0$. On this plane $x^3 + y^3 = 0$, and $S \cap T_P S$ is the curve
+$$z^3 + w^3 = (z + w)(z + \omega w)(z + \omega^2 w) = 0 .$$
+It is the union of the three lines $\{x = -y, \ z = \beta w\}$ with $\beta = -1, -\omega, -\omega^2$, and all three pass through $P$. So exactly three lines of $S$ pass through $P$, and they lie in one plane.
+
+A point of $S$ can also lie on two lines or on one line. At $Q = [1 : -1 : 1 : -1]$ the gradient is $(3, 3, 3, 3)$, so $T_Q S$ is the plane $x + y + z + w = 0$. Exercise 3 shows that this plane meets $S$ in three lines, and only two of them, $\{x = -y, \ z = -w\}$ and $\{x = -w, \ y = -z\}$, pass through $Q$.
+
 ### Statement
 
 In this section $\operatorname{char} k \neq 3$, and $S \subset \mathbb{P}^3$ is the Fermat cubic
@@ -83,12 +99,15 @@ since the Frobenius map is additive. So $S$ is the plane $x + y + z + w = 0$ cou
 1. (A) Show that the 27 lines of the Fermat cubic over $\mathbb{C}$ are defined over $\mathbb{Q}(\omega)$, and find the lines that are defined over $\mathbb{Q}$.
 2. (A) Show that the permutations of the coordinates and the maps $(x, y, z, w) \mapsto (\zeta_1 x, \zeta_2 y, \zeta_3 z, w)$ with $\zeta_i^3 = 1$ act on the 27 lines, and that this group acts transitively on them.
 3. (A) Show that the plane $x + y + z + w = 0$ meets $S$ in three lines of $S$, and find them.
-4. (B) Count the Eckardt points of the Fermat cubic. (Each plane $x = \alpha y$ gives one; find all of them, and show that there are 18.)
+4. (B) Find 18 Eckardt points of the Fermat cubic. (The plane $x = \alpha y$ gives the point $[\alpha : 1 : 0 : 0]$. Find the other planes of this kind.) Exercise 8 shows that there are no others if $\operatorname{char} k \neq 2$.
 5. (B) Let $p \equiv 1 \pmod 3$ be a prime. Show that all 27 lines of the Fermat cubic over $\overline{\mathbb{F}}_p$ are defined over $\mathbb{F}_p$. What happens for $p \equiv 2 \pmod 3$?
+6. (A) Let $\gamma \beta = \alpha \delta$. Check that the point $[\alpha \delta : \delta : \beta : 1]$ lies on $S$, on $L_{\alpha, \beta}$ and on $L'_{\gamma, \delta}$.
+7. (B) Let $k = \mathbb{C}$. Show that the lines $L_{-1, -1}$ and $L_{-\omega, -\omega^2}$ are skew, and find their five common transversals among the 27 lines. (Hint: $L_{\alpha, \beta}$ and $L''_{\varepsilon, \theta}$ meet if and only if $\varepsilon = \alpha \beta \theta$. The answer has two lines $L$, no line $L'$ and three lines $L''$.)
+8. (C) Let $\operatorname{char} k \neq 3$, and let $L_{\alpha, \beta}$ and $L'_{\gamma, \delta}$ meet. Show that the third line of $S$ in their plane is $L''_{\varepsilon, \theta}$ with $\varepsilon = -\alpha \delta$ and $\theta = -\delta / \beta$. Show that the three lines pass through one point if and only if $\operatorname{char} k = 2$. Conclude that the Fermat cubic has 18 Eckardt points if $\operatorname{char} k \neq 2$, and 45 if $\operatorname{char} k = 2$.
 
 ### Lean
 
-Not in Lean. The proof is a finite computation with cube roots of $-1$. A formal version would check the coefficient equations of Case 1 with the Mathlib tactic `linear_combination`.
+Not in Lean. The proof is a finite computation with cube roots of $-1$. A formal version could check the coefficient equations of Case 1 with the Mathlib tactic `linear_combination`, which proves an equation from a linear combination of hypotheses. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
