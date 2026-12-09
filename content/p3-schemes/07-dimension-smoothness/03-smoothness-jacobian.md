@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## Smoothness over a field and the Jacobian criterion
 
+This section answers the question of how to decide by a computation whether a scheme of finite type over a field is smooth, and how smoothness compares with regularity. The test is the rank of the Jacobian matrix of a presentation, and over a perfect field it finds exactly the singular points of Section 7.2.
+
+### A worked example
+
+Let $k$ be a field with $\operatorname{char} k \neq 3$, and let $X = V_+(F) \subseteq \mathbb{P}^3_k$ for the cubic $F = x_0 x_1 x_2 - x_3^3$. As a polynomial in $x_0$, $F$ has degree $1$, with coprime coefficients $x_1 x_2$ and $-x_3^3$, so it is irreducible and $X$ is integral. By part 3 of Proposition P3.7.5, $\dim X = 2$. The degree $3$ is not divisible by $\operatorname{char} k$, so Proposition P3.7.25 applies. The partial derivatives are
+$$\frac{\partial F}{\partial x_0} = x_1 x_2, \qquad \frac{\partial F}{\partial x_1} = x_0 x_2, \qquad \frac{\partial F}{\partial x_2} = x_0 x_1, \qquad \frac{\partial F}{\partial x_3} = -3 x_3^2.$$
+As $3 \neq 0$ in $k$, the last one vanishes only where $x_3 = 0$, and the first three vanish together exactly where at least two of $x_0, x_1, x_2$ vanish. So the common zeros are the three points
+$$P_0 = [1 : 0 : 0 : 0], \qquad P_1 = [0 : 1 : 0 : 0], \qquad P_2 = [0 : 0 : 1 : 0],$$
+and they lie on $X$, as Euler's formula $3 F = \sum_i x_i \, \partial F/\partial x_i$ predicts. So $X$ is smooth of dimension $2$ outside these three points. The smooth locus is open, as part 1 of Theorem P3.7.24 says, and its complement is finite.
+
+*The singular points.* On the chart $D_+(x_0)$, with $t_i = x_i/x_0$, the surface is $V(t_1 t_2 - t_3^3) \subseteq \mathbb{A}^3_k$, and $P_0$ is the origin. The Jacobian matrix is $(t_2, \ t_1, \ -3 t_3^2)$, which vanishes at the origin, so its rank is $0 \neq 3 - 2$, and $\dim T_{P_0} X = 3$ by Proposition P3.7.14. Since $\kappa(P_0) = k$, part 2 of Theorem P3.7.24 confirms that $\mathcal{O}_{X, P_0}$ is not regular. The surface near $P_0$ is the cone $xy = z^n$ of Example P3.7.37 with $n = 3$, the $A_2$ singularity. Permuting $x_0, x_1, x_2$ leaves $F$ unchanged, so the same holds at $P_1$ and $P_2$.
+
+*Changing the field.* The computation uses only the polynomials $F$ and its derivatives, so for every extension $K/k$ the surface $X_K$ is smooth outside the same three points, as in part 4 of Theorem P3.7.24. If $k$ is perfect, part 3 shows that $X$ is regular outside $P_0, P_1, P_2$. Its local rings at these points are those of the normal cone $xy = z^3$, so $X$ is a normal surface with three singular points, the situation of part 4 of Proposition P3.7.32.
+
 ### Statement
 
 Throughout, $k$ is a field and $X$ is a scheme locally of finite type over $k$. For an affine open $V = \operatorname{Spec} A$ of $X$ with a presentation $A = k[x_1, \dots, x_n]/(f_1, \dots, f_r)$ and a point $x \in V$, the *Jacobian matrix at $x$* is the $r \times n$ matrix $J(x) = (\partial f_j/\partial x_i (x))$, where $\partial f_j/\partial x_i (x)$ is the image of the formal partial derivative in $\kappa(x)$. For the $A$-module $\Omega_{A/k}$ of Kähler differentials (Definition P1.12.2) write $\Omega_{A/k}(x) = \Omega_{A/k} \otimes_A \kappa(x)$.
@@ -91,10 +105,13 @@ evaluated at $(1, t)$, $(\partial F/\partial x_0)(1, t) = e f(t) - \sum_{i \geq 
 5. (B) Show that the affine curve $V(y^2 - x^p + t)$ of Example P3.7.29 is a regular integral scheme whose base change to $\bar k$ is integral and not normal. Compute its normalization over $\bar k$.
 6. (B) Let $X$ be smooth of dimension $d$ over $k$ and $Y$ smooth of dimension $e$. Show that $X \times_k Y$ is smooth of dimension $d + e$. For the pure dimension, use Lemma P3.7.23 and Theorem P3.7.6.
 7. (C) Let $\operatorname{char} k = 0$. Show that a general hypersurface of degree $e$ in $\mathbb{P}^n_k$ is smooth: the coefficient vectors of the singular hypersurfaces lie in a proper closed subset of $\mathbb{P}^N_k$, $N = \binom{n + e}{e} - 1$. Use the incidence correspondence $\{(F, x) : x \in V_+(\partial F/\partial x_i \text{ for all } i)\} \subseteq \mathbb{P}^N \times \mathbb{P}^n$, compute the dimension of its fibres over $\mathbb{P}^n$, and apply Theorem P3.7.6 and the properness of $\mathbb{P}^n$.
+8. (A) Let $\operatorname{char} k \neq 3$ and let $X$ be the cubic surface of the worked example. Show that $X \cap V_+(x_3)$ is the union of the three lines $V_+(x_i, x_3)$, $i = 0, 1, 2$, that the line $V_+(x_i, x_3)$ contains the two singular points $P_j$ with $j \neq i$, and that $X$ is smooth at every other point of these lines.
 
 ### Lean
 
-Mathlib defines smooth morphisms of schemes, `AlgebraicGeometry.Smooth`, by asking that the ring maps on affine opens be smooth in the sense of `Algebra.Smooth`, and `AlgebraicGeometry.SmoothOfRelativeDimension` by standard smooth presentations, `Algebra.IsStandardSmoothOfRelativeDimension`. It proves that the smooth locus `AlgebraicGeometry.Scheme.Hom.smoothLocus` is open and that it is dense for reduced schemes over a perfect field. The definition through the rank of the Jacobian, its equivalence with Mathlib's, and the comparison with regularity are not in Lean as stated. The handbook adds no `MinimalModel` node here.
+Mathlib defines smooth morphisms of schemes, `AlgebraicGeometry.Smooth`, by asking that the ring maps on affine opens be smooth in the sense of `Algebra.Smooth`, and `AlgebraicGeometry.SmoothOfRelativeDimension` by standard smooth presentations, `Algebra.IsStandardSmoothOfRelativeDimension`. It proves that the smooth locus `AlgebraicGeometry.Scheme.Hom.smoothLocus` is open and that it is dense for reduced schemes over a perfect field. The definition through the rank of the Jacobian, its equivalence with Mathlib's, and the comparison with regularity are not in Lean as stated.
+
+mmp-lean uses Mathlib's smoothness for its varieties. `MinimalModel.NormalVariety.IsSmooth` and `MinimalModel.NormalVariety.IsSmoothAt` (Statements/Basic.lean) ask that the structure morphism to $\operatorname{Spec} k$, or its restriction to an open neighbourhood of the point, be `AlgebraicGeometry.Smooth`. It proves `MinimalModel.isSmooth_affineSpace` and `MinimalModel.isSmooth_projectiveSpace` (Fidelity/ProjectiveSpace.lean), the second by covering $\mathbb{P}^n_k$ with charts isomorphic to $\mathbb{A}^n_k$, which is Example P3.7.16 read for smoothness. The same argument gives `MinimalModel.isSmooth_blowUpPlane` (Fidelity/BlowUpPlane.lean) for the surface $F_1$, and `MinimalModel.isSmooth_flopSpace` (Fidelity/FlopSpace.lean) for a smooth toric threefold that resolves the projective cone over a smooth quadric surface.
 
 ### Notes and history
 

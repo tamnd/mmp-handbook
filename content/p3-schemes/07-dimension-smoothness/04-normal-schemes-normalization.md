@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Normal schemes, finite morphisms and the normalization
 
+This section answers the question of which schemes have local rings good enough for the theory of divisors, and how to replace a variety by such a scheme without changing its function field. The good schemes are the normal ones, and the replacement is the normalization, a finite birational morphism built from integral closures.
+
+### A worked example
+
+Let $k$ be a field and $A = k[t^3, t^4, t^5] \subseteq k[t]$, the image of $k[x, y, z] \to k[t]$, $x \mapsto t^3$, $y \mapsto t^4$, $z \mapsto t^5$. So $X = \operatorname{Spec} A$ is the closed subscheme of $\mathbb{A}^3_k$ cut out by the kernel of this map, the image of the curve $t \mapsto (t^3, t^4, t^5)$. We compute its normalization.
+
+*The ring.* Every integer $m \geq 3$ is a sum of $3$, $4$ and $5$: write $m = 3q + r$ with $r \in \{0, 1, 2\}$; then $m = 3q$, $3(q - 1) + 4$ or $3(q - 1) + 5$. So $A$ contains every $t^m$ with $m \geq 3$, and $A = k \oplus t^3 k[t]$, the polynomials without the terms $t$ and $t^2$. It is a domain, as a subring of $k[t]$.
+
+*The integral closure.* Since $t = t^4/t^3$, the fraction field of $A$ is $k(t)$. The element $t$ is a root of the monic polynomial $T^3 - t^3$ with coefficients in $A$, so $k[t]$ is integral over $A$, and $k[t]$ is normal (Proposition P1.4.19). So $\widetilde{A} = k[t]$, and by Theorem P3.7.36 the normalization is
+$$\nu \colon \mathbb{A}^1_k \to X, \qquad t \mapsto (t^3, t^4, t^5).$$
+It is finite, as $k[t] = A + A t + A t^2$, and surjective by part 4 of Proposition P3.7.34.
+
+*The fibres.* For $x = t^3 \in A$, the localization $A_x$ contains $t = t^4/t^3$, so $A_x = k[t, t^{-1}] = k[t]_x$, and $\nu$ is an isomorphism over $D(x)$. On $X$, $x = 0$ forces $y^3 = x^4 = 0$ and $z^3 = x^5 = 0$, so $D(x) = X \setminus \{0\}$. The maximal ideal of the origin is $\mathfrak{m} = t^3 k[t]$, the elements of $A$ without constant term. The fibre over the origin is $\operatorname{Spec} k[t]/\mathfrak{m} k[t] = \operatorname{Spec} k[t]/(t^3)$, one point with a nonreduced structure. So $\nu$ is a bijection, and it is not an isomorphism, as $A \neq k[t]$.
+
+*The singular point.* Here $\mathfrak{m}^2 = t^6 k[t]$, so $\mathfrak{m}/\mathfrak{m}^2$ has the basis $t^3, t^4, t^5$, and $\dim T_0 X = 3 > 1 = \dim \mathcal{O}_{X, 0}$. So $X$ is singular at the origin and, by part 5 of Proposition P3.7.32, not normal there. Compared with the cusp of Example P3.7.39, which lies in the plane, this curve has a three dimensional tangent space, and the defect $k[t]/A$ has the basis $t, t^2$, of dimension $2$ instead of $1$.
+
+*The monoid.* The ring $A$ is the algebra $k[S]$ of the monoid $S = \{0, 3, 4, 5, 6, \dots\} \subseteq \mathbb{N}$, and $k[t]$ is the algebra of $\mathbb{N}$, the set of $m \in \mathbb{Z}$ with $t^m$ integral over $A$. In general the normalization of the algebra of a finitely generated submonoid of $\mathbb{Z}^n$ is the algebra of its saturation, and the affine toric variety of a cone is the spectrum of the algebra of a saturated monoid, which is why it is normal.
+
 ### Statement
 
 **Definition P3.7.31 (normal scheme).** A scheme $X$ is *normal* if every local ring $\mathcal{O}_{X, x}$ is a normal domain, that is, a domain that is integrally closed in its fraction field (Definition P1.4.18). For a locally Noetherian scheme, $X$ satisfies *Serre's condition $S_2$* if $\operatorname{depth} \mathcal{O}_{X, x} \geq \min(2, \dim \mathcal{O}_{X, x})$ for every $x$.
@@ -110,10 +128,13 @@ For the universal property, let $f \colon Y \to X$ be dominant with $Y$ normal a
 5. (B) Let $X$ be an integral scheme of finite type over $k$ and $L$ a finite extension of $K(X)$. Construct the normalization of $X$ in $L$, a finite morphism $\widetilde{X}^L \to X$ from a normal integral scheme with function field $L$, and state its universal property. Compute it for $X = \mathbb{A}^1_k = \operatorname{Spec} k[x]$ and $L = k(x)(\sqrt{x})$, with $\operatorname{char} k \neq 2$.
 6. (B) Let $X$ be a normal variety and $\nu \colon \widetilde{Y} \to Y$ the normalization of a variety $Y$. Show that a finite birational morphism $f \colon X \to Y$ is the normalization. Deduce Zariski's main theorem in the weak form: a finite birational morphism onto a normal variety is an isomorphism.
 7. (C) Let $X$ be a normal integral Noetherian scheme and $\mathcal{L}$ an invertible sheaf. Show that $\Gamma(X, \mathcal{L}) \to \Gamma(X \setminus Z, \mathcal{L})$ is an isomorphism for every closed $Z$ of codimension at least $2$. Deduce that the punctured cone $X \setminus \{0\}$, for $X = V(xy - z^2)$, has the same global functions as $X$, and that $X \setminus \{0\}$ is not affine.
+8. (B) Let $S \subseteq \mathbb{N}$ be a submonoid whose complement $G = \mathbb{N} \setminus S$ is finite, and let $A = k[t^s : s \in S] \subseteq k[t]$. Show that $k[t]$ is the integral closure of $A$ in its fraction field, that $\dim_k k[t]/A = |G|$, and that $\operatorname{Spec} k[t] \to \operatorname{Spec} A$ is a bijection. For $S = \{0, 3, 4, 5, \dots\}$ of the worked example, show that the conductor $\{f \in k[t] : f k[t] \subseteq A\}$ is $t^3 k[t]$.
 
 ### Lean
 
-Mathlib constructs the relative normalization of a quasi-compact and quasi-separated morphism $f \colon X \to Y$ in `Mathlib/AlgebraicGeometry/Normalization.lean`: `AlgebraicGeometry.Scheme.Hom.normalization` is glued from the spectra of the integral closures of $\mathcal{O}_Y(U)$ in $\mathcal{O}_X(f^{-1}(U))$, and `normalizationDesc` gives the factorization through integral morphisms. Normal schemes, the Hartogs property and Serre's criterion for schemes are not in Lean as stated. Finite morphisms are `AlgebraicGeometry.IsFinite`, and the instance that they are proper is in `Mathlib/AlgebraicGeometry/Morphisms/Proper.lean`. The handbook adds no `MinimalModel` node here.
+Mathlib constructs the relative normalization of a quasi-compact and quasi-separated morphism $f \colon X \to Y$ in `Mathlib/AlgebraicGeometry/Normalization.lean`: `AlgebraicGeometry.Scheme.Hom.normalization` is glued from the spectra of the integral closures of $\mathcal{O}_Y(U)$ in $\mathcal{O}_X(f^{-1}(U))$, and `normalizationDesc` gives the factorization through integral morphisms. Normal schemes, the Hartogs property and Serre's criterion for schemes are not in Lean as stated. Finite morphisms are `AlgebraicGeometry.IsFinite`, and the instance that they are proper is in `Mathlib/AlgebraicGeometry/Morphisms/Proper.lean`.
+
+mmp-lean defines normal schemes itself. `MinimalModel.IsNormalScheme` (Statements/Basic.lean) asks that every stalk satisfy Mathlib `IsIntegrallyClosed`, and `MinimalModel.NormalVariety` bundles an integral, separated, quasi-compact scheme of finite type over $k$ that is locally Noetherian and normal, the standing hypothesis of the minimal model program. Normality is proved chart by chart, as part 1 of Proposition P3.7.32 allows: `MinimalModel.isNormalScheme_affineSpace` (Fidelity/ProjectiveSpace.lean) uses Mathlib `isIntegrallyClosed_of_isLocalization`, and `MinimalModel.isNormalScheme_conifold` (Fidelity/FlopBase.lean) is the normality of the cone $V(xw - yz) \subseteq \mathbb{A}^4_k$ of Example P3.7.37, whose ring `MinimalModel.ConifoldRing` (Fidelity/Conifold.lean) is a monoid algebra. For toric varieties, `MinimalModel.Toric.IsRationalPolyhedral.isIntegrallyClosed` (Toric/DualMonoidAlgebra.lean) proves that the algebra of the monoid of a rational polyhedral cone is integrally closed, and `MinimalModel.Toric.isNormalScheme_affineToric` and `MinimalModel.Toric.Fan.isNormalScheme_toricVariety` (Toric/ToricVarietyNormal.lean) deduce that affine toric varieties and the toric varieties of fans are normal. The monoid of the worked example, like that of the cusp, is not saturated, so these statements do not apply to it.
 
 ### Notes and history
 
