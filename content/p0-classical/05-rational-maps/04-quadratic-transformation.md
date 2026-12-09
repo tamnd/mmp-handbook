@@ -12,6 +12,26 @@ reviewed_by: []
 ---
 ## The standard quadratic transformation
 
+This section asks what the simplest birational map of $\mathbb{P}^2$ that is not linear looks like. The answer is the quadratic transformation, and the theorem shows that it is a blow-up of three points followed by the contraction of three lines.
+
+### A worked example
+
+The quadratic transformation is $\sigma(x : y : z) = (yz : xz : xy)$, defined away from the three coordinate points $p_1 = (1 : 0 : 0)$, $p_2 = (0 : 1 : 0)$ and $p_3 = (0 : 0 : 1)$. Let $C = V(xy - z^2)$, a nonsingular conic. It passes through $p_1$ and $p_2$, and not through $p_3$, because $0 \cdot 0 - 1 \neq 0$. It has the parametrization $(s : t) \mapsto (s^2 : t^2 : st)$, which is the Veronese map of Section 4.4 with the coordinates in another order, with $p_1$ at $(1 : 0)$ and $p_2$ at $(0 : 1)$.
+
+Which points of $C$ lie on a coordinate line? If $x = 0$ or $y = 0$, then $z^2 = xy = 0$; if $z = 0$, then $xy = 0$. So $C$ meets the three lines only at $p_1$ and $p_2$, and every other point of $C$ has $xyz \neq 0$. At such a point, $xy = z^2$ gives
+
+$$ \sigma(x : y : z) = (yz : xz : z^2) = (y : x : z). $$
+
+On the parametrization, $\sigma(s^2 : t^2 : st) = (t^2 : s^2 : st)$: the map exchanges $s$ and $t$. So $\sigma$ maps $C \setminus \{p_1, p_2\}$ onto $C \setminus \{p_1, p_2\}$, now read in the target coordinates as the conic $V(ab - c^2)$. A conic through two of the base points goes to a conic through two of the base points.
+
+The count of Exercise 4 below gives the same degree. Substitute $\sigma$ into the equation:
+
+$$ (yz)(xz) - (xy)^2 = xy (z^2 - xy). $$
+
+The factor $x y$ records that $C$ passes once through $p_1$ and once through $p_2$, and the other factor has degree $2 \cdot 2 - 1 - 1 - 0 = 2$.
+
+The blow-up picture explains where the two points go. As a point of $C$ tends to $p_1$, that is $s = 1$ and $t \to 0$, its image $(t^2 : 1 : t)$ tends to $p'_2 = (0 : 1 : 0)$. The tangent line of $C$ at $p_1$ is $y = 0$: in the chart $x = 1$ the equation is $y = z^2$, with linear part $y$. This is the line $L_2$. So the strict transform $\widetilde{C}$ meets $E_1$ at the same point as $\widetilde{L}_2$, and Part 3 of the theorem says that $\pi'$ contracts $\widetilde{L}_2$ to $p'_2$. In the same way $\widetilde{C}$ meets $E_2$ where $\widetilde{L}_1$ does, and that point goes to $p'_1$.
+
 ### Statement
 
 Let $p_1 = (1 : 0 : 0)$, $p_2 = (0 : 1 : 0)$, $p_3 = (0 : 0 : 1)$ be the coordinate points of $\mathbb{P}^2$, and let $L_1 = \{x = 0\}$, $L_2 = \{y = 0\}$, $L_3 = \{z = 0\}$ be the coordinate lines. The line $L_i$ passes through the two points $p_j$ with $j \neq i$. Put $U = \mathbb{P}^2 \setminus \{p_1, p_2, p_3\}$ and $T = \mathbb{P}^2 \setminus (L_1 \cup L_2 \cup L_3) = \{xyz \neq 0\}$.
@@ -79,10 +99,15 @@ The formula $(yz : xz : xy)$ is the inversion $(1/x : 1/y : 1/z)$ multiplied by 
 3. (A) Show that $\sigma$ commutes with every permutation matrix and with every diagonal matrix $\operatorname{diag}(\lambda, \mu, \nu)$ up to replacing it by $\operatorname{diag}(\lambda^{-1}, \mu^{-1}, \nu^{-1})$.
 4. (B) Let $C = V(F) \subset \mathbb{P}^2$ be a curve of degree $d$ that contains no $L_i$, with multiplicity $m_i$ at $p_i$. Show that $F(yz, xz, xy) = x^{m_1} y^{m_2} z^{m_3} G$ with $G$ of degree $2d - m_1 - m_2 - m_3$, and that the closure of $\sigma(C \cap U)$ is $V(G)$ when this curve is irreducible.
 5. (B) Show that $\psi(x : y : z) = (xy : xz : z^2)$ is a Cremona transformation with inverse $(a : b : c) \mapsto (b^2 : ac : bc)$. Find the points where $\psi$ is not defined, and compare with $\sigma$.
+6. (A) Let $\operatorname{char} k \neq 2$. Show that $\sigma$ maps the conic $V(xy + xz - z^2)$ onto a dense subset of the conic $V(ab - bc - c^2)$. Which base points lie on each conic?
+7. (B) Let $\operatorname{char} k \neq 2$ and let $C = V(y^2 + z^2 - xy - xz)$. Show that $C$ is a nonsingular conic through $p_1$ and not through $p_2$ or $p_3$. Show that the closure of $\sigma(C \cap U)$ lies in the cubic $V(ab^2 + ac^2 - b^2 c - bc^2)$, and that this cubic has multiplicity $2$ at $p'_1$ and passes through $p'_2$ and $p'_3$.
+8. (C) Let $q_1, q_2, q_3, q_4 \in \mathbb{P}^2$ be four points, no three on a line. Show that there is a Cremona transformation that maps each conic through $q_1, \dots, q_4$, away from the base points, onto a dense subset of a line through one fixed point. Hint: move the four points to $p_1$, $p_2$, $p_3$, $(1 : 1 : 1)$ by Section 4.1, and use Example P0.5.33.
 
 ### Lean
 
-Not in Lean. Mathlib has projective spaces and rational maps of schemes, but no blow-up, so the factorization of Part 2 cannot be stated. The map node `MinimalModel.Castelnuovo` of tamnd/mmp-lean states the contractibility criterion for the program.
+Mathlib has projective spaces and rational maps of schemes, but no blow-up, so the factorization of Part 2 cannot be stated there. The map node `MinimalModel.Castelnuovo` of tamnd/mmp-lean (file `MinimalModel/Statements/LowDim.lean`) states the contractibility criterion for the program. Its hypotheses are $E^2 = -1$ and $K \cdot E = -1$, which together say that $E$ is a $(-1)$-curve by adjunction. Its conclusion is a morphism to a nonsingular projective surface that maps $E$ to a point, with fibre $E$ over that point, and that is an isomorphism elsewhere.
+
+The blow-up $\mathbb{F}_1$ of $\mathbb{P}^2$ at one point of Section 5.3 is the example. `MinimalModel.blowUpPlanePairModel_castelnuovo_hyp` (file `MinimalModel/Fidelity/BlowUpPlaneCanonical.lean`) shows that its exceptional curve satisfies the hypotheses of `MinimalModel.Castelnuovo`, and `MinimalModel.blowDown` (file `MinimalModel/Fidelity/BlowDown.lean`) is the contraction. The quadratic transformation itself is not in Lean.
 
 ### Notes and history
 

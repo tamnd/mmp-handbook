@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## The blow-up of a point in the plane
 
+This section asks how to replace a point of the plane by the set of directions through it, so that curves through the point with different tangent lines come apart. The answer is the blow-up, and the theorem computes the strict transform of a curve in two affine charts.
+
+### A worked example
+
+Take three curves through the origin of $\mathbb{A}^2$: the line $C_1 = V(y)$, the line $C_2 = V(y - x)$ and the parabola $C_3 = V(y - x^2)$. All three have multiplicity $1$ at $0$. The tangent line of $C_1$ and of $C_3$ is $y = 0$, and the tangent line of $C_2$ is $y = x$.
+
+Blow up the origin, and use the chart $U_1$ of Example P0.5.16 below, with coordinates $(x, t)$ and $\pi(x, t) = (x, xt)$. Substitute $y = xt$ in each equation and take out the largest power of $x$:
+
+$$ y \mapsto x \cdot t, \qquad y - x \mapsto x (t - 1), \qquad y - x^2 \mapsto x (t - x). $$
+
+The factor $x$ is the exceptional curve $E = \{x = 0\}$ in this chart. The other factors give the strict transforms: $\widetilde{C}_1 = \{t = 0\}$, $\widetilde{C}_2 = \{t = 1\}$ and $\widetilde{C}_3 = \{t = x\}$. They meet $E$ at $t = 0$, $t = 1$ and $t = 0$, which are the slopes of the tangent lines.
+
+In the other chart $U_2$, with $\pi(s, y) = (sy, y)$, the equations become $y$, $y(1 - s)$ and $y(1 - s^2 y)$. So $\widetilde{C}_1$ has no point in $U_2$, $\widetilde{C}_2 = \{s = 1\}$ there, and $\widetilde{C}_3 = \{s^2 y = 1\}$ does not meet $E = \{y = 0\}$. Nothing new happens in $U_2$.
+
+So $\widetilde{C}_2$ is now disjoint from $\widetilde{C}_1$ and from $\widetilde{C}_3$: the blow-up separates curves with different tangent lines. But $\widetilde{C}_1 = \{t = 0\}$ and $\widetilde{C}_3 = \{t = x\}$ still meet, at the point $(x, t) = (0, 0)$ of $E$. They meet better than before. In the plane, $k[x, y]/(y, y - x^2) \cong k[x]/(x^2)$ has dimension $2$: the line is tangent to the parabola. In the chart, $k[x, t]/(t, t - x) \cong k$ has dimension $1$: the two lines $t = 0$ and $t = x$ cross with different slopes. Blow up $U_1 \cong \mathbb{A}^2$ again at $(0, 0)$, in the chart $t = x t'$. Then $t \mapsto x t'$ and $t - x \mapsto x (t' - 1)$, and the new strict transforms $\{t' = 0\}$ and $\{t' = 1\}$ are disjoint. Two blow-ups separate the parabola from its tangent line.
+
 ### Statement
 
 **Definition P0.5.15.** Let $(x, y)$ be coordinates on $\mathbb{A}^2$ and $(u : v)$ homogeneous coordinates on $\mathbb{P}^1$. The *blow-up of $\mathbb{A}^2$ at the origin* is the closed subset
@@ -59,7 +75,7 @@ $$ \operatorname{Bl}_p \mathbb{P}^2 = \{ ((x : y : z), (u : v)) : xv = yu \} \su
 
 The first projection $\pi$ is an isomorphism over $\mathbb{P}^2 \setminus \{p\}$, and over the chart $\{z \neq 0\} \cong \mathbb{A}^2$ it is the blow-up of $\mathbb{A}^2$ at $0$. The second projection $q : \operatorname{Bl}_p \mathbb{P}^2 \to \mathbb{P}^1$ has as fibre over $(u : v)$ the strict transform of the line $\{vx = uy\}$ through $p$. Each fibre is isomorphic to $\mathbb{P}^1$ and meets $E = \pi^{-1}(p)$ in exactly one point.
 
-Lean: not in Lean.
+Lean: tamnd/mmp-lean `MinimalModel.blowUpPlane`, the blow-up of $\mathbb{P}^2$ at $(1 : 0 : 0)$, with the morphism `MinimalModel.blowDown` to $\mathbb{P}^2$ and the exceptional curve `MinimalModel.blowUpExceptional`. It is built as a Proj, not by the equation $xv = yu$.
 
 *Proof.* The equation is bihomogeneous, so it defines a closed subset of $\mathbb{P}^2 \times \mathbb{P}^1$, a projective variety by the Segre embedding (Chapter 4). On $z = 1$ the equation is the equation of $\operatorname{Bl}_0 \mathbb{A}^2$. On the open set $(x, y) \neq (0, 0)$, which is $\mathbb{P}^2 \setminus \{p\}$, the map $(x : y : z) \mapsto ((x : y : z), (x : y))$ is an inverse of $\pi$, as in Part 2 of the theorem. The fibre $q^{-1}(u : v)$ is $\{(x : y : z) : vx = uy\} \times \{(u : v)\}$, a line $L$ through $p$. Its points other than $(p, (u : v))$ form $\pi^{-1}(L \setminus \{p\})$, and the fibre is closed and irreducible, so it is the strict transform of $L$. It meets $E = \{p\} \times \mathbb{P}^1$ only in $(p, (u : v))$. $\square$
 
@@ -86,10 +102,15 @@ so $\widetilde{C} \cap U_1 = V(t^2 - 1 - x)$. It meets $E = \{x = 0\}$ in the tw
 3. (A) Show that the strict transform of a curve $C \subset \mathbb{A}^2$ through $0$ does not depend on the choice of linear coordinates up to the action of $\mathrm{GL}_2(k)$ on $\mathbb{P}^1$.
 4. (B) Define $\operatorname{Bl}_0 \mathbb{A}^n \subset \mathbb{A}^n \times \mathbb{P}^{n-1}$ by the equations $x_i u_j = x_j u_i$. Show that it is covered by $n$ open sets isomorphic to $\mathbb{A}^n$, and that $\pi^{-1}(0) \cong \mathbb{P}^{n-1}$.
 5. (B) In $\operatorname{Bl}_p \mathbb{P}^2$, let $\widetilde{M}$ be the preimage of a line $M$ that does not pass through $p$. Show that $\widetilde{M} \cap E = \emptyset$ and that $q$ restricts to an isomorphism $\widetilde{M} \to \mathbb{P}^1$.
+6. (A) Let $\operatorname{char} k \neq 2$ and let $C = V(x^2 + y^2 - 2x)$, a circle through $0$. Find its tangent line at $0$, compute $\widetilde{C}$ in the chart $U_2$, and find the point where it meets $E$.
+7. (B) Let $C = V(y^2 - x^5)$. Show that the strict transform after one blow-up is a cusp $V(t^2 - x^3)$ in $U_1$, and that a second blow-up at its singular point gives a nonsingular strict transform. Check in the other charts that no other point of $E$ lies on the strict transforms.
+8. (C) Show that every regular function on $\operatorname{Bl}_0 \mathbb{A}^2$ is $\pi^* g$ for a polynomial $g \in k[x, y]$. Hint: a regular function is a polynomial $g_1(x, t)$ on $U_1$ and a polynomial $g_2(s, y)$ on $U_2$, and $g_1(x, t) = g_2(1/t, xt)$ for $t \neq 0$. Deduce that $\operatorname{Bl}_0 \mathbb{A}^2$ is not an affine variety.
 
 ### Lean
 
-Not in Lean. Mathlib has no blow-up of a scheme along a closed subscheme, and no strict transform. A formal version could use the charts above, or the relative Proj of the Rees algebra $\bigoplus_n \mathfrak{m}^n$.
+Mathlib has no blow-up of a scheme along a closed subscheme, and no strict transform. A general version could use the charts above, or the relative Proj of the Rees algebra $\bigoplus_n \mathfrak{m}^n$.
+
+tamnd/mmp-lean builds one blow-up by hand: the blow-up $\mathbb{F}_1$ of $\mathbb{P}^2$ at the point $(1 : 0 : 0)$, the projective version of Proposition P0.5.22. The surface is `MinimalModel.blowUpPlane` (file `MinimalModel/Fidelity/BlowUpPlane.lean`). It is the Proj of a graded monoid algebra, and it is covered by four charts isomorphic to $\mathbb{A}^2$, as $\operatorname{Bl}_0 \mathbb{A}^2$ is covered by two in Part 1 of the theorem. The same file proves `MinimalModel.isProper_blowUpPlane`, `MinimalModel.isSmooth_blowUpPlane` and `MinimalModel.blowUpPlane_dim`. The morphism $\pi$ is `MinimalModel.blowDown` (file `MinimalModel/Fidelity/BlowDown.lean`), and `MinimalModel.isBirationalHom_blowDown` (file `MinimalModel/Fidelity/BlowDownContraction.lean`) says that it is an isomorphism over a chart of $\mathbb{P}^2$, as in Part 2. The exceptional curve is `MinimalModel.blowUpExceptional` (file `MinimalModel/Fidelity/BlowUpPlaneDivisors.lean`).
 
 ### Notes and history
 

@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Rational maps and birational equivalence
 
+This section asks when two varieties should count as the same in birational geometry. The answer is that they are birational when they have isomorphic dense open subsets, and the theorem says that this happens exactly when their function fields are isomorphic.
+
+### A worked example
+
+Let $Q = V(x_0 x_3 - x_1 x_2) \subset \mathbb{P}^3$ be the smooth quadric surface. With $x_0, x_1, x_2, x_3$ for $z_{00}, z_{01}, z_{10}, z_{11}$ it is the Segre image of $\mathbb{P}^1 \times \mathbb{P}^1$ (Section 4.4). Let $p = (1 : 0 : 0 : 0)$, a point of $Q$. Let $(a : b : c)$ be coordinates on $\mathbb{P}^2$. The projection from $p$ is
+
+$$ \varphi : Q \dashrightarrow \mathbb{P}^2, \quad (x_0 : x_1 : x_2 : x_3) \mapsto (x_1 : x_2 : x_3), $$
+
+a morphism on $Q \setminus \{p\}$. To invert it, solve the equation of $Q$ for $x_0$: on $c \neq 0$ the point over $(a : b : c)$ is $(ab/c : a : b : c)$. Multiply by $c$:
+
+$$ \psi : \mathbb{P}^2 \dashrightarrow Q, \quad (a : b : c) \mapsto (ab : ac : bc : c^2). $$
+
+The image lies on $Q$, because $ab \cdot c^2 - ac \cdot bc = 0$. Check the two composites. First $\varphi(\psi(a : b : c)) = (ac : bc : c^2) = (a : b : c)$ where $c \neq 0$. Second, $\psi(\varphi(x)) = (x_1 x_2 : x_1 x_3 : x_2 x_3 : x_3^2)$, and $x_1 x_2 = x_0 x_3$ on $Q$, so this is $x_3 \cdot (x_0 : x_1 : x_2 : x_3)$, which is the point $x$ where $x_3 \neq 0$. So $\varphi$ is birational with inverse $\psi$, and $Q$ is rational. In fact $\varphi$ is an isomorphism from $Q \cap \{x_3 \neq 0\}$ onto $\{c \neq 0\} \cong \mathbb{A}^2$: on $x_3 = 1$ the quadric is the graph $x_0 = x_1 x_2$.
+
+Now find the domains. The four quadrics of $\psi$ vanish together when $c = 0$ and $ab = 0$, that is, at $q_1 = (1 : 0 : 0)$ and $q_2 = (0 : 1 : 0)$. Near $q_1$ put $a = 1$, so $\psi(1 : b : c) = (b : c : bc : c^2)$. Along the line $c = \lambda b$ through $q_1$ this is $(b : \lambda b : \lambda b^2 : \lambda^2 b^2) = (1 : \lambda : \lambda b : \lambda^2 b)$, which tends to $(1 : \lambda : 0 : 0)$ at $b = 0$. The limit depends on $\lambda$, so, as in Example P0.5.9, no value of $\psi$ at $q_1$ makes it a morphism there. In the same way $\psi$ is not defined at $q_2$. So $\operatorname{dom}(\psi) = \mathbb{P}^2 \setminus \{q_1, q_2\}$. On the line $c = 0$ minus these two points, $\psi(a : b : 0) = (ab : 0 : 0 : 0) = p$: the map $\psi$ contracts the line through $q_1$ and $q_2$ to the point $p$.
+
+For $\varphi$, the tangent plane of $Q$ at $p$ is $x_3 = 0$, and $Q \cap \{x_3 = 0\} = \{x_1 x_2 = 0\}$ is the union of the two lines $L_1 = \{x_2 = x_3 = 0\}$ and $L_2 = \{x_1 = x_3 = 0\}$ through $p$. The map $\varphi$ sends $L_1 \setminus \{p\}$ to $q_1$ and $L_2 \setminus \{p\}$ to $q_2$. Near $p$ put $x_0 = 1$, so $x_3 = x_1 x_2$ on $Q$. The curve $(1 : s : \lambda s : \lambda s^2)$ lies on $Q$, and $\varphi$ sends it to $(s : \lambda s : \lambda s^2) = (1 : \lambda : \lambda s)$, which tends to $(1 : \lambda : 0)$ at $s = 0$. Again the limit depends on $\lambda$, so $\operatorname{dom}(\varphi) = Q \setminus \{p\}$. The picture: $\varphi$ replaces $p$ by the line $c = 0$ and contracts $L_1$ and $L_2$ to two points of it, and $\psi$ does the reverse. Section 5.3 makes "replace a point by a line" precise, and Section 5.4 finds the same pattern in the quadratic transformation.
+
 ### Statement
 
 **Definition P0.5.8.** Let $X$ and $Y$ be varieties. A *rational map* $\varphi : X \dashrightarrow Y$ is an equivalence class of pairs $(U, \varphi_U)$, where $U \subset X$ is a nonempty open set and $\varphi_U : U \to Y$ is a morphism. Two pairs $(U, \varphi_U)$ and $(V, \varphi_V)$ are equivalent when $\varphi_U$ and $\varphi_V$ agree on $U \cap V$. The *domain of definition* of $\varphi$ is the union of all the open sets $U$ of the pairs in the class. The map $\varphi$ is *dominant* if $\varphi_U(U)$ is dense in $Y$ for one (and so for every) pair.
@@ -59,10 +77,13 @@ A rational map is fixed by finitely many rational functions, its coordinates. So
 3. (B) Show that $\mathbb{P}^1 \times \mathbb{P}^1$ and $\mathbb{P}^2$ are birational. Show that they are not isomorphic, using the fact that two curves in $\mathbb{P}^2$ always meet (Chapter 7).
 4. (B) Let $X = V(x^2 + y^2 + z^2 - 1) \subset \mathbb{A}^3$, with $\operatorname{char} k \neq 2$. Show that the projection from $(0, 0, 1)$ to the plane $z = 0$ is birational, and write its inverse.
 5. (B) Show that a dominant rational map $\varphi : X \dashrightarrow Y$ with $\dim X = \dim Y$ makes $k(X)$ a finite extension of $\varphi^* k(Y)$. Use the transcendence degree of Chapter 6.
+6. (A) Show that $\varphi : \mathbb{A}^2 \to \mathbb{A}^2$, $(x, y) \mapsto (x, xy)$, is birational. Find its inverse and the domain of definition of the inverse, and show that $\varphi$ is not an isomorphism.
+7. (A) In the worked example, let $M = \{\alpha a + \beta b + \gamma c = 0\}$ be a line of $\mathbb{P}^2$. Show that $\psi$ maps $M \cap \operatorname{dom}(\psi)$ into the plane $\alpha x_1 + \beta x_2 + \gamma x_3 = 0$, and that this plane passes through $p$.
+8. (C) The rational map $\mathbb{P}^3 \dashrightarrow \mathbb{P}^3$, $(x_0 : x_1 : x_2 : x_3) \mapsto (1/x_0 : 1/x_1 : 1/x_2 : 1/x_3)$, is given by the four cubics $x_1 x_2 x_3$, $x_0 x_2 x_3$, $x_0 x_1 x_3$, $x_0 x_1 x_2$. Show that it is birational and its own inverse, and that its domain of definition is the complement of the six lines $\{x_i = x_j = 0\}$, $i < j$.
 
 ### Lean
 
-Mathlib has rational maps between schemes, `AlgebraicGeometry.Scheme.RationalMap`, with the domain of definition and the identification `AlgebraicGeometry.Scheme.RationalMap.equivFunctionField` with points over the function field. It has `AlgebraicGeometry.Scheme.Birational` for schemes with isomorphic dense open subschemes. The equivalence of categories of the theorem is not stated. The `MinimalModel` statements of tamnd/mmp-lean use birational morphisms of normal varieties, not rational maps, for the steps of the program.
+Mathlib has rational maps between schemes, `AlgebraicGeometry.Scheme.RationalMap`, with the domain of definition and the identification `AlgebraicGeometry.Scheme.RationalMap.equivFunctionField` with points over the function field. It has `AlgebraicGeometry.Scheme.Birational` for schemes with isomorphic dense open subschemes. The equivalence of categories of the theorem is not stated. The `MinimalModel` statements of tamnd/mmp-lean use birational morphisms of normal varieties, not rational maps, for the steps of the program. The predicate is `MinimalModel.IsBirationalHom` (file `MinimalModel/Statements/Basic.lean`): a morphism of schemes is birational when it is an isomorphism over a nonempty open subset of the target. This is the morphism case of Definition P0.5.11, with the open sets of the last part of the theorem.
 
 ### Notes and history
 
