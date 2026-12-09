@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## The diagonal and separated morphisms
 
+This section answers the question of when a scheme behaves like a Hausdorff space, so that a family of points has at most one limit. The answer is that the diagonal is a closed immersion, and over an affine base this can be checked chart by chart with Proposition P3.4.3.
+
+### A worked example
+
+Let $k$ be a field and let $\tilde X$ be the blow-up of the plane $\mathbb{A}^2_k = \operatorname{Spec} k[a, b]$ at the origin, as in the worked example of Section 2.1. It is glued from $X_1 = \operatorname{Spec} k[x, u]$ and $X_2 = \operatorname{Spec} k[y, v]$ along $D(u) \subseteq X_1$ and $D(v) \subseteq X_2$, by $y = xu$ and $v = u^{-1}$. We show that $\tilde X$ is separated over $k$ with part 3 of Proposition P3.4.3, applied to the cover $\{X_1, X_2\}$.
+
+For the pairs $(X_1, X_1)$ and $(X_2, X_2)$ the condition holds by Proposition P3.4.2: the multiplication $B \otimes_k B \to B$ is surjective. For the pair $(X_1, X_2)$, the intersection is
+$$X_1 \cap X_2 = D(u) = \operatorname{Spec} k[x, u, u^{-1}],$$
+which is affine. The map of Proposition P3.4.3 is
+$$k[x, u] \otimes_k k[y, v] \to k[x, u, u^{-1}], \qquad x \otimes 1 \mapsto x, \quad u \otimes 1 \mapsto u, \quad 1 \otimes y \mapsto xu, \quad 1 \otimes v \mapsto u^{-1}.$$
+Its image is a subring that contains $x$, $u$ and $u^{-1}$, so it is all of $k[x, u, u^{-1}]$. So $\tilde X$ is separated over $k$. The functions $u$ on $X_1$ and $v$ on $X_2$ together generate the functions on the overlap, because $v = u^{-1}$ there.
+
+Compare the same two charts glued along the same open sets by $y = x$ and $v = u$. The image of $k[x, u] \otimes_k k[y, v]$ is then only $k[x, u]$, which does not contain $u^{-1}$, so the scheme obtained is not separated. It is the plane with a doubled line of Example P3.4.16. The two gluings differ only in the identification of $v$: with $v = u^{-1}$ the coordinate $u$ runs over a projective line, and with $v = u$ it runs over a line with a doubled origin.
+
+In the toric language of Volume 3, the chart $X_1$ belongs to the cone $\sigma_1 = \operatorname{cone}(e_1 + e_2, e_2)$ and $X_2$ to $\sigma_2 = \operatorname{cone}(e_1, e_1 + e_2)$, and $X_1 \cap X_2$ is the chart of the ray $\sigma_1 \cap \sigma_2$ through $e_1 + e_2$. The surjectivity above is the statement that the characters of $\sigma_1 \cap \sigma_2$ are sums of characters of $\sigma_1$ and of $\sigma_2$, and the same argument proves that every toric variety is separated.
+
 ### Statement
 
 **Definition P3.4.1 (diagonal, separated, quasi-separated).** Let $f \colon X \to Y$ be a morphism of schemes. The *diagonal* of $f$ is the morphism $\Delta = \Delta_{X/Y} = (\mathrm{id}_X, \mathrm{id}_X) \colon X \to X \times_Y X$. The morphism $f$ is *separated* if $\Delta$ is a closed immersion, and *quasi-separated* if $\Delta$ is quasi-compact. A scheme $X$ is separated if $X \to \operatorname{Spec} \mathbb{Z}$ is separated, and an $S$-scheme is separated over $S$ if its structure morphism is.
@@ -23,7 +39,7 @@ Lean: Mathlib `CategoryTheory.Limits.pullback.diagonal`, `AlgebraicGeometry.IsSe
 1. If $X$ and $Y$ are affine, then $\Delta_{X/Y}$ is a closed immersion. So every morphism of affine schemes is separated.
 2. In general, $\Delta_{X/Y}$ is a closed immersion into an open subscheme of $X \times_Y X$. So $\Delta_{X/Y}$ is an immersion, and $f$ is separated if and only if $\Delta(X)$ is closed in $X \times_Y X$.
 
-Lean: Mathlib `AlgebraicGeometry.isSeparated_eq_diagonal_isClosedImmersion`, and the instance `IsSeparated (Spec.map f)` (proved in Mathlib).
+Lean: Mathlib `AlgebraicGeometry.IsSeparated.isSeparated_eq_diagonal_isClosedImmersion`, and the instance `IsSeparated (Spec.map f)` (proved in Mathlib).
 
 **Proposition P3.4.3 (separatedness with affine open sets).** Let $X$ be a scheme over a ring $A$.
 
@@ -74,10 +90,13 @@ Conversely, suppose the condition holds for all pairs from an affine open cover 
 5. (B) Show that every Noetherian scheme is quasi-separated, and that every affine scheme is quasi-separated over $\operatorname{Spec} \mathbb{Z}$.
 6. (B) Let $X$ be a separated scheme. Show that for any affine open sets $U, V \subseteq X$ the intersection $U \cap V$ is affine, by applying Proposition P3.4.3 over $A = \mathbb{Z}$.
 7. (C) Let $X$ be the plane with a doubled origin of Example P3.4.5. Show that the diagonal $\Delta(X)$ is not closed in $X \times_k X$, and describe its closure.
+8. (B) Let $n \in \mathbb{Z}$, and glue $X_1 = \operatorname{Spec} k[x, u]$ and $X_2 = \operatorname{Spec} k[y, v]$ along $D(u)$ and $D(v)$ by $y = x u^n$ and $v = u^{-1}$. Check that this is an isomorphism $D(u) \to D(v)$, and show that the glued scheme is separated over $k$. Show that the closed subscheme glued from $V(x)$ and $V(y)$ is isomorphic to $\mathbb{P}^1_k$. (For $n = 1$ this is the blow-up of the worked example, and for $n = 0$ it is $\mathbb{P}^1_k \times_k \mathbb{A}^1_k$.)
 
 ### Lean
 
-Mathlib defines `AlgebraicGeometry.IsSeparated` by the condition that `CategoryTheory.Limits.pullback.diagonal f` is a closed immersion, with the equation `AlgebraicGeometry.isSeparated_eq_diagonal_isClosedImmersion`. Morphisms of affine schemes are separated by an instance for `Spec.map`, and `AlgebraicGeometry.IsSeparated.hasAffineProperty` reduces separatedness to an affine base. The class `AlgebraicGeometry.QuasiSeparated` is the quasi-compactness of the diagonal. The handbook adds no `MinimalModel` node here.
+Mathlib defines `AlgebraicGeometry.IsSeparated` by the condition that `CategoryTheory.Limits.pullback.diagonal f` is a closed immersion, with the equation `AlgebraicGeometry.IsSeparated.isSeparated_eq_diagonal_isClosedImmersion`. Morphisms of affine schemes are separated by an instance for `Spec.map`, and `AlgebraicGeometry.IsSeparated.hasAffineProperty` reduces separatedness to an affine base. The class `AlgebraicGeometry.QuasiSeparated` is the quasi-compactness of the diagonal. Every structure in mmp-lean that stands for a variety asks for separatedness: the field `MinimalModel.NormalVariety.isSeparated` (Statements/Basic.lean) says that the structure morphism of a normal variety is separated.
+
+The worked example is a case of a theorem of mmp-lean, for the fan of the blow-up of the plane. The instances `MinimalModel.Toric.Fan.isSeparated_toricVarietyHom` and `MinimalModel.Toric.Fan.isSeparated_toricVariety` (Toric/ToricVarietySeparated.lean) prove that the toric variety of every fan is separated over $k$, with the closed immersion `MinimalModel.Toric.isClosedImmersion_interToProd` of the chart of $\sigma \cap \sigma'$ into the product of the charts of $\sigma$ and $\sigma'$. The surjectivity of the map of Proposition P3.4.3 for two cones is `MinimalModel.Toric.Fan.interTensorMap_surjective` (Toric/InterTensor.lean).
 
 ### Notes and history
 

@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Universally closed and proper morphisms
 
+This section answers the question of when a morphism behaves like a map of compact spaces, so that images of closed sets stay closed after every base change. The answer is the notion of a proper morphism, and its first consequence is Theorem P3.4.21: a proper connected reduced scheme over an algebraically closed field has only constant functions.
+
+### A worked example
+
+Let $k$ be a field and $\pi \colon \tilde X \to \mathbb{A}^2_k = \operatorname{Spec} k[a, b]$ the blow-up of the plane at the origin, glued from $X_1 = \operatorname{Spec} k[x, u]$ and $X_2 = \operatorname{Spec} k[y, v]$ as in Section 2.1. We show that $\pi$ is proper but not finite, and that $\tilde X$ is not proper over $k$.
+
+A closed subscheme of $\mathbb{P}^1_{\mathbb{A}^2_k}$. Let $[s : t]$ be homogeneous coordinates on $\mathbb{P}^1_{\mathbb{A}^2_k} = \mathbb{P}^1_k \times_k \mathbb{A}^2_k$, and let $Z = V(a t - b s)$. On the chart $s \neq 0$, with $u = t/s$, the subscheme $Z$ is
+$$\operatorname{Spec} k[a, b, u]/(b - au) \cong \operatorname{Spec} k[a, u],$$
+and on the chart $t \neq 0$, with $v = s/t$, it is
+$$\operatorname{Spec} k[a, b, v]/(a - bv) \cong \operatorname{Spec} k[b, v].$$
+With $x = a$ on the first chart and $y = b$ on the second, these are $X_1$ and $X_2$. On the overlap $v = u^{-1}$ and $b = au$, that is $y = xu$, which is the gluing of $\tilde X$. So $\tilde X \cong Z$, and under this isomorphism $\pi$ is the composite of the closed immersion $Z \to \mathbb{P}^1_{\mathbb{A}^2_k}$ and the projection $\mathbb{P}^1_{\mathbb{A}^2_k} \to \mathbb{A}^2_k$. Exercise 2 of Section 4.4 studies the same subscheme.
+
+The morphism $\pi$ is proper. The projection is proper by Theorem P3.4.28 of Section 4.4, the closed immersion is proper by part 2 of Proposition P3.4.19, and a composite of proper morphisms is proper by part 1. In the language of Section 4.4, $\pi$ is projective. It is not finite, since the fibre over the origin is $E \cong \mathbb{P}^1_k$, which is not a finite set of points.
+
+The exceptional curve is the only proper curve. Let $k$ be algebraically closed. The curve $E \cong \mathbb{P}^1_k$ is proper over $k$, connected and reduced, so by Corollary P3.4.22 its image under $\pi$ is a single point, as it must be. More generally, let $C \subseteq \tilde X$ be an integral closed subscheme of dimension $1$ that is proper over $k$. Then $\pi(C)$ is one closed point $c$ by Corollary P3.4.22, so $C$ lies in the fibre $\pi^{-1}(c)$. For $c \neq 0$ this fibre is one point, and for $c = 0$ it is $E$. So $C$ has the underlying set $E$.
+
+The surface $\tilde X$ is not proper over $k$. It is integral, so connected and reduced. If it were proper over $k$, Corollary P3.4.22 would make the image of $\pi \colon \tilde X \to \mathbb{A}^2_k$ a single point. But $\pi$ is surjective.
+
 ### Statement
 
 **Definition P3.4.18 (universally closed, proper).** A morphism $f \colon X \to Y$ is *closed* if the map of spaces sends closed sets to closed sets. It is *universally closed* if for every morphism $Y' \to Y$ the base change $X \times_Y Y' \to Y'$ is closed. It is *proper* if it is separated, of finite type and universally closed. A scheme $X$ over $S$ is proper over $S$ if its structure morphism is proper.
@@ -31,7 +49,7 @@ Lean: Mathlib `AlgebraicGeometry.IsProper.of_comp` (proved in Mathlib).
 
 **Theorem P3.4.21 (global functions on a proper scheme).** Let $k$ be an algebraically closed field and $X$ a nonempty, connected, reduced scheme that is proper over $k$. Then $\Gamma(X, \mathcal{O}_X) = k$.
 
-Lean: not in Lean as stated. Mathlib `AlgebraicGeometry.finite_appTop_of_universallyClosed` proves that for an integral scheme universally closed and locally of finite type over a field $K$, the ring of global functions is finite over $K$, and `AlgebraicGeometry.isField_of_universallyClosed` that it is a field.
+Lean: not in Lean as stated. Mathlib `AlgebraicGeometry.finite_appTop_of_universallyClosed` proves that for an integral scheme universally closed and locally of finite type over a field $K$, the ring of global functions is finite over $K$, and `AlgebraicGeometry.isField_of_universallyClosed` that it is a field. mmp-lean proves the case of a normal variety, `MinimalModel.NormalVariety.bijective_toΓ` (Surface/Sections.lean).
 
 **Corollary P3.4.22 (proper and affine).** Let $k$ be algebraically closed and $X$ a nonempty, connected, reduced scheme that is proper over $k$.
 
@@ -56,7 +74,7 @@ A morphism out of a proper scheme factors through its graph, which is closed by 
 
 **Example P3.4.26 (universally closed but not separated).** Let $X$ be the projective line with a doubled point: glue two copies $P_1, P_2$ of $\mathbb{P}^1_k$ along $\mathbb{P}^1_k \setminus \{0\}$ by the identity. Then $X$ is of finite type over $k$ and not separated, by the argument of Example P3.4.4. It is universally closed over $k$, once Section 4.4 shows that $\mathbb{P}^1_k$ is. For a base change $X_T = (P_1)_T \cup (P_2)_T$ over a $k$-scheme $T$ and a closed set $C \subseteq X_T$, the image of $C$ in $T$ is the union of the images of the closed sets $C \cap (P_i)_T \subseteq (P_i)_T$, and each of them is closed.
 
-**Example P3.4.27 (proper varieties have no nonconstant functions).** By Theorem P3.4.21, every global function on $\mathbb{P}^n_k$ is constant, for $k$ algebraically closed; this agrees with Proposition P3.2.11, which proves $\Gamma(\mathbb{P}^n_A, \mathcal{O}) = A$ for every ring $A$ by direct computation. The theorem needs reducedness: on $X = \operatorname{Spec} k[\varepsilon]/(\varepsilon^2)$, which is finite and so proper over $k$, the global functions form a ring of dimension $2$. It needs connectedness: on $\operatorname{Spec} k \sqcup \operatorname{Spec} k$ they form $k \times k$.
+**Example P3.4.27 (proper varieties have no nonconstant functions).** By Theorem P3.4.21, every global function on $\mathbb{P}^n_k$ is constant, for $k$ algebraically closed; this agrees with Theorem P3.2.11, which proves $\Gamma(\mathbb{P}^n_A, \mathcal{O}) = A$ for every ring $A$ by direct computation. The theorem needs reducedness: on $X = \operatorname{Spec} k[\varepsilon]/(\varepsilon^2)$, which is finite and so proper over $k$, the global functions form a ring of dimension $2$. It needs connectedness: on $\operatorname{Spec} k \sqcup \operatorname{Spec} k$ they form $k \times k$.
 
 ### Proof
 
@@ -89,10 +107,13 @@ Part 2. If $X = \operatorname{Spec} A$, then $A = \Gamma(X, \mathcal{O}_X) = k$.
 5. (B) Show that a proper open immersion $U \to X$ with $X$ connected and $U \neq \emptyset$ is an isomorphism.
 6. (B) Let $k$ be algebraically closed and $X$ a connected reduced scheme proper over $k$. Show that every morphism $X \to \mathbb{A}^n_k$ is constant, and that every morphism $\mathbb{P}^1_k \to \mathbb{A}^n_k \setminus \{0\}$ is constant.
 7. (C) Let $k$ be any field and $X$ an integral scheme proper over $k$. Show that $\Gamma(X, \mathcal{O}_X)$ is a field that is algebraic over $k$. (Follow the proof of Theorem P3.4.21: the image of $X$ in $\mathbb{P}^1_k$ is one closed point $V(h)$ with $h$ irreducible, and then $h(s) = 0$.) The finiteness over $k$ is proved in Mathlib as `AlgebraicGeometry.finite_appTop_of_universallyClosed`.
+8. (B) Let $k$ be algebraically closed, and let $\tilde X$ be the blow-up of the plane of the worked example. Show that every morphism $\mathbb{P}^1_k \to \tilde X$ over $k$ is constant or has image $E$. (First show that its composite with $\pi$ is constant, then use Proposition P3.4.20 and the irreducibility of the image.)
 
 ### Lean
 
-Mathlib defines `AlgebraicGeometry.UniversallyClosed` as `universally (topologically IsClosedMap)` (`AlgebraicGeometry.universallyClosed_eq`) and `AlgebraicGeometry.IsProper` as separated, universally closed and locally of finite type. The stability results are instances; finite morphisms are proper by an instance in `Mathlib/AlgebraicGeometry/Morphisms/Proper.lean`, and the cancellation is `AlgebraicGeometry.IsProper.of_comp`. The integral version of Theorem P3.4.21 over an arbitrary field is `AlgebraicGeometry.isField_of_universallyClosed` together with `AlgebraicGeometry.finite_appTop_of_universallyClosed`. The handbook adds no `MinimalModel` node here.
+Mathlib defines `AlgebraicGeometry.UniversallyClosed` as `universally (topologically IsClosedMap)` (`AlgebraicGeometry.universallyClosed_eq`) and `AlgebraicGeometry.IsProper` as separated, universally closed and locally of finite type. The stability results are instances; finite morphisms are proper by an instance in `Mathlib/AlgebraicGeometry/Morphisms/Proper.lean`, and the cancellation is `AlgebraicGeometry.IsProper.of_comp`. The integral version of Theorem P3.4.21 over an arbitrary field is `AlgebraicGeometry.isField_of_universallyClosed` together with `AlgebraicGeometry.finite_appTop_of_universallyClosed`. Its form with integrality, `AlgebraicGeometry.isIntegral_appTop_of_universallyClosed`, says that the global functions of a scheme universally closed over an affine scheme $\operatorname{Spec} A$ are integral over $A$.
+
+In mmp-lean, Theorem P3.4.21 is proved for normal varieties: `MinimalModel.NormalVariety.bijective_toΓ` and `MinimalModel.NormalVariety.bijective_toΓ_of_isProper` (Surface/Sections.lean) say that $k \to \Gamma(X, \mathcal{O}_X)$ is bijective for a normal variety $X$ universally closed, or proper, over an algebraically closed field $k$, with the integrality statement above. The varieties of mmp-lean are proper by named theorems: $\mathbb{P}^1_k$ by `MinimalModel.isProper_projectiveLine` (Fidelity/ProjectiveLine.lean), $\mathbb{P}^2_k$ by `MinimalModel.isProper_projectivePlane` (Fidelity/ProjectivePlane.lean), and the blow-up of $\mathbb{P}^2_k$ at a point by `MinimalModel.isProper_blowUpPlane` (Fidelity/BlowUpPlane.lean). The morphism `MinimalModel.blowDown` (Fidelity/BlowDown.lean) from the blow-up to $\mathbb{P}^2_k$ is proper by an instance in the same file; over the chart $\mathbb{A}^2_k$ of $\mathbb{P}^2_k$ it is the morphism $\pi$ of the worked example.
 
 ### Notes and history
 

@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Double complexes
 
+This section answers the question: given a grid of objects with horizontal and vertical differentials, how is the cohomology of the whole grid related to the cohomology of its rows and of its columns? It starts with the complex of two equations of Section 3.1, which is the total complex of a square, and computes its cohomology in both orders.
+
+### A worked example
+
+Let $A = k[x, y]$ with $k$ a field, and $f, g \in A$. Let $C$ be the double complex with $C^{0,0} = C^{1,0} = C^{0,1} = C^{1,1} = A$ and all other terms $0$, where $d_h: C^{0,q} \to C^{1,q}$ is multiplication by $f$ and $d_v: C^{p,0} \to C^{p,1}$ is multiplication by $(-1)^p g$. The squares anticommute, as Definition P2.4.13 below asks: on $C^{0,0}$, $d_h d_v (c) = f g c$ and $d_v d_h (c) = -g f c$. Writing an element of $\operatorname{Tot}(C)^1 = C^{1,0} \oplus C^{0,1}$ as $(u, v)$, the total complex is
+$$0 \to A \xrightarrow{c \mapsto (f c,\ g c)} A^2 \xrightarrow{(u, v) \mapsto -g u + f v} A \to 0.$$
+It is isomorphic to the complex $K(f, g)$ of Section 3.1: send $(u, v)$ to $(-v, u)$ in degree $1$ and multiply by $-1$ in degree $2$. Indeed $(f c, g c)$ goes to $(-g c, f c)$, and $(-v, u)$ goes to $-f v + g u = -(-g u + f v)$.
+
+Take $f = x$ and $g = x y$, the example of Section 3.1, and compute with Theorem P2.4.15 below in both orders.
+
+*Columns first.* Each column is $A \xrightarrow{\pm x y} A$, which is injective. So ${}^{I}E_1^{p,0} = 0$ and ${}^{I}E_1^{p,1} = A/(x y)$ for $p = 0, 1$, and $d_1$ is induced by $d_h$, multiplication by $x$ on $A/(x y)$. Its kernel consists of the classes of the $c$ with $x c = x y e$ for some $e$, that is $c = y e$. So the kernel is $(y)/(x y)$, which is isomorphic to $A/(x) = k[y]$ by $e \mapsto y e$, since $y e \in (x y)$ exactly when $e \in (x)$. Its cokernel is $A/(x, x y) = A/(x) = k[y]$. So ${}^{I}E_2^{0,1} \cong k[y]$, ${}^{I}E_2^{1,1} \cong k[y]$, and all other terms are $0$.
+
+*Rows first.* Each row is $A \xrightarrow{x} A$. So ${}^{II}E_1^{p,0} = 0$ and ${}^{II}E_1^{p,1} = A/(x)$ for $p = 0, 1$, and $d_1$ is induced by $d_v$, multiplication by $\pm x y$ on $A/(x)$, which is zero. So ${}^{II}E_2^{0,1} = {}^{II}E_2^{1,1} = A/(x) = k[y]$, and all other terms are $0$.
+
+In both spectral sequences only the columns $p = 0$ and $p = 1$ are nonzero, so $E_2 = E_\infty$, and each total degree has one nonzero term. Both give
+$$H^0(\operatorname{Tot} C) = 0, \qquad H^1(\operatorname{Tot} C) \cong k[y], \qquad H^2(\operatorname{Tot} C) \cong k[y],$$
+the answer of Section 3.1. The routes differ: in the row spectral sequence $d_1$ is zero, while in the column spectral sequence it is not, and its kernel and cokernel only happen to be isomorphic. The class $y \in {}^{I}E_2^{0,1}$ shows how a term of page $2$ becomes a class in the limit. The element $(0, y)$ is not a cycle of the total complex, since its differential is $x y \in C^{1,1}$. It is corrected by an element of the next column: $(1, y)$ has differential $-x y + x y = 0$. Its image in the column $0$ is $y$, and under the isomorphism with $K(x, x y)$ it is $(-y, 1)$, the generator of $H^1$ found in Section 3.1.
+
 ### Statement
 
 Throughout, $\mathcal{A}$ is an abelian category.
@@ -85,10 +103,11 @@ Filter $K^\bullet$ by $F^p K^n = K^n$ for $n \geq p$ and $F^p K^n = 0$ for $n < 
 5. (B) Let $k$ be a field and $K^\bullet$, $L^\bullet$ complexes of $k$-vector spaces, zero in negative degrees. Show that $H^n(\operatorname{Tot}(K^\bullet \otimes L^\bullet)) \cong \bigoplus_{p+q=n} H^p(K) \otimes H^q(L)$. (Hint: compute the column spectral sequence, then reduce to the case where $K$ has zero differential with the comparison proposition.)
 6. (B) Using the facts from Chapter 7 quoted in the example on Čech cohomology, show that $\check{H}^1(\mathcal{U}, \mathcal{F}) \to H^1(X, \mathcal{F})$ is a monomorphism for every cover, and that $\check{H}^p(\mathcal{U}, \mathcal{F}) \cong H^p(X, \mathcal{F})$ for all $p$ when $H^q(U_{i_0 \cdots i_p}, \mathcal{F}) = 0$ for all $q > 0$ and all finite intersections.
 7. (C) The first quadrant hypothesis matters. Let $k$ be a field and define $C^{-i,i} = C^{-i,i+1} = k$ for $i \geq 0$, and $C^{p,q} = 0$ otherwise. Let $d_v: C^{-i,i} \to C^{-i,i+1}$ and $d_h: C^{-i,i} \to C^{-i+1,i}$ be the identity of $k$ for $i \geq 1$, and $d_v$ the identity for $i = 0$. Show that all columns are exact. Show that the complex $\prod_{p+q=n} C^{p,q}$ has $H^0 \cong k$, and that the complex $\bigoplus_{p+q=n} C^{p,q}$ is exact. Which row is not exact?
+8. (B) In the worked example take $f = x^2$ and $g = x y$. Compute both spectral sequences, and show that $H^0 = 0$, $H^1 \cong k[y]$ and $H^2 = A/(x^2, x y)$. Check that $A/(x^2, x y)$ has the $k$-basis $1, x, y, y^2, \ldots$: the scheme $x^2 = x y = 0$ is the line $x = 0$ with an embedded point at the origin. (Hint: in the column spectral sequence the kernel of $x^2$ on $A/(x y)$ is $(y)/(x y)$, and in the row spectral sequence the kernel of $x y$ on $A/(x^2)$ is $(x)/(x^2)$.)
 
 ### Lean
 
-Mathlib models a double complex as `HomologicalComplex₂`, a complex of complexes, so its squares commute. The total complex `HomologicalComplex₂.total` exists for a general pair of complex shapes and inserts the signs given by a `TotalComplexShape`. The transpose is `HomologicalComplex₂.flip`, and `HomologicalComplex₂.totalFlipIso` identifies the total complex of the flip with the total complex of $K$. The two spectral sequences, the corollary on exact rows and the balance of $\operatorname{Ext}$ by a double complex are not yet in this form. The handbook adds no `MinimalModel` node here.
+Mathlib models a double complex as `HomologicalComplex₂`, a complex of complexes, so its squares commute. The total complex `HomologicalComplex₂.total` exists for a general pair of complex shapes and inserts the signs given by a `TotalComplexShape`. The transpose is `HomologicalComplex₂.flip`, and `HomologicalComplex₂.totalFlipIso` identifies the total complex of the flip with the total complex of $K$. The double complex of the worked example is the tensor product of the two complexes $A \xrightarrow{f} A$ and $A \xrightarrow{g} A$. Each is a complex with two nonzero terms, `HomologicalComplex.double`, and the total complex of the double complex obtained by applying a bifunctor such as the tensor product to two complexes is `HomologicalComplex.mapBifunctor`, with the sign conventions of `TotalComplexShape`. The two spectral sequences, the corollary on exact rows and the balance of $\operatorname{Ext}$ by a double complex are not yet in this form. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
