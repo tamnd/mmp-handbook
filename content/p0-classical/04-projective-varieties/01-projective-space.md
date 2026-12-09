@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Projective space and homogeneous coordinates
 
+A point of projective space is a line through the origin, and a projective transformation is an invertible matrix up to a scalar. This section first finds one projective transformation by hand, from four points of the plane. Then it gives the definitions, the standard charts and the theorem on frames that the example uses.
+
+### A worked example
+
+Let $\operatorname{char} k \neq 2$, and take four points of $\mathbb{P}^2$:
+$$p_0 = [0 : 1 : 1], \qquad p_1 = [1 : 0 : 1], \qquad p_2 = [1 : 1 : 0], \qquad p_3 = [1 : 1 : 1].$$
+We look for a projective transformation that sends $p_0, p_1, p_2$ to the coordinate points $[1 : 0 : 0]$, $[0 : 1 : 0]$, $[0 : 0 : 1]$ and $p_3$ to $[1 : 1 : 1]$.
+
+First check that no three of the points lie on a line. Three points lie on a line exactly when their vectors lie in a plane of $k^3$, that is, when the determinant of the three vectors is zero. The four determinants are
+$$\det(p_0, p_1, p_2) = 2, \qquad \det(p_0, p_1, p_3) = 1, \qquad \det(p_0, p_2, p_3) = -1, \qquad \det(p_1, p_2, p_3) = 1,$$
+and they are all nonzero because $\operatorname{char} k \neq 2$.
+
+Now go the other way. Let $M$ be the matrix with the columns $(0, 1, 1)$, $(1, 0, 1)$, $(1, 1, 0)$. It sends $e_i$ to the vector of $p_i$ for $i = 0, 1, 2$, and it sends $(1, 1, 1)$ to the sum of the columns, $(2, 2, 2)$. So $[v] \mapsto [Mv]$ sends the coordinate points to $p_0, p_1, p_2$ and $[1 : 1 : 1]$ to $p_3$. Its inverse is the map we want. Write $M = J - I$, where $J$ is the matrix with all entries $1$. Then $J^2 = 3J$, so $(J - 2I)(J - I) = J^2 - 3J + 2I = 2I$, and $M^{-1} = \frac12 (J - 2I)$. The scalar $\frac12$ does not change the map on $\mathbb{P}^2$, so the transformation is
+$$[x_0 : x_1 : x_2] \longmapsto [-x_0 + x_1 + x_2 \ : \ x_0 - x_1 + x_2 \ : \ x_0 + x_1 - x_2].$$
+Check it: $p_0 \mapsto [2 : 0 : 0] = [1 : 0 : 0]$, $p_1 \mapsto [0 : 2 : 0]$, $p_2 \mapsto [0 : 0 : 2]$ and $p_3 \mapsto [1 : 1 : 1]$. Proposition P0.4.9 below says that it is the only projective transformation that does this.
+
+Lines go to lines. The line through $p_0$ and $p_1$ is $V(x_0 + x_1 - x_2)$, since both points satisfy this equation, and its coefficient vector $(1, 1, -1)$ is the cross product of $(0, 1, 1)$ and $(1, 0, 1)$. Its image is the line through $[1 : 0 : 0]$ and $[0 : 1 : 0]$, which is $\{x_2 = 0\}$. This agrees with the formula, whose last entry is $x_0 + x_1 - x_2$. Frames such as this one fix the coordinates in later computations: the quadratic transformation of Chapter 5 is defined in terms of the three coordinate points.
+
 ### Statement
 
 **Definition P0.4.1 (projective space).** The projective space of dimension $n$ over $k$ is the set $\mathbb{P}^n$ of lines through $0$ in $k^{n+1}$. Equivalently, $\mathbb{P}^n = (k^{n+1} \setminus \{0\}) / k^\times$, where $\lambda \in k^\times$ acts by scalar multiplication. The class of a vector $(a_0, \dots, a_n) \neq 0$ is written $[a_0 : \dots : a_n]$, and the $a_i$ are homogeneous coordinates of the point. So $[a_0 : \dots : a_n] = [\lambda a_0 : \dots : \lambda a_n]$ for every $\lambda \neq 0$.
@@ -65,10 +83,13 @@ On $\mathbb{P}^1$ the frame proposition says that a projective transformation is
 3. (A) Show that two distinct linear subspaces of dimension $r$ and $s$ in $\mathbb{P}^n$ meet when $r + s \geq n$. Show that two skew lines exist in $\mathbb{P}^3$.
 4. (B) Let $k = \mathbb{F}_q$ be a finite field (here not algebraically closed). Count the points of $\mathbb{P}^n(\mathbb{F}_q)$, and check the answer against the decomposition $\mathbb{P}^n = \mathbb{A}^n \cup \mathbb{P}^{n-1}$.
 5. (B) Let $p_i = [1 : t_i]$ for distinct $t_1, \dots, t_4 \in k$. Show that the cross ratio of $p_1, \dots, p_4$ is $(t_4 - t_2)(t_3 - t_1) / ((t_4 - t_1)(t_3 - t_2))$. If the cross ratio is $t$, find the six values that it takes when the four points are permuted.
+6. (A) Show that the line through two distinct points $[a]$ and $[b]$ of $\mathbb{P}^2$ is $V(c_0 x_0 + c_1 x_1 + c_2 x_2)$ with $c = a \times b$, the cross product, and that two distinct lines with coefficient vectors $c$ and $c'$ meet in the point $[c \times c']$. Use this to check Exercise 2 and the line of the worked example.
+7. (B) Find the projective transformation of $\mathbb{P}^1$ that sends $0, 1, \infty$ to $1, \infty, 0$, in the coordinate $t$. Show that it is $t \mapsto 1/(1 - t)$, that it has order 3, and that, if $\operatorname{char} k \neq 3$, its fixed points are the two roots of $t^2 - t + 1$.
+8. (C) Let $k = \mathbb{F}_q$. Show that the group $\mathrm{PGL}_2(\mathbb{F}_q)$ has $q(q^2 - 1)$ elements, and that it acts on the ordered triples of distinct points of $\mathbb{P}^1(\mathbb{F}_q)$ so that each triple goes to each other triple by exactly one element. (Hint: the proof of Proposition P0.4.9 works over any field. Count the triples with Exercise 4.)
 
 ### Lean
 
-Mathlib has projective space as `Projectivization`, the type `ℙ K V` of lines in a vector space `V` over a division ring `K`, with points `Projectivization.mk`. It has no Zariski topology or variety structure on `ℙ K V`. The scheme version is `AlgebraicGeometry.Proj` of a graded ring, and $\mathbb{P}^n$ is the case of the polynomial ring with the grading by degree. The handbook uses these Mathlib names and adds no `MinimalModel` node here.
+Mathlib has projective space as `Projectivization`, the type `ℙ K V` of lines in a vector space `V` over a division ring `K`, with points `Projectivization.mk`. It has no Zariski topology or variety structure on `ℙ K V`. The scheme version is `AlgebraicGeometry.Proj` of a graded ring, and $\mathbb{P}^n$ is the case of the polynomial ring with the grading by degree. mmp-lean builds $\mathbb{P}^n$ in this way in `MinimalModel/Fidelity/ProjectiveSpace.lean`: `MinimalModel.projectiveSpace` is $\operatorname{Proj} k[X_0, \dots, X_n]$ as a normal variety over $k$, and `MinimalModel.projectiveSpace_dim` says that it has dimension $n$. The chart `MinimalModel.spaceChart` $i$ is an open immersion of $\mathbb{A}^n$ onto the open set $X_i \neq 0$, and `MinimalModel.iSup_opensRange_spaceChart` says that the $n + 1$ charts cover $\mathbb{P}^n$. This is Proposition P0.4.7 for the scheme. The cases $n = 1$ and $n = 2$ came first, as `MinimalModel.projectiveLine` and `MinimalModel.projectivePlane`. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

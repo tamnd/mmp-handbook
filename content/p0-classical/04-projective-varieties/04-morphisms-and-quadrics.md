@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Veronese and Segre embeddings, projections and quadrics
 
+Which maps between projective varieties are given by polynomials, and which quadrics are there up to a change of coordinates? This section first does the circle of Section 1.1 in full: a change of coordinates takes its closure to the standard conic, and the inverse of the Veronese map gives back the parametrization by lines through a point. Then it treats the Veronese and Segre embeddings, projections and the classification of quadrics.
+
+### A worked example
+
+Let $\operatorname{char} k \neq 2$, and let $\overline{C} = V(x_1^2 + x_2^2 - x_0^2) \subset \mathbb{P}^2$ be the closure of the circle $x^2 + y^2 = 1$, with $x = x_1/x_0$ and $y = x_2/x_0$. Write the equation as
+$$x_2^2 = x_0^2 - x_1^2 = (x_0 + x_1)(x_0 - x_1).$$
+Put $u = x_0 + x_1$, $v = x_2$, $w = x_0 - x_1$. These are three independent linear forms, because $\operatorname{char} k \neq 2$, so $[x_0 : x_1 : x_2] \mapsto [u : v : w]$ is a projective transformation. It takes $\overline{C}$ to the conic $uw - v^2 = 0$ of Example P0.4.35.
+
+That conic is the image of the Veronese map $[s : t] \mapsto [s^2 : st : t^2]$. So put $u = s^2$, $v = st$, $w = t^2$ and solve for the old coordinates: $x_0 = \frac12(u + w)$, $x_1 = \frac12(u - w)$, $x_2 = v$. After multiplication by $2$,
+$$\mathbb{P}^1 \to \overline{C}, \qquad [s : t] \mapsto [s^2 + t^2 \ : \ s^2 - t^2 \ : \ 2st].$$
+Check: $(s^2 - t^2)^2 + (2st)^2 = (s^2 + t^2)^2$. In the chart $s = 1$ and $x_0 \neq 0$ this is $x = (1 - t^2)/(1 + t^2)$, $y = 2t/(1 + t^2)$, the parametrization of Section 1.1.
+
+The inverse map is the projection of Example P0.4.35 in the new coordinates. It is $[s : t] = [u : v] = [x_0 + x_1 : x_2]$ where $(u, v) \neq (0, 0)$, and $[s : t] = [v : w] = [x_2 : x_0 - x_1]$ where $(v, w) \neq (0, 0)$. The two formulas agree where both are defined, because $v^2 = uw$ on the conic, and together they are defined at every point. In the chart $x_0 = 1$ the first formula gives $t/s = y/(1 + x)$: the slope of the line from $P = (-1, 0)$ to $(x, y)$. So the inverse is the projection from the point $P = [1 : -1 : 0]$ of the circle. At $P$ itself the first formula fails, and the second gives $[0 : 2] = [0 : 1]$, the point $t = \infty$.
+
+The two points at infinity of the circle come from the zeros of $s^2 + t^2$. For $[s : t] = [1 : \pm i]$, with $i^2 = -1$, the map gives $[0 : 2 : \pm 2i] = [0 : 1 : \pm i]$. These are the points where the line at infinity $x_0 = 0$ meets $\overline{C}$. In the coordinates $u, v, w$ the line at infinity is $u + w = 0$, a secant of the conic $uw = v^2$. In Section 3 the parabola came from the tangent line $u = 0$, and the hyperbola from the secant $v = 0$. So the circle and the hyperbola are both the conic minus the two points of a secant line, and Section 3.4 found an isomorphism between them by a direct computation.
+
 ### Statement
 
 **Definition P0.4.28 (morphism of projective algebraic sets).** Let $X \subseteq \mathbb{P}^n$ and $Y \subseteq \mathbb{P}^m$ be projective algebraic sets. A map $\varphi \colon X \to Y$ is a morphism if each point of $X$ has an open neighbourhood $U \subseteq X$ and homogeneous polynomials $F_0, \dots, F_m$ of one degree with no common zero on $U$, such that $\varphi(p) = [F_0(p) : \dots : F_m(p)]$ for $p \in U$. An isomorphism is a morphism with an inverse morphism. A closed embedding is a morphism that is an isomorphism onto a closed subset.
@@ -101,10 +117,12 @@ In characteristic 2 the theorem fails as stated. Over $k$ of characteristic 2 th
 4. (B) Show that a nondegenerate conic in $\mathbb{P}^2$ and a line not tangent to it meet in exactly two points, and that through five points of $\mathbb{P}^2$, no three on a line, there is exactly one conic.
 5. (B) Show that a nondegenerate quadric surface in $\mathbb{P}^3$ contains no lines other than those of the two families. (Hint: a line in $\Sigma$ is a line of rank 1 matrices; show that all its matrices share a row space or a column space.)
 6. (B) Let $X \subseteq \mathbb{P}^n$ be a projective algebraic set and $F$ homogeneous of degree $d \geq 1$. Show that $X \setminus V(F)$ is isomorphic to a closed subset of an affine chart of $\mathbb{P}^N$, using $v_d$. Deduce that $X \setminus V(F)$ is affine.
+7. (A) Let $\operatorname{char} k \neq 2$. Find the rank of the conic $x_0 x_1 + x_1 x_2 + x_2 x_0 = 0$ and of the quadric surface $x_0 x_3 - x_1 x_2 = 0$. Show that the conic passes through the three coordinate points of $\mathbb{P}^2$.
+8. (C) Show that through three pairwise disjoint lines $L_1, L_2, L_3$ in $\mathbb{P}^3$ there is exactly one quadric surface, and that it is nondegenerate. (Hint: choose coordinates with $L_1 = V(x_0, x_1)$, $L_2 = V(x_2, x_3)$ and $L_3 = V(x_0 - x_2, x_1 - x_3)$. A quadric through $L_1$ and $L_2$ has no monomial $x_0^2, x_0 x_1, x_1^2, x_2^2, x_2 x_3, x_3^2$. Restrict it to $L_3$.)
 
 ### Lean
 
-Mathlib has the diagonalization of quadratic forms: `QuadraticForm.equivalent_weightedSumSquares` over any field with 2 invertible, and `QuadraticForm.equivalent_weightedSumSquares_of_isAlgClosed` and `QuadraticForm.equivalent_of_isAlgClosed` for nondegenerate forms over an algebraically closed field. It has no Veronese or Segre embedding and no projection from a point in the classical form. The handbook uses these Mathlib names and adds no `MinimalModel` node here.
+Mathlib has the diagonalization of quadratic forms: `QuadraticForm.equivalent_weightedSumSquares` over any field with 2 invertible, and `QuadraticForm.equivalent_weightedSumSquares_of_isAlgClosed` and `QuadraticForm.equivalent_of_isAlgClosed` for nondegenerate forms over an algebraically closed field. It has no Veronese or Segre embedding and no projection from a point in the classical form. mmp-lean meets a quadric of rank 4 in `MinimalModel/Fidelity/FlopSpace.lean`. The projective cone $xy = zw$ in $\mathbb{P}^4$ is the cone over the nondegenerate quadric surface $\mathbb{P}^1 \times \mathbb{P}^1$ of Corollary P0.4.37, and `MinimalModel.flopSpace` is a smooth projective threefold that resolves its vertex by a curve $\mathbb{P}^1$, built as a toric variety with `MinimalModel.isProper_flopSpace` and `MinimalModel.flopSpace_dim`. mmp-lean builds it to construct a flop over this cone. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
