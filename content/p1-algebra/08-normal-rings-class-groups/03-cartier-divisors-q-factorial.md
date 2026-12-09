@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Cartier divisors, the Picard group and Q-factoriality
 
+This section asks which Weil divisors have a local equation near every point. These are the Cartier divisors, they correspond to line bundles, and a variety is $\mathbb{Q}$-factorial when a multiple of every Weil divisor is Cartier.
+
+### A worked example
+
+Take the smooth quadric surface $A = k[x, y, z]/(xy - z^2 + 1)$ of the worked example of Section 8.2, with $\operatorname{char} k \neq 2$, $\operatorname{Cl}(A) \cong \mathbb{Z}$, and the two lines $\mathfrak{p}_1 = (x, z - 1)$ and $\mathfrak{p}_2 = (x, z + 1)$. We show that the ideal $\mathfrak{p}_1$ has a local equation everywhere, and we find its inverse.
+
+Local equations. The three open sets $D(y)$, $D(z + 1)$ and $D(z - 1)$ cover $\operatorname{Spec} A$, since $(z + 1) - (z - 1) = 2$ is a unit. On $D(y)$ one has $x = (z - 1)(z + 1)/y$, so
+$$
+\mathfrak{p}_1 A_y = \bigl((z - 1) \tfrac{z + 1}{y}, \ z - 1\bigr) = (z - 1) A_y .
+$$
+On $D(z + 1)$ one has $z - 1 = xy/(z + 1)$, so $\mathfrak{p}_1 A_{z + 1} = x A_{z + 1}$. On $D(z - 1)$ the ideal contains the unit $z - 1$, so $\mathfrak{p}_1 A_{z - 1} = A_{z - 1}$, with local equation $1$. So the local equation of the line $\mathfrak{p}_1$ is $z - 1$, $x$ or $1$, depending on the chart.
+
+The inverse. Multiply the two lines:
+$$
+\mathfrak{p}_1 \mathfrak{p}_2 = (x^2, \ x(z + 1), \ x(z - 1), \ z^2 - 1) = x \cdot (x, \ z + 1, \ z - 1, \ y) = xA ,
+$$
+using $z^2 - 1 = xy$ and, once more, that $(z + 1) - (z - 1) = 2$ is a unit. So $\mathfrak{p}_1$ is invertible with inverse $x^{-1}\mathfrak{p}_2$, which matches $\operatorname{div}(x) = [\mathfrak{p}_1] + [\mathfrak{p}_2]$. Since $[\mathfrak{p}_1]$ generates $\operatorname{Cl}(A) \cong \mathbb{Z}$, the ideal $\mathfrak{p}_1$ is not principal, and the theorem below gives $\operatorname{Pic}(A) \cong \operatorname{Cl}(A) \cong \mathbb{Z}$: this smooth surface has nontrivial line bundles. On the quadric cone $xy = z^2$ the same product is $\mathfrak{p}^2 = x\mathfrak{m}$ (Exercise 4 of Section 8.1), not $xA$, and the line $\mathfrak{p}$ is not Cartier at the vertex (Example P1.8.22).
+
 ### Statement
 
 Throughout, $A$ is a Noetherian domain with fraction field $K$. A *fractional ideal* is a nonzero $A$-submodule $I \subseteq K$ with $dI \subseteq A$ for some nonzero $d \in A$, as in Section 7.3. For fractional ideals $I$ and $J$ put $(J : I) = \{x \in K : xI \subseteq J\}$.
@@ -92,9 +110,9 @@ So the vertex is not $\mathbb{Q}$-factorial, although $\mathfrak{p}$ is invertib
 
 ### Exercises
 
-1. (A) Show that the invertible fractional ideals form a group with identity $A$, inverse $I^{-1} = (A : I)$, and the principal fractional ideals as a subgroup.
+1. (A) On the surface $xy = z^2 - 1$ of the worked example, let $\mathfrak{q}_1 = (y, z - 1)$. Show that $\mathfrak{p}_1 \mathfrak{q}_1 = (z - 1)A$, and deduce that $\mathfrak{q}_1$ is invertible, with $[\mathfrak{q}_1] = -[\mathfrak{p}_1]$ in $\operatorname{Pic}(A)$.
 2. (A) Show that an invertible fractional ideal of a local domain is principal, so $\operatorname{Pic}$ of a local domain is $0$. Show that $\operatorname{Pic}(A) = 0$ for a Noetherian factorial domain $A$.
-3. (A) Let $A$ be a Dedekind domain. Show that every fractional ideal is invertible and that $\operatorname{Pic}(A) \to \operatorname{Cl}(A)$ is the isomorphism of the Dedekind example in Section 8.2.
+3. (B) Let $A = k[x, y, z, w]/(xw - yz)$, with $\mathfrak{p} = (x, y)$, $\mathfrak{p}' = (x, z)$ and $\mathfrak{m} = (x, y, z, w)$. Show that $(A : \mathfrak{p}) = x^{-1}\mathfrak{p}'$ and $\mathfrak{p}(A : \mathfrak{p}) = \mathfrak{m}$, so that $\mathfrak{p}$ is not invertible. (Hint: $\operatorname{div}(x) = [\mathfrak{p}] + [\mathfrak{p}']$ by Example P1.8.15, and $\mathfrak{p}\mathfrak{p}' = x\mathfrak{m}$ by Exercise 5 of Section 8.2.)
 4. (B) On the quadric cone, with $\mathfrak{p} = (x, z)$ and $\mathfrak{m} = (x, y, z)$, show that $(A : \mathfrak{p}) = x^{-1}\mathfrak{p}$ and $\mathfrak{p}(A : \mathfrak{p}) = \mathfrak{m}$. Deduce again that $\mathfrak{p}$ is not invertible. (Hint: $g \in (A : \mathfrak{p})$ if and only if $\operatorname{div}(g) \geq -[\mathfrak{p}]$, and Exercise 4 of Section 8.1 gives $\mathfrak{p}^2 = x\mathfrak{m}$.)
 5. (B) On $A = k[x, y, z, w]/(xw - yz)$ with $\mathfrak{p} = (x, y)$, show that $\mathfrak{p}A_z = xA_z$ and $\mathfrak{p}A_w = yA_w$. Deduce that $\mathfrak{p}_P$ is principal for every prime $P \neq \mathfrak{m}$, so that $[\mathfrak{p}]$ is Cartier on $\operatorname{Spec} A \setminus \{\mathfrak{m}\}$.
 6. (B) Let $n \geq 2$ and let $A = k[u^n, u^{n-1}v, \dots, v^n] \subseteq k[u, v]$, the cone over the rational normal curve of degree $n$. Show that $A$ is normal, that $x = u^n$ lies in exactly one prime $\mathfrak{p}$ of height one, that $v_\mathfrak{p}(x) = n$, and that $A_x = k[u^n, u^{-n}, v/u]$. Deduce that $\operatorname{Cl}(A) \cong \mathbb{Z}/n$ and that $A$ is $\mathbb{Q}$-factorial. (Hint: $v^n$ is a unit in $A_\mathfrak{p}$ and $u^{n-i}v^i = (u/v)^{n-i} v^n$.)
@@ -103,7 +121,9 @@ So the vertex is not $\mathbb{Q}$-factorial, although $\mathfrak{p}$ is invertib
 
 ### Lean
 
-Mathlib defines the Picard group of a commutative ring, `CommRing.Pic`, as the group of isomorphism classes of invertible modules, with `Module.Invertible` for the condition that $M^\vee \otimes M \to A$ is an isomorphism. It proves that invertible modules are finite and projective, and for a domain it identifies `ClassGroup`, the invertible fractional ideals modulo principal ones, with the Picard group by `ClassGroup.equivPic`. The Weil class group, Cartier divisors, the map $\operatorname{Pic} \to \operatorname{Cl}$ and $\mathbb{Q}$-factoriality are not in Mathlib. The handbook adds no `MinimalModel` node here.
+Mathlib defines the Picard group of a commutative ring, `CommRing.Pic`, as the group of isomorphism classes of invertible modules, with `Module.Invertible` for the condition that $M^\vee \otimes M \to A$ is an isomorphism. It proves that invertible modules are finite and projective, and for a domain it identifies `ClassGroup`, the invertible fractional ideals modulo principal ones, with the Picard group by `ClassGroup.equivPic`. The Weil class group, Cartier divisors, the map $\operatorname{Pic} \to \operatorname{Cl}$ and $\mathbb{Q}$-factoriality are not in Mathlib.
+
+mmp-lean states the definitions of this section for its normal varieties in `MinimalModel/Statements/Basic.lean`: `MinimalModel.IsCartier` (a Weil divisor that is the divisor of a rational function near every point), `MinimalModel.IsQCartier` (a positive multiple is Cartier) and `MinimalModel.IsQFactorial` (every Weil divisor has a positive multiple that is Cartier), the global form of $\mathbb{Q}$-factoriality at the end of the statements. `MinimalModel.IsPrincipal.isCartier` in `MinimalModel/Toric/QFactorial.lean` says that principal divisors are Cartier, and `MinimalModel.Toric.Fan.isQFactorial_of_isSimplicialFan` in the same file says that a toric variety with a simplicial fan is $\mathbb{Q}$-factorial, as the cones $xy = z^n$ are. The cone $xw = yz$ of Example P1.8.23 is the chart at the vertex of the projective cone `MinimalModel.flopBase` (`MinimalModel/Fidelity/FlopBase.lean`), and its small resolution is the smooth variety `MinimalModel.flopSpace` (`MinimalModel/Fidelity/FlopSpace.lean`).
 
 ### Notes and history
 
