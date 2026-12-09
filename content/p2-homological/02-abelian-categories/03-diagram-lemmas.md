@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## The five lemma and the snake lemma
 
+This section answers the question: how do kernels and cokernels change along a map of short exact sequences? It starts with a snake lemma whose connecting map is not zero: a map of modules over the plane restricted to a line through the origin.
+
+### A worked example
+
+Let $A = k[x, y]$ with $k$ a field, and let $u: A^2 \to A$ be $u(a, b) = x a + y b$. By the worked examples of Sections 2.1 and 2.2, $\ker u = A \cdot (-y, x) \cong A$ and $\operatorname{coker} u = A/(x, y) = k$. Restrict $u$ to the line $S = \{x = 0\}$: the restriction is $\bar u: (A/x)^2 \to A/x$, that is, $k[y]^2 \to k[y]$, $\bar u(a, b) = y b$. Its kernel is $k[y] \oplus 0$ and its cokernel is $k[y]/(y) = k$. The restriction of the kernel, $\ker u / x \ker u \cong A/x = k[y]$, maps to $\ker \bar u$ by $(-y c, x c) \mapsto (-y \bar c, 0)$, and its image is only $y k[y] \oplus 0$. Taking kernels does not commute with restriction to $S$. The snake lemma explains the difference.
+
+Multiplication by $x$ is injective on $A^2$ and on $A$, so $u$ is a map between the short exact sequences
+$$0 \to A^2 \xrightarrow{x} A^2 \to (A/x)^2 \to 0, \qquad 0 \to A \xrightarrow{x} A \to A/x \to 0,$$
+with components $u$, $u$ and $\bar u$. The snake lemma gives the exact sequence
+$$0 \to \ker u \xrightarrow{x} \ker u \to \ker \bar u \xrightarrow{\delta} \operatorname{coker} u \xrightarrow{x} \operatorname{coker} u \to \operatorname{coker} \bar u \to 0.$$
+Compute $\delta$ by the recipe of the proof below. Take $z = (1, 0) \in \ker \bar u$. Lift it to $(1, 0) \in A^2$ in the middle of the top row. Apply $u$: $u(1, 0) = x$. Write $x = x \cdot 1$ as the image of $1 \in A$ under the left map of the bottom row. So $\delta(z)$ is the class of $1$ in $\operatorname{coker} u = k$, which is not zero. In the same way $\delta(y^j, 0)$ is the class of $y^j$, which is $0$ for $j \geq 1$. So $\delta: k[y] \to k$ is evaluation at $y = 0$, with kernel $y k[y] \oplus 0$, which is the image of $\ker u$, as exactness requires. Multiplication by $x$ is zero on $k = A/(x, y)$, so the map $\operatorname{coker} u \to \operatorname{coker} u$ is $0$, and $\operatorname{coker} u \to \operatorname{coker} \bar u$ is the identity of $k$. Every term of the sequence is now known:
+$$0 \to A \xrightarrow{x} A \to k[y] \xrightarrow{\delta} k \xrightarrow{0} k \to k \to 0.$$
+The defect $\delta$ is concentrated at the origin, the one point of $S$ where $u$ fails to be onto. Chapter 3 identifies such defects with $\operatorname{Tor}$ groups.
+
 ### Statement
 
 Throughout, $\mathcal{A}$ is an abelian category. A diagram is *commutative* if any two composites of maps between the same two objects agree.
@@ -88,6 +102,8 @@ Suppose $f_2, f_4$ are onto and $f_5$ is injective, and let $y \in B_3$. Write $
 4. (B) Let $f: A \to B$ and $g: B \to C$ be maps in an abelian category. Show that there is an exact sequence $0 \to \ker f \to \ker g f \to \ker g \to \operatorname{coker} f \to \operatorname{coker} g f \to \operatorname{coker} g \to 0$.
 5. (B) Let $A$ be a local ring with maximal ideal $\mathfrak{m}$ and residue field $k$, and let $u: M \to N$ be a map of finitely generated modules with $N$ free. Show: if $u \otimes k$ is injective, then $u$ is injective and $\operatorname{coker} u$ is free. (Hint: extend the images of a minimal set of generators of $M$ to a basis of $N/\mathfrak{m}N$ and use Nakayama's lemma.) (This is the local criterion behind the freeness of the cokernel of a map of vector bundles of constant rank.)
 6. (C) Prove the snake lemma in an abelian category without the embedding theorem. Construct $\delta$ from the fibre product $B' \times_{C'} \ker c$ and the pushout $\operatorname{coker} a \sqcup_A B$, and prove exactness with the method of maps from a variable object.
+7. (A) In the worked example, replace the line $\{x = 0\}$ by the line $\{x = 1\}$, which misses the origin: use the sequences $0 \to M \xrightarrow{x - 1} M \to M/(x - 1)M \to 0$. Show that $\delta = 0$, that $\operatorname{coker} \bar u = 0$, and that $\ker \bar u \cong \ker u / (x - 1) \ker u \cong k[y]$. Check the answer directly: $\bar u: k[y]^2 \to k[y]$ is $(a, b) \mapsto a + y b$. (Hint: $x - 1$ acts as $-1$ on $k = A/(x, y)$.)
+8. (B) Let $0 \to M' \to M \to M'' \to 0$ be a short exact sequence of $A$-modules and let $f \in A$ be a nonzerodivisor on $M''$, that is, $M''[f] = \{m : f m = 0\}$ is $0$. Show that $0 \to M'/f M' \to M/f M \to M''/f M'' \to 0$ is exact. (Hint: apply the snake lemma to multiplication by $f$ on the sequence.) This is the statement that restriction to the divisor $\{f = 0\}$ keeps a short exact sequence exact when the quotient has no $f$-torsion.
 
 ### Lean
 
