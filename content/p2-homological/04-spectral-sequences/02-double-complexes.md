@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Double complexes
 
+This section answers the question: a double complex can be read column by column or row by row, so how are the two readings related to each other and to the cohomology of its total complex? It starts with the double complex of two equations in the plane, where the two readings restrict the first curve to the second and the second to the first, and both find the intersection of a parabola with its tangent line.
+
+### A worked example
+
+Let $A = k[x, y]$ with $k$ a field, and let $f, g \in A$. Put $C^{p,q} = A$ for $p, q \in \{0, 1\}$ and $C^{p,q} = 0$ otherwise. Let the horizontal maps $d_h: C^{0,q} \to C^{1,q}$ be multiplication by $f$, and the vertical maps $d_v: C^{p,0} \to C^{p,1}$ be multiplication by $(-1)^p g$. The square anticommutes: on $C^{0,0}$, $d_h d_v + d_v d_h$ sends $c$ to $f g c - g f c = 0$. So $C$ is a double complex in the sense of Definition P2.4.13 below. Its total complex, Definition P2.4.14 below, is
+$$0 \to A \xrightarrow{c \mapsto (f c,\ g c)} A^2 \xrightarrow{(u, v) \mapsto -g u + f v} A \to 0$$
+in degrees $0$, $1$ and $2$, with $A^2 = C^{1,0} \oplus C^{0,1}$. After a change of sign of the first coordinate this is the complex $K(g, f)$ of Section 3.1, so $H^2(\operatorname{Tot} C) = A/(f, g)$.
+
+Take $f = y$ and $g = y - x^2$: the line $y = 0$ and the parabola $y = x^2$, which is tangent to the line at the origin. Theorem P2.4.15 below gives two spectral sequences, both converging to $H^*(\operatorname{Tot} C)$.
+
+*Column by column.* Each column is $A \xrightarrow{\pm g} A$ in degrees $0$ and $1$. Since $A$ is a domain, $H_v^0 = 0$ and $H_v^1 = A/(g)$, and $A/(y - x^2) \cong k[x]$ by $y \mapsto x^2$. So ${}^{I}E_1^{0,1} = {}^{I}E_1^{1,1} = k[x]$, and all other terms of page $1$ are zero. The differential $d_1$ is induced by $d_h$, multiplication by $y$, which is multiplication by $x^2$ on $k[x]$. It is injective with cokernel $k[x]/(x^2)$. So page $2$ has the single nonzero term ${}^{I}E_2^{1,1} = k[x]/(x^2)$. This is restricting the equation of the line to the parabola.
+
+*Row by row.* Each row is $A \xrightarrow{f} A$ in degrees $0$ and $1$, with $H_h^0 = 0$ and $H_h^1 = A/(y) \cong k[x]$. So ${}^{II}E_1^{0,1} = {}^{II}E_1^{1,1} = k[x]$, and $d_1$ is induced by $d_v = \pm(y - x^2)$, which is $\mp x^2$ on $k[x]$. Again page $2$ has the single nonzero term ${}^{II}E_2^{1,1} = k[x]/(x^2)$. This is restricting the equation of the parabola to the line.
+
+In both spectral sequences only the row $q = 1$ of page $2$ is nonzero, and $d_r$ changes $q$ by $1 - r \neq 0$ for $r \geq 2$, so $E_2 = E_\infty$. Both give $H^0(\operatorname{Tot} C) = H^1(\operatorname{Tot} C) = 0$ and $H^2(\operatorname{Tot} C) \cong k[x]/(x^2)$, which agrees with $A/(y, y - x^2) = A/(y, x^2)$. Its dimension $2$ is the intersection multiplicity of the parabola and its tangent line at the origin. For the secant line $f = y - 1$, with $k$ of characteristic other than $2$, both readings give multiplication by $x^2 - 1$ on $k[x]$, up to sign, and $H^2 \cong k[x]/(x^2 - 1) \cong k \times k$: the two points $(\pm 1, 1)$.
+
 ### Statement
 
 Throughout, $\mathcal{A}$ is an abelian category.
@@ -85,10 +101,11 @@ Filter $K^\bullet$ by $F^p K^n = K^n$ for $n \geq p$ and $F^p K^n = 0$ for $n < 
 5. (B) Let $k$ be a field and $K^\bullet$, $L^\bullet$ complexes of $k$-vector spaces, zero in negative degrees. Show that $H^n(\operatorname{Tot}(K^\bullet \otimes L^\bullet)) \cong \bigoplus_{p+q=n} H^p(K) \otimes H^q(L)$. (Hint: compute the column spectral sequence, then reduce to the case where $K$ has zero differential with the comparison proposition.)
 6. (B) Using the facts from Chapter 7 quoted in the example on Čech cohomology, show that $\check{H}^1(\mathcal{U}, \mathcal{F}) \to H^1(X, \mathcal{F})$ is a monomorphism for every cover, and that $\check{H}^p(\mathcal{U}, \mathcal{F}) \cong H^p(X, \mathcal{F})$ for all $p$ when $H^q(U_{i_0 \cdots i_p}, \mathcal{F}) = 0$ for all $q > 0$ and all finite intersections.
 7. (C) The first quadrant hypothesis matters. Let $k$ be a field and define $C^{-i,i} = C^{-i,i+1} = k$ for $i \geq 0$, and $C^{p,q} = 0$ otherwise. Let $d_v: C^{-i,i} \to C^{-i,i+1}$ and $d_h: C^{-i,i} \to C^{-i+1,i}$ be the identity of $k$ for $i \geq 1$, and $d_v$ the identity for $i = 0$. Show that all columns are exact. Show that the complex $\prod_{p+q=n} C^{p,q}$ has $H^0 \cong k$, and that the complex $\bigoplus_{p+q=n} C^{p,q}$ is exact. Which row is not exact?
+8. (B) Redo the worked example with $f = x$ and $g = x y$, the equations of Section 3.1. Show that both spectral sequences degenerate on page $2$, that the column spectral sequence gives $H^1(\operatorname{Tot} C) \cong y k[y] \subseteq A/(x y)$ and $H^2(\operatorname{Tot} C) \cong k[y]$, and that the row spectral sequence gives $H^1 \cong H^2 \cong k[y]$. Check that multiplication by $y$ is an isomorphism of $A$-modules $k[y] = A/(x) \to y k[y]$, so that the two answers agree, and agree with Section 3.1. (Hint: on $A/(x y)$, with $k$-basis $1$, $x^i$ and $y^j$, multiplication by $x$ has kernel spanned by the $y^j$, $j \geq 1$.)
 
 ### Lean
 
-Mathlib models a double complex as `HomologicalComplex₂`, a complex of complexes, so its squares commute. The total complex `HomologicalComplex₂.total` exists for a general pair of complex shapes and inserts the signs given by a `TotalComplexShape`. The transpose is `HomologicalComplex₂.flip`, and `HomologicalComplex₂.totalFlipIso` identifies the total complex of the flip with the total complex of $K$. The two spectral sequences, the corollary on exact rows and the balance of $\operatorname{Ext}$ by a double complex are not yet in this form. The handbook adds no `MinimalModel` node here.
+Mathlib models a double complex as `HomologicalComplex₂`, a complex of complexes, so its squares commute. The total complex `HomologicalComplex₂.total` exists for a general pair of complex shapes and inserts the signs given by a `TotalComplexShape`. The transpose is `HomologicalComplex₂.flip`, and `HomologicalComplex₂.totalFlipIso` identifies the total complex of the flip with the total complex of $K$. In this convention the double complex of the worked example is a `HomologicalComplex₂` whose squares commute, with horizontal maps $f$ and vertical maps $g$, and `HomologicalComplex₂.total` puts in the sign $(-1)^p$. The two spectral sequences, the corollary on exact rows and the balance of $\operatorname{Ext}$ by a double complex are not yet in this form. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
