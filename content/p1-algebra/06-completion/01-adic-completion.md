@@ -12,6 +12,18 @@ reviewed_by: []
 ---
 ## Inverse limits, adic completion and the Krull intersection theorem
 
+How can a ring be studied near a closed subset, with all the derivatives in the normal directions but nothing further away? This section builds the completion of a module along an ideal as an inverse limit and proves Krull's intersection theorem, which says when a Noetherian ring and its finitely generated modules lose nothing on completion.
+
+### A worked example
+
+**The formal neighbourhood of a line.** Let $A = k[x, y]$ and $I = (y)$, the ideal of the $x$-axis $L$. Then $A/I^n = k[x][y]/(y^n)$ is the set of polynomials in $y$ of degree less than $n$ with coefficients in $k[x]$, and the maps of the inverse system cut off the top power of $y$. A compatible sequence is the same as a power series in $y$, so $\hat{A} = k[x][[y]]$, the ring of series $\sum_{j \geq 0} a_j(x) y^j$ with $a_j \in k[x]$. This is Proposition P1.6.7 below with $k[x]$ as the ring of coefficients. The coefficient $a_0$ is the restriction to $L$, and an element of $\hat{A}$ is a function on $L$ together with its whole Taylor expansion in the normal direction $y$.
+
+- The polynomial $1 - xy$ is a unit of $\hat{A}$, with inverse $\sum_{j \geq 0} x^j y^j$. Indeed $(1 - xy)(1 + xy + \dots + x^{n-1}y^{n-1}) = 1 - x^n y^n \equiv 1 \pmod{y^n}$ for every $n$. It is not a unit of $A$. The hyperbola $xy = 1$ does not meet $L$.
+- The polynomial $1 - x$ is not a unit of $\hat{A}$. The map $\hat{A} \to \hat{A}/y\hat{A} = k[x]$, $\sum_j a_j y^j \mapsto a_0$, is a ring homomorphism, and it sends $1 - x$ to $1 - x$, which is not a unit of $k[x]$. The line $x = 1$ meets $L$ at $(1, 0)$.
+- In general $\sum_j a_j y^j$ is a unit if and only if $a_0$ is a unit of $k[x]$, that is a nonzero constant (Exercise 1 with $k[x]$ as the ring of coefficients). For $g \in A$ the coefficient $a_0$ is $g(x, 0)$. If $k$ is algebraically closed, it is a nonzero constant if and only if it has no zero, so $g$ is a unit of $\hat{A}$ if and only if the curve $g = 0$ does not meet $L$.
+
+For every $h \in \hat{A}$ the element $1 - yh$ is a unit, with inverse $\sum_j y^j h^j$, so $y$ lies in every maximal ideal of $\hat{A}$. The maximal ideals of $\hat{A}$ are therefore the preimages of those of $\hat{A}/y\hat{A} = k[x]$, and for $k$ algebraically closed they are the ideals $(x - c, y)$, one for each point $(c, 0)$ of $L$. Compare the completion $k[[x, y]]$ at the origin, where $1 - x$ is a unit since its value at the origin is $1$: the completion at a point sees only the point, while the completion along $L$ sees all of $L$. The map $A \to \hat{A}$ is injective, as the Krull intersection theorem for the domain $A$ predicts: a polynomial is its own expansion in powers of $y$.
+
 ### Statement
 
 **Definition P1.6.1 (inverse system and inverse limit).** An *inverse system* of $A$-modules is a sequence of modules $M_1, M_2, \dots$ with linear maps $\theta_{n}: M_{n+1} \to M_n$. Its *inverse limit* is the submodule
@@ -96,7 +108,7 @@ The Krull intersection theorem says that, in the Noetherian case, the natural ma
 
 ### Lean
 
-Mathlib defines `AdicCompletion I M` as the submodule of compatible sequences in $\prod_n M/I^n M$, with the classes `IsHausdorff`, `IsPrecomplete` and `IsAdicComplete`. It proves the Krull intersection theorem in three forms, `Ideal.iInf_pow_smul_eq_bot_of_le_jacobson`, `Ideal.iInf_pow_eq_bot_of_isLocalRing` and `Ideal.iInf_pow_eq_bot_of_isDomain`, through the Artin-Rees lemma `Ideal.exists_pow_inf_eq_pow_smul` and stable filtrations `Ideal.Filtration.Stable`. The $p$-adic integers are `PadicInt`, defined as a subring of the $p$-adic numbers rather than as an inverse limit. The handbook adds no `MinimalModel` node here.
+Mathlib defines `AdicCompletion I M` as the submodule of compatible sequences in $\prod_n M/I^n M$, with the classes `IsHausdorff`, `IsPrecomplete` and `IsAdicComplete`. It proves the Krull intersection theorem in three forms, `Ideal.iInf_pow_smul_eq_bot_of_le_jacobson`, `Ideal.iInf_pow_eq_bot_of_isLocalRing` and `Ideal.iInf_pow_eq_bot_of_isDomain`, through the Artin-Rees lemma `Ideal.exists_pow_inf_eq_pow_smul` and stable filtrations `Ideal.Filtration.Stable`. The $p$-adic integers are `PadicInt`, defined as a subring of the $p$-adic numbers rather than as an inverse limit. For the worked example, `PowerSeries.isUnit_iff_constantCoeff` and `MvPowerSeries.isUnit_iff_constantCoeff` say that a power series is a unit exactly when its constant coefficient is a unit, which is Exercise 1. The analytic counterpart is in mmp-lean, in `MinimalModel/ForMathlib/ConvergentPowerSeries.lean`: the subalgebra `MvPowerSeries.convergentSubalgebra` of convergent power series and the ring `ConvergentPowerSeries`, the statement `MvPowerSeries.IsConvergent.inv` that the inverse of a convergent power series is convergent, and `ConvergentPowerSeries.isUnit_iff`, a convergent power series is a unit exactly when its constant coefficient is not zero. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

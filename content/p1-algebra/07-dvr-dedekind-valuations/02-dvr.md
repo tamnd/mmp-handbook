@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Discrete valuation rings and the order of vanishing
 
+When is the local ring of a curve at a point the ring of a valuation with values in $\mathbb{Z}$, so that every function has an order of zero or pole there? This section characterizes the discrete valuation rings among the Noetherian local domains of dimension one, shows that a normal domain is one at each prime of height one, and computes the order of vanishing as a length.
+
+### A worked example
+
+**The point at infinity of an elliptic curve.** Let $\operatorname{char} k \neq 2$, and let $E$ be the projective curve $Y^2 Z = X^3 - XZ^2$, the closure of $y^2 = x^3 - x$ with $x = X/Z$ and $y = Y/Z$. A point with $Z = 0$ has $X^3 = 0$, so the only point at infinity is $O = [0 : 1 : 0]$. Near $O$ use the chart $Y = 1$, with coordinates $u = X/Y = x/y$ and $w = Z/Y = 1/y$. Dividing the equation by $Y^3$ gives
+$$
+w = u^3 - u w^2 ,
+$$
+and the local ring of $E$ at $O$ is $B = k[u, w]_{(u, w)}/(w - u^3 + uw^2)$.
+
+- The equation has the linear term $w$, so $w = u^3 - uw^2 \in \mathfrak{m}^2$ and $\mathfrak{m}/\mathfrak{m}^2$ is spanned by $u$. By the theorem, $B$ is a DVR with uniformizer $u$.
+- From $w(1 + uw) = u^3$ and $1 + uw \in B^*$ one gets $v_O(w) = 3$. The proposition on the order as a length agrees: $B/wB = k[u]_{(u)}/(u^3)$ has length $3$.
+- So $v_O(y) = v_O(1/w) = -3$ and $v_O(x) = v_O(u/w) = 1 - 3 = -2$: $x$ has a double pole and $y$ a triple pole at $O$.
+
+Count the zeros and poles of $x$ on all of $E$. It is regular at every affine point, so its only pole is $O$, of order $2$. Its zeros are the affine points with $x = 0$, so $y^2 = 0$, and the only one is $(0, 0)$, where $v(x) = 2$ by Example P1.7.15 below. So $x$ has as many zeros as poles, two, and two is the degree $[k(E) : k(x)]$, since $k(E) = k(x)(y)$ with $y^2 = x^3 - x$ and $x^3 - x$ is not a square in $k(x)$. So the functions $1, x, y, x^2, xy, x^3, \dots$, which have poles only at $O$, have the pole orders $2a + 3b$ for $b \in \{0, 1\}$, that is $0, 2, 3, 4, 5, 6, \dots$: every integer except $1$ occurs.
+
 ### Statement
 
 **Definition P1.7.11 (discrete valuation ring).** A *discrete valuation ring*, or DVR, is the valuation ring of a discrete valuation $v: K^* \to \mathbb{Z}$ of a field $K$. An element $t$ with $v(t) = 1$ is a *uniformizer*.
@@ -47,7 +63,7 @@ Lean: Mathlib `IsDiscreteValuationRing.TFAE` and `tfae_of_isNoetherianRing_of_is
 
 **Corollary P1.7.13 (height one primes of a normal domain).** Let $A$ be a Noetherian normal domain and $\mathfrak{p}$ a prime of height $1$. Then $A_\mathfrak{p}$ is a DVR.
 
-Lean: not in Lean in this generality. For a Dedekind domain it is `IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain` (proved in Mathlib).
+Lean: `isDiscreteValuationRing_localization_of_height_eq_one`, in mmp-lean (`MinimalModel/ForMathlib/HeightOneDVR.lean`). For a Dedekind domain it is `IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain` (proved in Mathlib).
 
 *Proof.* The ring $A_\mathfrak{p}$ is a Noetherian local domain of dimension $\operatorname{ht} \mathfrak{p} = 1$ (Corollary P1.2.7), and it is normal by Proposition P1.4.20. Apply the theorem. $\square$
 
@@ -107,7 +123,7 @@ and $f_n(1, y') \neq 0$ is not divisible by $x$. So $\operatorname{ord}_E(f) = n
 
 ### Lean
 
-Mathlib defines `IsDiscreteValuationRing` as a local principal ideal domain that is not a field, and recovers the valuation as `IsDiscreteValuationRing.addVal`. The theorem of this section is `IsDiscreteValuationRing.TFAE`, together with `tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain`, which adds the condition of being a valuation ring and a Dedekind domain to the list. The criterion with $\mathfrak{m}/\mathfrak{m}^2$ is stated in terms of the cotangent space, as in `IsLocalRing.finrank_CotangentSpace_eq_one_iff`. The order of vanishing `Ring.ord` is defined for any ring as the length of $R/(x)$, with the extension `Ring.ordFrac` to the fraction field; Mathlib refers to this as Stacks tag 02MD. The handbook adds no `MinimalModel` node here.
+Mathlib defines `IsDiscreteValuationRing` as a local principal ideal domain that is not a field, and recovers the valuation as `IsDiscreteValuationRing.addVal`. The theorem of this section is `IsDiscreteValuationRing.TFAE`, together with `tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain`, which adds the condition of being a valuation ring and a Dedekind domain to the list. The criterion with $\mathfrak{m}/\mathfrak{m}^2$ is stated in terms of the cotangent space, as in `IsLocalRing.finrank_CotangentSpace_eq_one_iff`. The order of vanishing `Ring.ord` is defined for any ring as the length of $R/(x)$, with the extension `Ring.ordFrac` to the fraction field; Mathlib refers to this as Stacks tag 02MD. mmp-lean proves the corollary on height one primes in general, `isDiscreteValuationRing_localization_of_height_eq_one`, and in the same file `MinimalModel/ForMathlib/HeightOneDVR.lean` the statement `Ideal.finite_setOf_height_eq_one_of_mem`: a nonzerodivisor of a Noetherian ring lies in only finitely many primes of height one, so a function has finitely many zeros and poles along prime divisors. In `MinimalModel/ForMathlib/ValuationDVR.lean`, `IsDiscreteValuationRing.valuation_irreducible` says that the valuation of $R$ takes the value $e^{-1}$ at a uniformizer, and `IsDiscreteValuationRing.valuation_eq_ordFrac_inv` identifies a valuation that is at most one on a DVR $R$, less than one on its maximal ideal and takes the value $e^{-1}$, with the inverse of the order of vanishing `Ring.ordFrac` of $R$. `IsLocalRing.isDiscreteValuationRing_of_dvd_mul` (`MinimalModel/ForMathlib/HeightOneIntersection.lean`) is the step from (2) to (3) of the theorem: a Noetherian normal local domain with elements $b \neq 0$ and $c$ such that $b \nmid c$ but $b \mid zc$ for all $z \in \mathfrak{m}$ is a DVR. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
