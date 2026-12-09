@@ -12,6 +12,29 @@ reviewed_by: []
 ---
 ## The cubic surface as the blow-up of the plane at six points
 
+This section builds smooth cubic surfaces from the plane. Blow up six points of $\mathbb{P}^2$ and map the result to $\mathbb{P}^3$ by the cubics through the six points. The 27 lines then become curves of the plane that we can write down: the six points, the lines through two of them and the conics through five of them. The worked example does this for six explicit points.
+
+### A worked example
+
+Let $\operatorname{char} k = 0$, and take the six points
+$$p_1 = [1 : 0 : 0], \quad p_2 = [0 : 1 : 0], \quad p_3 = [0 : 0 : 1], \quad p_4 = [1 : 1 : 1], \quad p_5 = [1 : 2 : 3], \quad p_6 = [1 : 3 : 2]$$
+of Example P0.8.23. That Example shows that no three of them lie on a line and that the six do not lie on a conic.
+
+The cubics through the six points. A cubic form that vanishes at $p_1$, $p_2$ and $p_3$ has no term $X^3$, $Y^3$ or $Z^3$. So it is a combination of the seven monomials $X^2 Y$, $X^2 Z$, $X Y^2$, $Y^2 Z$, $X Z^2$, $Y Z^2$ and $XYZ$. Vanishing at $p_4$, $p_5$ and $p_6$ gives three more linear conditions, and a short computation shows that they are independent. So the cubics through the six points make a vector space of dimension $7 - 3 = 4$, as Theorem P0.8.29 says. A basis gives the map to $\mathbb{P}^3$.
+
+Some of these cubics split into lines and conics. Each of them gives a plane section of the cubic surface $S$ that is three lines.
+
+- The line $p_1 p_2$ is $Z = 0$, the line $p_3 p_4$ is $X = Y$, and the line $p_5 p_6$ is $Y + Z = 5X$. The cubic $Z (X - Y)(Y + Z - 5X)$ vanishes at the six points. Its plane section of $S$ is $F_{12} + F_{34} + F_{56}$.
+- The conic through $p_1, \dots, p_5$ is $YZ - 4XZ + 3XY = 0$, and the line $p_1 p_6$ is $2Y = 3Z$. The cubic $(2Y - 3Z)(YZ - 4XZ + 3XY)$ vanishes at the six points, and it vanishes to order 2 at $p_1$, where both factors vanish. Its plane section of $S$ is $E_1 + F_{16} + C_6$. In classes: $(\ell - E_1 - E_6) + (2\ell - E_1 - E_2 - E_3 - E_4 - E_5) + E_1 = 3\ell - \sum_i E_i = H$.
+
+The intersection numbers of Proposition P0.8.28 agree with the picture in the plane.
+
+- $F_{12} \cdot F_{34} = 1$. The lines $Z = 0$ and $X = Y$ meet at $[1 : 1 : 0]$, which is not one of the six points, so their strict transforms still meet there.
+- $F_{12} \cdot F_{13} = (\ell - E_1 - E_2) \cdot (\ell - E_1 - E_3) = 1 - 1 = 0$. The lines $Z = 0$ and $Y = 0$ meet only at $p_1$. They have different directions at $p_1$, so the blow-up of $p_1$ separates them.
+- $F_{16} \cdot C_6 = (\ell - E_1 - E_6) \cdot (2\ell - E_1 - \dots - E_5) = 2 - 1 = 1$. Put $Y = \frac32 Z$ in the equation of the conic: it becomes $\frac12 Z (X + 3Z) = 0$. So the line meets the conic at $p_1$ and at $[-6 : 3 : 2]$. The blow-up separates the two curves at $p_1$, and they still meet at $[-6 : 3 : 2]$.
+
+Theorem P0.8.30 shows that the 27 lines of $S$ are the six curves $E_i$, the strict transforms of the 15 lines $p_i p_j$, and the strict transforms of the 6 conics through five of the points.
+
 ### Statement
 
 **Definition P0.8.22.** Six points $p_1, \dots, p_6 \in \mathbb{P}^2$ are in *general position* if no three of them lie on a line and the six do not lie on one conic.
@@ -28,7 +51,7 @@ $$
 $$
 with the first projection $\pi : \mathrm{Bl}_p \mathbb{P}^2 \to \mathbb{P}^2$. The curve $E = \pi^{-1}(p) = \{p\} \times \mathbb{P}^1$ is the *exceptional curve*. For other points, move them to $p$ by a projective change of coordinates. The blow-up at finitely many points $p_1, \dots, p_r$ is the result of blowing up each point in turn; it has exceptional curves $E_1, \dots, E_r$. For a curve $D \subset \mathbb{P}^2$, the *strict transform* $\tilde D$ is the closure of $\pi^{-1}(D \setminus \{p_1, \dots, p_r\})$.
 
-Lean: not in Lean; Mathlib has `ReesAlgebra`, the algebra behind a blow-up, but no blow-up of a variety.
+Lean: not in Lean for several points. mmp-lean builds the blow-up of $\mathbb{P}^2$ at the one point $[1 : 0 : 0]$, the Hirzebruch surface $F_1$, as the normal variety `MinimalModel.blowUpPlane`, a Proj of a monoid algebra. It is smooth (`MinimalModel.isSmooth_blowUpPlane`) of dimension 2 (`MinimalModel.blowUpPlane_dim`). Mathlib has `reesAlgebra`, the algebra behind a blow-up, but no blow-up of a variety.
 
 **Example P0.8.26.** The map $\pi$ is an isomorphism over $\mathbb{P}^2 \setminus \{p\}$: for $(x, y) \neq (0, 0)$ the point $[u : v] = [x : y]$ is determined. So $\mathrm{Bl}_p \mathbb{P}^2$ is the closure of the graph of the projection $\mathbb{P}^2 \dashrightarrow \mathbb{P}^1$ from $p$ (Chapter 5), and the second projection makes it a family of lines over $\mathbb{P}^1$: the fibres are the strict transforms of the lines through $p$.
 
@@ -40,7 +63,7 @@ $$
 $$
 The canonical class is $K_X = -3\ell + \sum_i E_i$. A curve of degree $d$ with multiplicity $m_i$ at $p_i$ has strict transform of class $d\ell - \sum_i m_i E_i$. For distinct irreducible curves $C$ and $D$, $C \cdot D \ge 0$. For an irreducible curve $C \cong \mathbb{P}^1$, the adjunction formula gives $C^2 + K_X \cdot C = -2$.
 
-Lean: not in Lean.
+Lean: the case $r = 1$ only, in characteristic 0. On `MinimalModel.blowUpPlane`, `MinimalModel.dot_exceptional_exceptional` gives $E^2 = -1$, `MinimalModel.dot_blowUpPlaneCanonical_exceptional` gives $K \cdot E = -1$, and `MinimalModel.adjunctionNumber_blowUpPlane_exceptional` gives $E^2 + K \cdot E = -2$. There the canonical divisor is $-2E - 3F$, with $F$ the class $\ell - E$ of a fibre, which is $-3\ell + E$ as in the Proposition.
 
 *Proof.* These facts are Hartshorne, Section V.3, and P5 proves them with the intersection pairing on a smooth projective surface. This section uses them without proof. $\square$
 
@@ -74,13 +97,13 @@ Each of these classes contains at most one irreducible curve: two distinct irred
 
 **Definition P0.8.31.** A *$(-1)$-curve* on a smooth projective surface $X$ is a curve $E \subset X$ with $E \cong \mathbb{P}^1$ and $E^2 = -1$.
 
-Lean: not in Lean.
+Lean: not in Lean as a definition. The hypothesis of `MinimalModel.Castelnuovo` asks for a curve $E$ with $E^2 = -1$ and $K \cdot E = -1$. By adjunction, these two conditions give $E \cong \mathbb{P}^1$.
 
 **Theorem P0.8.32 (Castelnuovo contraction).** Let $X$ be a smooth projective surface over $k$ and let $E \subset X$ be a $(-1)$-curve. Then there are a smooth projective surface $Y$, a point $p \in Y$ and an isomorphism $X \cong \mathrm{Bl}_p Y$ that sends $E$ to the exceptional curve.
 
 Node: MMRP5RX4JJ · Lean: `MinimalModel.Castelnuovo`
 
-*Proof.* This is Hartshorne, Theorem V.5.7. The handbook proves it in P5, and the Lean statement is stated without a proof. $\square$
+*Proof.* This is Hartshorne, Theorem V.5.7. The handbook proves it in P5. The Lean statement has no proof yet. It asks for characteristic 0 (`[IsAlgClosed k] [CharZero k]`), and it gives the conclusion as a morphism $X \to Y$ that contracts $E$ to $p$ and no other curve. By Theorem P5.7.12 this form is equivalent to the form with the blow-up. The theorem `MinimalModel.blowUpPlanePairModel_castelnuovo_hyp` checks that the blow-up of $\mathbb{P}^2$ at one point and its curve $E$ satisfy the hypotheses. $\square$
 
 ### Proof in words
 
@@ -114,10 +137,13 @@ The cubics through the six points still give a morphism $X \to \mathbb{P}^3$ ont
 3. (B) Let $X$ be the blow-up of $\mathbb{P}^2$ at $r$ points in general position. Find all classes $C$ with $C^2 = -1$ and $-K_X \cdot C = 1$ for $r = 4$ and $r = 5$, and show that there are 10 and 16 of them.
 4. (B) Show that the 45 tritangent planes of $S$ are the 30 planes with lines $\{E_i, F_{ij}, C_j\}$, $i \neq j$, and the 15 planes with lines $\{F_{ij}, F_{kl}, F_{mn}\}$, where $\{i, j, k, l, m, n\} = \{1, \dots, 6\}$.
 5. (B) Contract the six curves $C_1, \dots, C_6$ with Castelnuovo's theorem. Show that the pull back $\ell'$ of a line from the new plane has class $5\ell - 2\sum_i E_i$. (Use $\ell' \cdot C_j = 0$, $\ell'^2 = 1$ and $K_X = -3\ell' + \sum_j C_j$.)
+6. (A) In the worked example, show that the line $p_2 p_6$ is $2X = Z$. Show that the cubic $(2X - Z)(YZ - 4XZ + 3XY)$ vanishes at the six points, and that its plane section of $S$ is $E_2 + F_{26} + C_6$.
+7. (B) Let $X$ be the blow-up of $\mathbb{P}^2$ at six points in general position. Show that the classes $D = a\ell - \sum_i b_i E_i$ with $D^2 = -2$ and $K_X \cdot D = 0$ are $E_i - E_j$ with $i \neq j$, $\pm(\ell - E_i - E_j - E_k)$ and $\pm(2\ell - \sum_i E_i)$, and that there are 72 of them. Which of them is the class of the curve $\tilde Q$ when the six points lie on a conic, as in the part Examples?
+8. (C) Let $p_1, \dots, p_6$ be six points of $\mathbb{P}^2$ with $p_1, p_2, p_3$ on a line $M$, no other three on a line, and the six not on a conic. Show that the strict transform $\tilde M$ has class $\ell - E_1 - E_2 - E_3$, with $\tilde M^2 = -2$ and $K_X \cdot \tilde M = 0$. Which of the 27 classes of Theorem P0.8.30 still contain an irreducible curve? Show that there are 21 of them, as for six points on a conic.
 
 ### Lean
 
-Not in Lean. Mathlib has `ReesAlgebra` but no blow-up of a variety and no intersection pairing on a surface. The handbook records Castelnuovo's theorem as the node MMRP5RX4JJ with the Lean name `MinimalModel.Castelnuovo`; the Lean statement is stated, not proved.
+mmp-lean has the blow-up of $\mathbb{P}^2$ at one point, `MinimalModel.blowUpPlane`, with its intersection numbers and its canonical divisor in characteristic 0: $E^2 = -1$ is `MinimalModel.dot_exceptional_exceptional` and $K \cdot E = -1$ is `MinimalModel.dot_blowUpPlaneCanonical_exceptional`. It does not have the blow-up at six points, the map to $\mathbb{P}^3$ or the 27 lines. Mathlib has `reesAlgebra` but no blow-up of a variety and no intersection pairing on a surface. The handbook records Castelnuovo's theorem as the node MMRP5RX4JJ with the Lean name `MinimalModel.Castelnuovo`. The Lean statement is stated and not proved.
 
 ### Notes and history
 

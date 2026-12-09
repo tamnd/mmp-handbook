@@ -12,11 +12,28 @@ reviewed_by: []
 ---
 ## Every cubic surface contains a line
 
+This section proves that every cubic surface contains a line. It starts with one smooth cubic surface where we can find lines by hand. Then it counts dimensions: the lines of $\mathbb{P}^3$ and the cubic surfaces through a given line.
+
+### A worked example
+
+Let $\operatorname{char} k \neq 3$, and put $f(s, t) = st(s - t)$. Let $S \subset \mathbb{P}^3$ be the cubic surface
+$$F = f(x_0, x_1) - f(x_2, x_3) = x_0 x_1 (x_0 - x_1) - x_2 x_3 (x_2 - x_3) = 0 .$$
+
+First, $S$ is smooth. The binary cubic $f$ has the three distinct roots $[1 : 0]$, $[0 : 1]$ and $[1 : 1]$. By Euler's formula $3f = s \, \partial f / \partial s + t \, \partial f / \partial t$, a common zero of the two partial derivatives of $f$ is a zero of $f$ where $f$ has a double root, so it is $(0, 0)$. The partial derivatives of $F$ are the partial derivatives of $f$ at $(x_0, x_1)$ and minus the partial derivatives of $f$ at $(x_2, x_3)$. If all four vanish, then $(x_0, x_1) = (0, 0)$ and $(x_2, x_3) = (0, 0)$, which is not a point of $\mathbb{P}^3$.
+
+Next, nine lines. Let $A = \{x_2 = x_3 = 0\}$ and $B = \{x_0 = x_1 = 0\}$. These two lines do not meet. On $A$ the equation of $S$ is $f(x_0, x_1) = 0$, so $S \cap A$ is the three points
+$$P_1 = [1 : 0 : 0 : 0], \qquad P_2 = [0 : 1 : 0 : 0], \qquad P_3 = [1 : 1 : 0 : 0] .$$
+In the same way $S \cap B$ is the three points $Q_1 = [0 : 0 : 1 : 0]$, $Q_2 = [0 : 0 : 0 : 1]$ and $Q_3 = [0 : 0 : 1 : 1]$. A point of the line $P_i Q_j$ is $s P_i + t Q_j$. The first two coordinates of this point are $s$ times those of $P_i$, and the last two are $t$ times those of $Q_j$. As $f$ is homogeneous of degree 3, $F(s P_i + t Q_j) = s^3 \cdot 0 - t^3 \cdot 0 = 0$. So the nine lines $P_i Q_j$ lie on $S$.
+
+There are more lines. On the line $\{x_2 = x_0, \ x_3 = x_1\}$ the equation is $f(x_0, x_1) - f(x_0, x_1) = 0$, so this line also lies on $S$. It meets neither $A$ nor $B$. In the chart of Example P0.8.5 it is the point $(a, b, c, d) = (1, 0, 0, 1)$. Exercise 8 shows that $S$ has exactly 27 lines.
+
+Last, the count behind the proof. Take the line $L = P_1 Q_1 = \{x_1 = x_3 = 0\}$. A cubic form vanishes on $L$ if and only if its coefficients of $x_0^3$, $x_0^2 x_2$, $x_0 x_2^2$ and $x_2^3$ are 0. The form $F$ has the four monomials $x_0^2 x_1$, $x_0 x_1^2$, $x_2^2 x_3$ and $x_2 x_3^2$, so it passes this test. The cubic forms that vanish on $L$ make a vector space of dimension $20 - 4 = 16$, as Lemma P0.8.6 says. Lines move in a family of dimension 4, so the pairs (line, cubic surface through it) have dimension $4 + 15 = 19$. This is the dimension of the space $\mathbb{P}^{19}$ of all cubic surfaces. Theorem P0.8.7 turns this equality of numbers into a proof.
+
 ### Statement
 
 **Definition P0.8.1.** A *cubic surface* is a nonzero cubic form $F \in k[x_0, x_1, x_2, x_3]$, up to a nonzero constant, with the set of points $S = V(F) \subset \mathbb{P}^3$. The cubic forms make a vector space of dimension $\binom{6}{3} = 20$, so the cubic surfaces are the points of $\mathbb{P}^{19}$. The surface is *smooth* if the four partial derivatives of $F$ have no common zero on $S$.
 
-Lean: not in Lean; Mathlib has `MvPolynomial.zeroLocus` for the set $V(F)$ and `Projectivization` for $\mathbb{P}^3$.
+Lean: not in Lean as a cubic surface. mmp-lean has $\mathbb{P}^n = \operatorname{Proj} k[X_0, \dots, X_n]$ as the normal variety `MinimalModel.projectiveSpace`, with `MinimalModel.projectiveSpace_dim`. Mathlib has `MvPolynomial.zeroLocus`, which gives the cone over $V(F)$ in $k^4$, and `Projectivization` for the set of points of $\mathbb{P}^3$.
 
 **Example P0.8.2.** The Fermat cubic $x_0^3 + x_1^3 + x_2^3 + x_3^3$ is smooth if $\operatorname{char} k \neq 3$: the partial derivatives $3x_i^2$ vanish together only at 0.
 
@@ -24,7 +41,7 @@ Lean: not in Lean; Mathlib has `MvPolynomial.zeroLocus` for the set $V(F)$ and `
 
 **Definition P0.8.4.** The *Grassmannian* $G(1, 3)$ is the set of lines in $\mathbb{P}^3$, that is, of 2-dimensional subspaces $W \subset k^4$. The Plücker map sends $W = \langle u, v \rangle$ to the point $[u \wedge v] \in \mathbb{P}(\wedge^2 k^4) = \mathbb{P}^5$. Its image is the quadric $p_{01} p_{23} - p_{02} p_{13} + p_{03} p_{12} = 0$, a smooth projective variety of dimension 4.
 
-Lean: Mathlib has `Module.Grassmannian` (the functor $G(k, M; A)$ of quotients of rank $k$), not the Plücker embedding.
+Lean: Mathlib has `Module.Grassmannian`, the set of submodules of a module whose quotient is locally free of a given rank. For the module $k^4$ and rank 2 these are the subspaces $W$ of the Definition. Mathlib does not have the Plücker embedding.
 
 **Example P0.8.5.** The lines that do not meet $\{x_0 = x_1 = 0\}$ are the row spaces of the matrices
 $$
@@ -65,10 +82,13 @@ A hypothesis that fails: degree 4. Quartic forms in four variables make a space 
 3. (A) Show that a plane meets a cubic surface in a plane cubic curve or is contained in it, and that a smooth cubic surface contains no plane.
 4. (B) Show that a general surface of degree $d \ge 4$ in $\mathbb{P}^3$ contains no line.
 5. (B) Let $\operatorname{char} k \neq 3$. Show that the cubic surface $x_0 x_1 x_2 = x_3^3$ is singular at three points, and that it contains the three lines $\{x_i = x_3 = 0\}$ for $i = 0, 1, 2$.
+6. (A) In the worked example, show that the plane spanned by $P_1$ and $B$ is $\{x_1 = 0\}$, and that it meets $S$ in the three lines $P_1 Q_1$, $P_1 Q_2$ and $P_1 Q_3$. So three lines of $S$ pass through $P_1$.
+7. (B) Let $\Sigma_d \subset G(1, 3) \times \mathbb{P}^{N}$, with $N = \binom{d + 3}{3} - 1$, be the pairs of a line and a surface of degree $d$ that contains it. Show that $\dim \Sigma_d - N = 3 - d$. Check the cases $d = 1$ and $d = 2$ against the lines in a plane and on a smooth quadric (Exercise 2).
+8. (C) Let $S$ be the surface of the worked example. Show that $S$ contains exactly 27 lines: the nine lines $P_i Q_j$, and 18 lines $\{(x_2, x_3) = M(x_0, x_1)\}$, where $M$ is an invertible $2 \times 2$ matrix with $f \circ M = f$. (Hint: follow the three cases of the proof in Section 8.2. A matrix $M$ with $f \circ M = f$ maps the three roots of $f$ to the three roots of $f$. There are 6 ways to permute three points of $\mathbb{P}^1$. For each of them there is a matrix $M$ with $f \circ M = f$, and the other ones are the matrices $cM$ with $c^3 = 1$.)
 
 ### Lean
 
-Not in Lean. Mathlib has `Module.Grassmannian` and `Projectivization`, and `MvPolynomial.zeroLocus` for the set of a form, but no incidence variety and no theorem on the dimension of fibres of a morphism of varieties.
+Not in Lean. mmp-lean has $\mathbb{P}^3$ as `MinimalModel.projectiveSpace`. Mathlib has `Module.Grassmannian`, `Projectivization`, and `MvPolynomial.zeroLocus` for the cone over the zero set of a form. Neither has the incidence variety or the theorem on the dimension of the fibres of a morphism of varieties.
 
 ### Notes and history
 

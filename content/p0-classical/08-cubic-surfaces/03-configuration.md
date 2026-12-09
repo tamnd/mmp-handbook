@@ -12,6 +12,30 @@ reviewed_by: []
 ---
 ## The configuration of the 27 lines
 
+This section shows that the 27 lines of every smooth cubic surface meet in the same pattern. The main tool is the family of planes through one line of the surface. The worked example runs this tool on the Fermat cubic, where Section 8.2 already gives all the lines, so we can compare the two answers.
+
+### A worked example
+
+Let $\operatorname{char} k \neq 2, 3$, let $S$ be the Fermat cubic $x^3 + y^3 + z^3 + w^3 = 0$, and let $L$ be the line $\{x + y = 0, \ z + w = 0\}$. In the notation of Section 8.2 this is $L_{-1, -1}$. The planes that contain $L$ are the planes $H_\lambda = \{x + y = \lambda (z + w)\}$ for $\lambda \in k$, and one more plane $H_\infty = \{z + w = 0\}$.
+
+Use the identity $x^3 + y^3 = (x + y)(x^2 - xy + y^2)$ and the same identity for $z$ and $w$. On $H_\lambda$ we can replace $x + y$ by $\lambda (z + w)$, so
+$$x^3 + y^3 + z^3 + w^3 = (z + w) \bigl( \lambda (x^2 - xy + y^2) + z^2 - zw + w^2 \bigr) .$$
+In the plane $H_\lambda$, the first factor is the line $L$. So the rest of $H_\lambda \cap S$ is the conic $Q_\lambda$ given by the second factor.
+
+When is $Q_\lambda$ a pair of lines? Use coordinates on the plane. Each point of $H_\lambda$ is $[s + \lambda u : -s : t + u : -t]$ for exactly one $[s : t : u]$, and $L$ is the line $u = 0$. Substitute: $x^2 - xy + y^2 = 3s^2 + 3\lambda su + \lambda^2 u^2$ and $z^2 - zw + w^2 = 3t^2 + 3tu + u^2$. So
+$$Q_\lambda = 3\lambda s^2 + 3t^2 + 3\lambda^2 su + 3tu + (\lambda^3 + 1) u^2 .$$
+The symmetric matrix of this conic and its determinant are
+$$\begin{pmatrix} 3\lambda & 0 & \frac32 \lambda^2 \\ 0 & 3 & \frac32 \\ \frac32 \lambda^2 & \frac32 & \lambda^3 + 1 \end{pmatrix}, \qquad \det = 9\lambda(\lambda^3 + 1) - \tfrac{27}{4} \lambda - \tfrac{27}{4} \lambda^4 = \tfrac94 \lambda (\lambda^3 + 1) .$$
+As $\operatorname{char} k \neq 2$, the conic is a pair of lines exactly when the determinant is 0, that is, for $\lambda = 0$ and for the three roots of $\lambda^3 = -1$. The plane $H_\infty$ gives one more case. On it $z^3 + w^3 = 0$, so the rest of $H_\infty \cap S$ is the conic $x^2 - xy + y^2 = (x + \omega y)(x + \omega^2 y)$, where $\omega$ is a primitive cube root of 1. If we write the planes through $L$ as $\mu (x + y) = \lambda (z + w)$ with $[\lambda : \mu] \in \mathbb{P}^1$, the same computation gives the determinant $\frac94 \lambda \mu (\lambda^3 + \mu^3)$. This is a binary form of degree 5, as in Proposition P0.8.17, and its five roots are distinct.
+
+The five planes and their lines are these:
+
+- $H_0 = \{x = -y\}$ contains $L_{-1, -\omega}$ and $L_{-1, -\omega^2}$;
+- $H_\infty = \{z = -w\}$ contains $L_{-\omega, -1}$ and $L_{-\omega^2, -1}$;
+- for each $\gamma$ with $\gamma^3 = -1$, $H_\gamma$ contains $L'_{\gamma, \gamma} = \{x = \gamma z, \ y = \gamma w\}$ and $L''_{\gamma, \gamma} = \{x = \gamma w, \ y = \gamma z\}$, since on both lines $x + y = \gamma (z + w)$.
+
+So ten lines meet $L$, in five pairs, and the two lines of each pair meet. This is what Proposition P0.8.17 and part 1 of Theorem P0.8.18 say for every smooth cubic surface. It also agrees with Proposition P0.8.12: four lines of the pairing of $L$, three lines $L'$ and three lines $L''$.
+
 ### Statement
 
 In this section $S \subset \mathbb{P}^3$ is a smooth cubic surface. For $P \in S$, $T_P S$ is the projective tangent plane of $S$ at $P$ (Chapter 6).
@@ -22,7 +46,7 @@ Lean: not in Lean.
 
 **Example P0.8.14.** On the Fermat cubic, the plane $x = \alpha y$ with $\alpha^3 = -1$ is a tritangent plane: Section 8.2 shows that it meets $S$ in the three lines $L_{\alpha, \beta}$, $\beta \in \mu$.
 
-**Example P0.8.15.** On the Fermat cubic, the plane $x + y + z + w = 0$ contains the lines $\{x = -y, z = -w\}$, $\{x = -z, y = -w\}$ and $\{x = -w, y = -z\}$. These three lines are not concurrent, and the plane is a tritangent plane.
+**Example P0.8.15.** On the Fermat cubic, the plane $x + y + z + w = 0$ contains the lines $\{x = -y, z = -w\}$, $\{x = -z, y = -w\}$ and $\{x = -w, y = -z\}$. If $\operatorname{char} k \neq 2$, these three lines do not pass through one point: the first two meet at $[1 : -1 : -1 : 1]$, which is not on the third. The plane is a tritangent plane. If $\operatorname{char} k = 2$, all three lines pass through $[1 : 1 : 1 : 1]$.
 
 **Lemma P0.8.16 (lines through a point).** Let $P \in S$ and let $L$ be a line with $P \in L \subset S$. Then $L \subset T_P S$. Hence at most three lines of $S$ pass through $P$, and if three lines pass through $P$, they lie in the plane $T_P S$.
 
@@ -79,11 +103,14 @@ A hypothesis that fails: a cone. Let $S = \{x_0^3 + x_1^3 + x_2^3 = 0\} \subset 
 2. (A) Show that every pair of lines of $S$ that meet lies in exactly one tritangent plane, and that every line lies in exactly 5 tritangent planes. Check $45 \cdot 3 = 27 \cdot 5$.
 3. (B) Let $L_1$ and $L_2$ be skew lines of $S$, and let $M_1, \dots, M_5$ be their common transversals. Show that the lines $M_i$ are pairwise skew. (If $M_1$ and $M_2$ meet, show that $L_1$ and $L_2$ lie in the plane of $M_1$ and $M_2$.)
 4. (B) Show that a point $P \in S$ lies on 0, 1, 2 or 3 lines of $S$, and that $P$ lies on 2 or 3 lines if and only if $T_P S$ is a tritangent plane.
-5. (B) (M) Use Macaulay2 or Sage. Take a random cubic form $F$ in four variables with coefficients in $\mathbb{F}_{101}$, and compute the Fano scheme of lines on $V(F)$ (in Macaulay2, the function `Fano`). Check that it has dimension 0 and degree 27. Then do the same for the Fermat cubic over $\mathbb{Q}$, and for the cubic $x_0 x_1 x_2 = x_3^3$, and explain the answers.
+5. (B) (M) Use Macaulay2 or Sage. Take a random cubic form $F$ in four variables with coefficients in $\mathbb{F}_{101}$, and compute the Fano scheme of lines on $V(F)$ (in Macaulay2, the function `Fano`; this is not a Lean name). Check that it has dimension 0 and degree 27. Then do the same for the Fermat cubic over $\mathbb{Q}$, and for the cubic $x_0 x_1 x_2 = x_3^3$, and explain the answers.
+6. (A) In the worked example, take $\gamma = -\omega$. Check that $L'_{-\omega, -\omega}$ and $L''_{-\omega, -\omega}$ lie in $H_{-\omega}$, and that they meet at the point $[-\omega : -\omega : 1 : 1]$, which is not on $L$.
+7. (B) Show that each line of $S$ is skew to exactly 16 other lines. Let $L_1$ and $L_2$ be skew lines of $S$. Show that exactly 10 lines of $S$ are skew to both.
+8. (C) Let $k = \mathbb{C}$ and let $L$ be a line of $S$. For $P \in S \setminus L$, let $\phi(P)$ be the plane spanned by $L$ and $P$, a point of the pencil $\mathbb{P}^1$ of planes through $L$. Show that $\phi$ extends to a morphism $S \to \mathbb{P}^1$ whose fibres are the conics $Q_H$. (At $P \in L$, use the plane $T_P S$.) Use the topological Euler characteristic: a smooth conic has $e = 2$ and a pair of lines that meet has $e = 3$. Show that $e(S) = 2 \cdot 2 + 5 = 9$, and compare with $e = 3 + 6$ for $\mathbb{P}^2$ blown up at six points.
 
 ### Lean
 
-Not in Lean. A formal proof would need the projective tangent plane of a hypersurface and the discriminant of a pencil of conics; Mathlib has neither for projective varieties.
+Not in Lean. A formal proof would need the projective tangent plane of a hypersurface and the discriminant of a pencil of conics; Mathlib has neither for projective varieties. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
