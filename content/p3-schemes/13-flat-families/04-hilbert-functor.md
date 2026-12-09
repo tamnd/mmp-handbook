@@ -12,6 +12,27 @@ reviewed_by: []
 ---
 ## The Hilbert functor and families of hypersurfaces
 
+Which scheme parametrizes the hypersurfaces of degree $d$ in $\mathbb{P}^n$, and in what sense is it a moduli space? This section shows that it is a projective space that represents the functor of families of hypersurfaces, and states Grothendieck's theorem for every Hilbert polynomial. The example writes the pencil of conics through four points as a family over $\mathbb{P}^1$ and as a morphism $\mathbb{P}^1 \to \mathbb{P}^5$.
+
+### A worked example
+
+Let $k$ be a field with $\operatorname{char} k \neq 2$, and let $n = d = 2$, so that $N = 5$. Consider the conics of $\mathbb{P}^2_k$, with coordinates $x, y, z$, through the four points $[1 : 0 : 0]$, $[0 : 1 : 0]$, $[0 : 0 : 1]$ and $[1 : 1 : 1]$. A conic through the first three has no term $x^2$, $y^2$ or $z^2$, so it is $axy + bxz + cyz$, and it passes through the fourth if and only if $a + b + c = 0$. So these conics are $sF_0 + uF_1$ with
+$$
+F_0 = x(y - z), \qquad F_1 = z(x - y), \qquad [s : u] \in \mathbb{P}^1(k).
+$$
+
+Now let the pencil be a family over $T = \mathbb{P}^1_k$, with $Z = V_+(sF_0 + uF_1) \subseteq \mathbb{P}^2_T$. On $D_+(s)$ the form $F_0 + (u/s) F_1$ has coefficient $1$ at $xy$, and on $D_+(u)$ the form $(s/u) F_0 + F_1$ has coefficient $-1$ at $yz$. Both have unit content, and on the overlap they differ by the unit $u/s$. So $Z \in \mathbf{H}_2(\mathbb{P}^1)$. In the proof of Theorem P3.13.37 the units $u/s$ glue $\mathcal{O}_T$ to $\mathcal{L} = \mathcal{O}_{\mathbb{P}^1}(1)$, and since $sF_0 + uF_1 = s\,xy + (u - s)\,xz - u\,yz$, the coefficients are the sections
+$$
+a_{xy} = s, \qquad a_{xz} = u - s, \qquad a_{yz} = -u, \qquad a_{x^2} = a_{y^2} = a_{z^2} = 0.
+$$
+So $\varphi_Z \colon \mathbb{P}^1 \to \mathbb{P}^5$ is linear, its image is a line, and $Z$ is the pullback of the universal conic along it. By part 3 of Proposition P3.13.35, $Z$ is flat over $\mathbb{P}^1$ with Hilbert polynomial $2m + 1$ in every fibre.
+
+Which members are singular? The conic $axy + bxz + cyz$ is $x^{\mathsf{T}} M x$ with $2M = \begin{pmatrix} 0 & a & b \\ a & 0 & c \\ b & c & 0 \end{pmatrix}$, and $\det(2M) = 2abc$. So the member is singular if and only if $s(u - s)u = 0$. This gives three members, each a pair of lines through the four points:
+$$
+[0 : 1] \colon z(x - y), \qquad [1 : 0] \colon x(y - z), \qquad [1 : 1] \colon F_0 + F_1 = y(x - z).
+$$
+The line $\varphi_Z(\mathbb{P}^1)$ meets the cubic hypersurface of singular conics of Exercise 4 in these three points, each counted once, since $s(u - s)u$ has three distinct roots.
+
 ### Statement
 
 By Theorem P3.13.16, the Hilbert polynomial is constant in a flat family over a connected base. Fixing the polynomial gives a moduli problem.
@@ -26,7 +47,7 @@ Write $S_A = A[x_0, \dots, x_n]$ for a ring $A$. A form $F \in (S_A)_d$ has *uni
 
 **Lemma P3.13.33 (McCoy).** Let $A$ be a ring and $F \in S_A$. If $F$ is a zero divisor in $S_A$, there is $c \neq 0$ in $A$ with $cF = 0$. In particular a form with unit content is a nonzerodivisor in $S_A$.
 
-Lean: not in Lean as stated.
+Lean: Mathlib `Polynomial.notMem_nonZeroDivisors_iff` is the case of one variable, the first step of the proof below (proved in Mathlib). The case of several variables is not in Lean as stated.
 
 **Lemma P3.13.34 (local freeness of a cokernel).** Let $(A, \mathfrak{m}, \kappa)$ be a local ring and $\varphi \colon A^a \to A^b$ a homomorphism with $\varphi \otimes \kappa$ injective. Then $\varphi$ is injective and $\operatorname{coker} \varphi$ is free of rank $b - a$.
 
@@ -117,10 +138,11 @@ since $(G)/I = (G)/GJ \cong (S/J)(-e)$, as $G$ is a nonzerodivisor. So $P_d(m) =
 4. (B) Let $k$ be a field of characteristic not $2$. Write a conic as $x^{\mathsf{T}} M x$ with $M$ symmetric. Show that the singular conics form the cubic hypersurface $V_+(\det M) \subseteq \mathbb{P}^5_k$, and that the double lines form the image of the Veronese map $\mathbb{P}^2 \to \mathbb{P}^5$, $\ell \mapsto \ell^2$, a surface.
 5. (B) Let $k$ be a field and $X \subseteq \mathbb{P}^n_k$ a closed subscheme with $P_X = m + 1$. Show that $X$ is a line. (Let $L$ be the union of the components of $X$ of dimension $1$, with the reduced structure. Show that $L$ is a line, using the leading coefficient $1$. Then $I_X \subseteq I_L$, the Hilbert polynomial of $I_L/I_X$ is $P_X - P_L = 0$, and $I_X$ is saturated, so $I_X = I_L$.)
 6. (B) Let $p = [0 : 0 : 1] \in \mathbb{P}^2_k$. Show that the closed subschemes of length $2$ supported at $p$ have ideals $(a x_0 + b x_1) + (x_0, x_1)^2$ in the local coordinates $x_0, x_1$ at $p$, with $[a : b] \in \mathbb{P}^1(k)$, so that they form a $\mathbb{P}^1$, the directions at $p$.
+7. (A) Let $n = 1$ and $d = 2$, so $N = 2$, and let $T = \mathbb{P}^1_k$ with coordinates $[s : u]$. Show that $Z = V_+(s x_0^2 + u x_1^2) \subseteq \mathbb{P}^1_T$ is a family of hypersurfaces of degree $2$, and that $\varphi_Z \colon T \to \mathbb{P}^2$ is $[s : u] \mapsto [s : 0 : u]$ in the coordinates $a_{x_0^2}, a_{x_0 x_1}, a_{x_1^2}$. For $\operatorname{char} k \neq 2$, show that the fibres over $[0 : 1]$ and $[1 : 0]$ are double points and that the fibres over the other $k$-points are reduced. For $\operatorname{char} k = 2$, show that every fibre over a $k$-point becomes a double point over an algebraic closure of $k$.
 
 ### Lean
 
-Nothing in this section is in Lean as stated. Mathlib's `Polynomial.hilbertPoly` (Section 13.2) is the algebraic part of the Hilbert polynomial, and the Hilbert functor, families of hypersurfaces and Hilbert schemes are not in Mathlib. mmp-lean uses the Hilbert scheme only through the black box of Theorem P3.13.39, whose Lean hypothesis is not yet named in the table of P0 Ch. 1. The handbook adds no `MinimalModel` node here.
+Apart from the case of one variable of Lemma P3.13.33, which is Mathlib `Polynomial.notMem_nonZeroDivisors_iff` (Mathlib/Algebra/Polynomial/AlgebraMap.lean), nothing in this section is in Lean as stated. Mathlib's `Polynomial.hilbertPoly` (Section 13.2) is the algebraic part of the Hilbert polynomial, and the Hilbert functor, families of hypersurfaces and Hilbert schemes are not in Mathlib. mmp-lean uses the Hilbert scheme only through the black box of Theorem P3.13.39, whose Lean hypothesis is not yet named in the table of P0 Ch. 1. The statement `MinimalModel.BAB` (S53, `MinimalModel/Statements/Boundedness.lean`) asks for a bounded family: finitely many projective morphisms of normal varieties whose fibres over closed points include every variety of the statement. A Hilbert scheme is the usual source of such families. `MinimalModel.babUnbounded` (`MinimalModel/Fidelity/BoundednessModels.lean`) checks that without the bound on the number of morphisms the statement holds for free, since each variety is the fibre of its own structure morphism. The names were checked at Mathlib 56a0058 and on mmp-lean at 2429d9e. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

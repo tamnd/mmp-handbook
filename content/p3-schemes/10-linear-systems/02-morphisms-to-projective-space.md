@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Morphisms to projective space
 
+How does a base point free linear system give a morphism to projective space, and when is that morphism a closed immersion? This section constructs the morphism, identifies smaller systems with projections, and proves the criterion by separation of points and of tangent vectors. The worked example tests the criterion on the squaring map of the plane.
+
+### A worked example
+
+Let $k$ be algebraically closed with $\operatorname{char} k \neq 2$, let $X = \mathbb{P}^2_k$ with coordinates $x, y, z$, and let $V = \langle x^2, y^2, z^2 \rangle \subseteq \Gamma(X, \mathcal{O}(2))$. The three squares have no common zero, so $V$ is base point free by part 1 of Proposition P3.10.2, and Theorem P3.10.9 below gives the morphism
+$$
+\varphi = \varphi_V \colon \mathbb{P}^2_k \to \mathbb{P}^2_k , \quad [x : y : z] \mapsto [x^2 : y^2 : z^2] ,
+$$
+with $\varphi^* \mathcal{O}(1) \cong \mathcal{O}(2)$. Write $u, v, w$ for the coordinates of the target.
+
+*Hyperplanes pull back to members of $|V|$.* The line $V_+(u - v)$ pulls back to $V_+(x^2 - y^2) = V_+(x - y) + V_+(x + y)$, a pair of lines, and $V_+(u)$ pulls back to the double line $2 V_+(x)$.
+
+*Points are not separated.* Let $[a : b : c]$ with $abc \neq 0$, and choose square roots $\alpha, \beta, \gamma$ of $a, b, c$. The preimage of $[a : b : c]$ is the set of the four points $[\pm \alpha : \pm \beta : \gamma]$, which are distinct because $\alpha \beta \neq 0$ and $-1 \neq 1$. For example $[1 : 1 : 1]$ and $[1 : -1 : 1]$ have the same image, so $\varphi$ is not a closed immersion. The preimage of $[1 : 0 : 0]$ is the single point $[1 : 0 : 0]$.
+
+*Tangent vectors.* At $P = [1 : 0 : 0]$ use the coordinates $a = y/x$ and $b = z/x$ on $D_+(x)$. The sections that vanish at $P$ are $V_P = \langle y^2, z^2 \rangle$, with local functions $a^2$ and $b^2$, which lie in $\mathfrak{m}_P^2$. So condition 2 of Theorem P3.10.12 fails at $P$, and by symmetry at the other two coordinate points. At $P = [1 : 1 : 1]$, where $a = b = 1$, the sections that vanish are $V_P = \langle x^2 - y^2, x^2 - z^2 \rangle$, with local functions $1 - a^2 = -(a - 1)(a + 1)$ and $1 - b^2 = -(b - 1)(b + 1)$. Since $a + 1 \equiv 2$ modulo $\mathfrak{m}_P$, their classes in $\mathfrak{m}_P / \mathfrak{m}_P^2$ are $-2(a - 1)$ and $-2(b - 1)$, and these span because $2 \neq 0$ in $k$. So condition 2 holds at $[1 : 1 : 1]$, although condition 1 fails there.
+
+*A projection of the Veronese surface.* The system $V$ is contained in the complete system $\Gamma(\mathcal{O}(2))$, whose morphism is the Veronese map $v_2 \colon \mathbb{P}^2_k \to \mathbb{P}^5_k$ of Section 10.3. Take the basis $x^2, y^2, z^2, xy, xz, yz$ and coordinates $w_0, \dots, w_5$ on $\mathbb{P}^5_k$. By Proposition P3.10.10 below, the plane $\Lambda = V_+(w_0, w_1, w_2)$ does not meet $v_2(\mathbb{P}^2)$, and $\varphi$ is the composite of $v_2$ with the projection from $\Lambda$.
+
 ### Statement
 
 Let $X$ be a scheme over a field $k$ and $\mathcal{L}$ an invertible sheaf. For a base point free linear system $V \subseteq \Gamma(X, \mathcal{L})$ with basis $s_0, \dots, s_n$, Theorem P3.6.21 gives a morphism $\varphi_V \colon X \to \mathbb{P}^n_k$ with $\varphi_V^* \mathcal{O}(1) \cong \mathcal{L}$ and $\varphi_V^* x_i = s_i$. Write $\varphi_{|\mathcal{L}|}$ when $V$ is complete. A matrix $g = (g_{ij}) \in \operatorname{GL}_{n + 1}(k)$ acts on $k[x_0, \dots, x_n]$ by the graded automorphism $x_i \mapsto \sum_j g_{ij} x_j$, and so on $\mathbb{P}^n_k = \operatorname{Proj} k[x_0, \dots, x_n]$ by an automorphism, a *linear automorphism*.
@@ -86,10 +104,13 @@ Step 4: conclusion. The cokernel $\mathcal{C}$ of $\mathcal{O}_P \to \varphi_* \
 5. (B) Let $k$ be algebraically closed and $X$ projective over $k$. Show that a very ample $\mathcal{L}$ is base point free and that $\Gamma(X, \mathcal{L})$ separates points and tangent vectors. Show that if $V \subseteq \Gamma(X, \mathcal{L})$ separates points and tangent vectors, so does every larger system.
 6. (C) Let $X \subseteq \mathbb{P}^n_k$ be closed, $p \in \mathbb{P}^n_k(k) \setminus X$, and $\pi_p$ the projection from $p$. Show that $\pi_p|_X$ is a closed immersion if and only if every line through $p$ meets $X$ in a subscheme of length at most $1$, with $k$ algebraically closed.
 7. (C) Let $k$ be algebraically closed, $X$ projective over $k$, $\mathcal{L}$ very ample and $\mathcal{M}$ base point free. Show with Theorem P3.10.12 that $\Gamma(X, \mathcal{L} \otimes \mathcal{M})$ separates points and tangent vectors, and deduce that $\mathcal{L} \otimes \mathcal{M}$ is very ample.
+8. (A) For the morphism $[x^2 : y^2 : z^2]$ of the worked example, find the preimage of the point $[1 : 1 : 0]$, and show that the preimage of the conic $V_+(uv - w^2)$ is the union of the two conics $V_+(xy - z^2)$ and $V_+(xy + z^2)$.
 
 ### Lean
 
-Mathlib constructs morphisms to $\operatorname{Proj}$ from global functions, `AlgebraicGeometry.Proj.fromOfGlobalSections`, and proves that a proper locally quasi-finite morphism is finite, `AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite`. Morphisms defined by sections of an invertible sheaf, and the criterion for closed immersions, are not in Lean as stated. The handbook adds no `MinimalModel` node here.
+Mathlib constructs morphisms to $\operatorname{Proj}$ from global functions, `AlgebraicGeometry.Proj.fromOfGlobalSections`, and proves that a proper locally quasi-finite morphism is finite, `AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite`. Morphisms defined by sections of an invertible sheaf, and the criterion for closed immersions, are not in Lean as stated.
+
+mmp-lean states the conditions on the sections instead of the morphism. A Cartier divisor whose complete system is base point free is `MinimalModel.IsFree` in `MinimalModel/Statements/Basic.lean`. `MinimalModel.IsVeryAmpleOver` in `MinimalModel/Statements/LinearSystems.lean` asks for sections $g_0, \dots, g_N$ of $D$ whose nonvanishing loci cover $X$, are affine, and have rings generated over the base by the quotients $g_j / g_i$. This says that the morphism of the sections is an immersion, and it is the condition checked chart by chart in the proofs of Section 10.3. `MinimalModel.isFree_blowUpLine` (`MinimalModel/Fidelity/BlowUpPlaneFreeContraction.lean`) proves that the pullback of a line to the blow-up of $\mathbb{P}^2$ at a point is free, and `MinimalModel.isContracted_blowDown_iff` in the same file proves that the blow-down, the morphism of this system, contracts exactly the curves of intersection number $0$ with it. This is the kind of contraction described in the notes below.
 
 ### Notes and history
 
