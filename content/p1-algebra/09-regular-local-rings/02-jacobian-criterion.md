@@ -12,6 +12,26 @@ reviewed_by: []
 ---
 ## The Jacobian criterion
 
+This section asks how to find the regular points of an affine variety from its equations. The answer is the rank of the matrix of partial derivatives: at a point whose residue field is separable, the cotangent space has dimension $n$ minus that rank.
+
+### A worked example
+
+Let $k$ be a perfect field and let $X \subseteq \mathbb{A}^4$ be the cone over the twisted cubic, the image of $(s, t) \mapsto (s^3, s^2 t, s t^2, t^3)$. Its ring is $A = k[s^3, s^2 t, s t^2, t^3] \subseteq k[s, t]$. The map $x \mapsto s^3$, $y \mapsto s^2 t$, $z \mapsto s t^2$, $w \mapsto t^3$ kills the three $2 \times 2$ minors
+$$
+f_1 = xz - y^2, \qquad f_2 = yw - z^2, \qquad f_3 = xw - yz
+$$
+of the matrix with rows $(x, y, z)$ and $(y, z, w)$, and Exercise 8 shows that $I = (f_1, f_2, f_3)$ is the whole kernel, so $A = k[x, y, z, w]/I$. The ring $k[s, t]$ is integral over $A$, since $s^3, t^3 \in A$, so $\dim A = 2$ by Corollary P1.4.14. Here $n = 4$ and $d = 2$, so by the theorem below a closed point is regular exactly when the Jacobian matrix has rank $2$ there.
+
+The Jacobian matrix, with rows $f_1, f_2, f_3$ and columns $x, y, z, w$, is
+$$
+J = \begin{pmatrix} z & -2y & x & 0 \\ 0 & w & -2z & y \\ w & -z & -y & x \end{pmatrix} .
+$$
+At the vertex $J = 0$, so the cotangent space of $A$ at the vertex has dimension $4 - 0 = 4$, twice the dimension of $A$. At the point $(1, 1, 1, 1)$ the rows are $(1, -2, 1, 0)$, $(0, 1, -2, 1)$ and $(1, -1, -1, 1)$. The third row is the sum of the first two, and the first two are independent, so the rank is $2$: the point is regular, and the rank is not larger than $n - d$, as the theorem predicts.
+
+To find all singular points, look at two of the $2 \times 2$ minors. Rows $f_1, f_3$ and columns $z, w$ give $\det \begin{pmatrix} x & 0 \\ -y & x \end{pmatrix} = x^2$. Rows $f_2, f_3$ and columns $x, y$ give $\det \begin{pmatrix} 0 & w \\ w & -z \end{pmatrix} = -w^2$. So $x^2$ and $w^2$ lie in the Jacobian ideal $J_A$ of Corollary P1.9.13. If a maximal ideal $M$ of $A$ contains $x$ and $w$, then it contains $y^2 = xz$ and $z^2 = yw$, hence $y$ and $z$, so $M = (x, y, z, w)$ is the vertex. Every other maximal ideal misses $x^2$ or $w^2$, hence misses $J_A$, and is regular. The vertex contains $J_A$, since every entry of $J$ lies in it. So the vertex is the only singular closed point, in every characteristic.
+
+The cone needs three equations although it has codimension $2$, and its tangent space jumps from dimension $2$ to dimension $4$ at the vertex. If the characteristic of $k$ is not $3$ and $k$ contains a primitive cube root of unity $\zeta$, then $A$ is the ring of invariants of $k[s, t]$ under $(s, t) \mapsto (\zeta s, \zeta t)$, since a monomial $s^a t^b$ is invariant exactly when $3 \mid a + b$. So $X$ is the quotient singularity $\frac{1}{3}(1, 1)$, which reappears when the singularities of the minimal model program are classified.
+
 ### Statement
 
 Throughout, $k$ is a field, $R = k[x_1, \dots, x_n]$, $I = (f_1, \dots, f_r)$ is an ideal of $R$ and $A = R/I$. For a maximal ideal $P$ of $R$ write $L = \kappa(P) = R/P$, a finite extension of $k$ by Zariski's lemma P1.4.28, and $\bar{g}$ for the image of $g \in R$ in $L$. The *Jacobian matrix* of $f_1, \dots, f_r$ at $P$ is the $r \times n$ matrix
@@ -88,13 +108,16 @@ At a rational point, $f \mapsto (\partial f/\partial x_i(a))$ is the linear part
 2. (A) Let $m \geq 1$ and let $k$ have characteristic not dividing $m$. Show that the affine Fermat surface $x^m + y^m + z^m = 1$ is smooth at every closed point.
 3. (A) Show that the cone $xy = z^m$ with $m \geq 2$ is singular exactly at the origin, in every characteristic. Show that the twisted cubic $A = k[x, y, z]/(y - x^2, z - x^3)$ is regular at every maximal ideal.
 4. (B) Let $k = \mathbb{F}_p(t)$ and $P = (x^p - t) \subseteq k[x]$. Show that the map $D$ of the lemma is zero on $P/P^2$, a vector space of dimension one. Show directly that $D$ is an isomorphism for the ideal of a rational point over every field.
-5. (A) Let $X = V(f_1, \dots, f_r) \subseteq \mathbb{A}^n$ with $I = (f_1, \dots, f_r)$, and let $a \in X$ be a rational point with $\operatorname{rank} J(a) = n - d$, where $d = \dim A_M$. Show that $A_M$ is regular, without assuming that $A$ is a domain.
+5. (A) Let $A$ be the ring of the cone over the twisted cubic in the worked example and $M = (x - 1, y - 1, z - 1, w - 1)$. Show that $y - 1, z - 1$ is a regular system of parameters of $A_M$ in every characteristic, and that $x - 1, w - 1$ is one if and only if the characteristic of $k$ is not $3$. (Hint: by the proof of the theorem and Nakayama's lemma, elements $c_1, c_2 \in M$ form a regular system of parameters if and only if $D(c_1)$, $D(c_2)$ and the rows of $J(P)$ span $k^4$.)
 6. (B) Let $k$ be perfect and $f \in k[x_1, \dots, x_n]$ irreducible. Show that some $\partial f/\partial x_i$ is not divisible by $f$, and deduce that $V(f)$ has a regular closed point. (Hint: if every $\partial f/\partial x_i$ is divisible by $f$, it is $0$ for degree reasons. In characteristic $p$, $f$ is then a polynomial in $x_1^p, \dots, x_n^p$, and over a perfect field it is a $p$-th power.)
 7. (C) Let $p$ be an odd prime, $k = \mathbb{F}_p(t)$ and $B = k[x, y]/(y^2 - x^p + t)$. Let $M = (y, x^p - t)$. Show that $M$ is a maximal ideal of $B$, that $M = yB$, so that $B_M$ is a discrete valuation ring, and that both entries of the Jacobian matrix lie in $M$. Explain which hypothesis of the theorem fails.
+8. (B) Let $I = (xz - y^2, yw - z^2, xw - yz) \subseteq R = k[x, y, z, w]$ as in the worked example. Show that every monomial of $R$ is congruent modulo $I$ to a monomial of the form $x^a w^b$, $x^a y w^b$ or $x^a z w^b$, and that these map to the distinct monomials $s^{3a} t^{3b}$, $s^{3a + 2} t^{3b + 1}$ and $s^{3a + 1} t^{3b + 2}$ of $k[s, t]$. Deduce that $I$ is the kernel of $R \to k[s, t]$. (Hint: the rules $y^2 \mapsto xz$, $z^2 \mapsto yw$ and $yz \mapsto xw$ lower the degree in $y$ and $z$.)
 
 ### Lean
 
-Mathlib defines smoothness of algebras through `Algebra.FormallySmooth` and `Algebra.Smooth`, and standard smooth algebras through presentations, with the Jacobian determinant `Algebra.PreSubmersivePresentation.jacobian` and the matrix `Algebra.PreSubmersivePresentation.jacobiMatrix`. The comparison of the rank of the Jacobian matrix with the cotangent space of a local ring, the Jacobian criterion for regularity and the closedness of the singular locus are not in Mathlib. The handbook adds no `MinimalModel` node here.
+Mathlib defines smoothness of algebras through `Algebra.FormallySmooth` and `Algebra.Smooth`, and standard smooth algebras through presentations, with the Jacobian determinant `Algebra.PreSubmersivePresentation.jacobian` and the matrix `Algebra.PreSubmersivePresentation.jacobiMatrix`. Smoothness of a morphism of schemes is `AlgebraicGeometry.Smooth`. The comparison of the rank of the Jacobian matrix with the cotangent space of a local ring, the Jacobian criterion for regularity and the closedness of the singular locus are not in Mathlib.
+
+mmp-lean works with smoothness and not with Jacobian matrices. In `MinimalModel/Statements/Basic.lean`, `MinimalModel.NormalVariety.IsSmooth` says that the structure morphism of $X$ to $\operatorname{Spec} k$ is smooth, and `MinimalModel.NormalVariety.IsSmoothAt` says this on an open neighbourhood of a point. The named hypothesis `MinimalModel.RegularSurfacePoints` in `MinimalModel/Statements/Hypotheses.lean` states, in its second part, the consequence of this section that mmp-lean uses: over an algebraically closed field, a surface is smooth at a closed point whose maximal ideal has two generators. `MinimalModel.regularSurfacePoints_twoGenerators_projectivePlane` in `MinimalModel/Fidelity/SurfacePointsTwoGenerators.lean` checks this at a point of $\mathbb{P}^2$. Smoothness itself is proved from charts that are affine spaces, as in `MinimalModel.isSmooth_affineSpace` (`MinimalModel/Fidelity/ProjectiveSpace.lean`) and `MinimalModel.isSmooth_flopSpace` (`MinimalModel/Fidelity/FlopSpace.lean`).
 
 ### Notes and history
 
