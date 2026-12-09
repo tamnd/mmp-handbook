@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Pushforward, pullback and the relative spectrum
 
+A morphism $f \colon X \to Y$ moves sheaves in both directions. This section answers the questions when $f_*$ and $f^*$ keep sheaves quasi-coherent, and how an affine morphism is recovered from the sheaf of algebras $f_* \mathcal{O}_X$ on $Y$. The example does both for the squaring map of the line.
+
+### A worked example
+
+Let $k$ be a field of characteristic not $2$ and let $\pi \colon X = \operatorname{Spec} k[t] \to Y = \operatorname{Spec} k[x]$ be the morphism given by $x \mapsto t^2$, the squaring map of Section 1.3. It is affine, so $\pi_* \mathcal{O}_X$ is the sheaf of $k[t]$ viewed as a $k[x]$-module (part 2 of Theorem P3.5.33).
+
+The pushforward of $\mathcal{O}_X$. Every polynomial splits in one way into its even and odd parts, $g(t) = g_0(t^2) + t\, g_1(t^2)$. So $k[t] = k[x] \cdot 1 \oplus k[x] \cdot t$ is free over $k[x]$, and
+$$\pi_* \mathcal{O}_X \cong \mathcal{O}_Y \oplus \mathcal{O}_Y\, t, \qquad t \cdot t = x.$$
+It is locally free of rank $2$. Its fibre at the point $x = b$, for $b \in k$, is $k[t]/(t^2 - b)$, of dimension $2$, and its fibre at the generic point is $k(x)[t]/(t^2 - x) = k(t)$, of degree $2$ over $k(x)$. The fibre dimension is constant, as Proposition P3.5.25 requires of a locally free sheaf.
+
+The relative spectrum. By part 3 of Theorem P3.5.35, $X = \operatorname{\mathbf{Spec}}_Y (\mathcal{O}_Y[t]/(t^2 - x))$, the double cover of Example P3.5.41 with $\mathcal{L} = \mathcal{O}_Y$ and $s = x$. Its universal property says that a section of $\pi$ over an open set $V \subseteq Y$ is an algebra map $\mathcal{O}_V[t]/(t^2 - x) \to \mathcal{O}_V$, that is, a function $h$ on $V$ with $h^2 = x$. For $V$ nonempty, $\mathcal{O}_Y(V)$ lies in $k(x)$, and $x$ is not a square in $k(x)$, since its order of vanishing at $0$ is odd. So $\pi$ has no section over any nonempty open set.
+
+Pullback of an ideal sheaf. The point $x = b$ is the closed subscheme with ideal $(x - b)$. By part 3 of Proposition P3.5.32 its preimage has ideal $(x - b) k[t] = (t^2 - b)$. For $b \neq 0$ this is two reduced points $t = \pm c$ with $c^2 = b$, when $b$ is a square in $k$, and for $b = 0$ it is the double point $\operatorname{Spec} k[t]/(t^2)$.
+
+Pushforward of a skyscraper. Let $\mathcal{G} = \mathcal{O}_X/(t - c)$, the skyscraper $k$ at $t = c$. Then $\pi_* \mathcal{G}$ is the sheaf of the $k[x]$-module $k[t]/(t - c) = k$, on which $x$ acts as $c^2$. So $\pi_* \mathcal{G}$ is the skyscraper $k$ at $x = c^2$. For $c \neq 0$ the two points $t = c$ and $t = -c$ have the same image, and $\pi_* \mathcal{O}_{\pi^{-1}(c^2)}$, the sheaf of $k[t]/(t^2 - c^2) \cong k \times k$, is the sum of the pushforwards of their two skyscrapers.
+
 ### Statement
 
 Let $f \colon X \to Y$ be a morphism of schemes. By Theorem P2.6.19 it gives the adjoint functors $f^*$ and $f_*$ between $\mathsf{Mod}(\mathcal{O}_Y)$ and $\mathsf{Mod}(\mathcal{O}_X)$. This section proves that both preserve quasi-coherence, the pushforward under a finiteness condition on $f$, and uses the pushforward to describe affine morphisms by sheaves of algebras.
@@ -114,10 +130,11 @@ Let $j \colon U \to Y$ be the inclusion of an open set. By part 1 of Theorem P3.
 5. (B) (Projection formula for affine morphisms.) Let $f \colon X \to Y$ be affine, $\mathcal{F}$ quasi-coherent on $X$ and $\mathcal{E}$ locally free of finite rank on $Y$. Show that $f_*(\mathcal{F} \otimes f^* \mathcal{E}) \cong f_* \mathcal{F} \otimes \mathcal{E}$, and compare with Proposition P2.6.30.
 6. (B) Let $f \colon X \to Y$ be affine. Show that $f_*$ is an equivalence between $\mathsf{QCoh}(X)$ and the category of quasi-coherent $f_* \mathcal{O}_X$-modules on $Y$. For the double cover of Example P3.5.41, describe $f_* \mathcal{O}_X$ as an $\mathcal{O}_Y$-module.
 7. (C) Let $\mathcal{L}$ be a line bundle on $Y$ and let $\mathcal{A} = \bigoplus_{n \in \mathbb{Z}} \mathcal{L}^{\otimes n}$, with $\mathcal{L}^{\otimes -1} = \mathcal{L}^\vee$. Show that $\operatorname{\mathbf{Spec}}_Y \mathcal{A}$ is the complement of the zero section in $\mathbb{V}(\mathcal{L}^\vee)$, and that it is a principal $\mathbb{G}_m$-bundle over $Y$: locally on $Y$ it is $U \times \mathbb{G}_m$ with $\mathbb{G}_m = \operatorname{Spec} \mathbb{Z}[t, t^{-1}]$.
+8. (B) Let $\nu \colon \mathbb{A}^1_k \to C$ be the normalization of the cusp of Example P3.5.39. Show that the fibre of the coherent sheaf $\nu_* \mathcal{O}_{\mathbb{A}^1}$ at the cusp is $k[t]/(t^2)$, of dimension $2$, and that its fibre at the generic point has dimension $1$. Conclude that $\nu_* \mathcal{O}_{\mathbb{A}^1}$ is not locally free, unlike $\pi_* \mathcal{O}_X$ for the squaring map of the worked example.
 
 ### Lean
 
-Mathlib has the functors `AlgebraicGeometry.Scheme.Modules.pullback` and `AlgebraicGeometry.Scheme.Modules.pushforward` with their adjunction, and proves in `AlgebraicGeometry.isIso_fromTildeΓ_pushforward` that the pushforward along $\operatorname{Spec} B \to \operatorname{Spec} A$ of a sheaf of the form $\widetilde{N}$ is again of this form. The source file states as a goal that quasi-coherence of pushforwards along affine morphisms should follow. The relative spectrum, the symmetric algebra of a sheaf and the total space of a vector bundle are not in Lean as stated. The handbook adds no `MinimalModel` node here.
+Mathlib has the functors `AlgebraicGeometry.Scheme.Modules.pullback` and `AlgebraicGeometry.Scheme.Modules.pushforward` with their adjunction, and proves in `AlgebraicGeometry.isIso_fromTildeΓ_pushforward` that the pushforward along $\operatorname{Spec} B \to \operatorname{Spec} A$ of a sheaf of the form $\widetilde{N}$ is again of this form. The source file states as a goal that quasi-coherence of pushforwards along affine morphisms should follow. The gluing step in the proof of Theorem P3.5.35 is an instance of the relative gluing `AlgebraicGeometry.Scheme.Cover.RelativeGluingData` of `Mathlib/AlgebraicGeometry/RelativeGluing.lean`, which glues schemes over the members of an open cover of the base. The relative spectrum, the symmetric algebra of a sheaf and the total space of a vector bundle are not in Lean as stated. Example P3.5.38, that a function on the punctured plane extends across the origin, is a case of the algebraic Hartogs property, which mmp-lean proves in `MinimalModel/ForMathlib/SchemeHartogs.lean`: on an integral locally Noetherian scheme with integrally closed stalks, a rational function with no pole along the points of coheight one in an open set $W$ is a section of $\mathcal{O}_X$ over $W$ (`AlgebraicGeometry.Scheme.exists_germToFunctionField_eq_of_ord_nonneg`). The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

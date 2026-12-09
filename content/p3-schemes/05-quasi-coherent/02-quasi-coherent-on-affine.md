@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Quasi-coherent sheaves on affine schemes
 
+A sheaf of modules on a scheme is often given by gluing pieces, and not by one module. This section answers the question when such a sheaf on $\operatorname{Spec} A$ is $\widetilde{M}$ for a module $M$, and how to find $M$: the answer is that every quasi-coherent sheaf is the sheaf of its module of global sections. The example glues a sheaf from two pieces and finds this module by hand.
+
+### A worked example
+
+Let $k$ be a field, $A = k[x]$ and $X = \operatorname{Spec} A$. The basic open sets $U_1 = D(x)$ and $U_2 = D(x - 1)$ cover $X$, since $1 = x - (x - 1)$, and $U_1 \cap U_2 = D(x(x - 1))$. Glue the free sheaves $\mathcal{O}_{U_1} e_1$ and $\mathcal{O}_{U_2} e_2$ along the rule
+$$e_1 = \frac{x - 1}{x}\, e_2 \quad \text{on } U_1 \cap U_2,$$
+which is allowed because $(x - 1)/x$ is a unit of $A_{x(x - 1)}$. The result is an $\mathcal{O}_X$-module $\mathcal{L}$, locally free of rank $1$, so quasi-coherent. Theorem P3.5.12 says that $\mathcal{L} \cong \widetilde{M}$ with $M = \Gamma(X, \mathcal{L})$. Let us compute $M$.
+
+A global section is a pair $(a e_1, b e_2)$ with $a \in A_x$, $b \in A_{x - 1}$ and $a (x - 1)/x = b$ in $A_{x(x - 1)}$. Write $a = p/x^m$ and $b = q/(x - 1)^n$ with $p, q \in A$. The condition is
+$$p\,(x - 1)^{n + 1} = q\, x^{m + 1}.$$
+The ring $A$ is factorial and $x$ does not divide $x - 1$, so $x^{m + 1}$ divides $p$. Write $p = x^{m + 1} r$. Then $a = x r$ and $b = (x - 1) r$ with $r \in A$. Conversely every $r \in A$ gives the section $(x r e_1, (x - 1) r e_2)$, since $x r \cdot (x - 1)/x = (x - 1) r$. So
+$$M = A \cdot s, \qquad s = (x e_1, (x - 1) e_2),$$
+a free module of rank $1$, and $\mathcal{L} \cong \widetilde{A} = \mathcal{O}_X$. The section $s$ vanishes nowhere: on $U_1$ it is $x e_1$ with $x$ a unit there, and on $U_2$ it is $(x - 1) e_2$ with $x - 1$ a unit there.
+
+The counit of Theorem P3.5.2 is the map $\theta_\mathcal{L} \colon \widetilde{M} \to \mathcal{L}$. On $D(x)$ it is $M_x \to \mathcal{L}(D(x)) = A_x e_1$, $r s / x^j \mapsto r x^{1 - j} e_1$, a bijection because $x$ is a unit of $A_x$. This is part 2 of Corollary P3.5.13: $\mathcal{L}(D(x)) = M_x$. The same gluing over the ring $\mathbb{Z}[\sqrt{-5}]$ of Example P3.5.17 can produce a line bundle without a nowhere vanishing section. Over $k[x]$ it cannot, because $k[x]$ is a principal ideal domain (Exercise 8).
+
 ### Statement
 
 Quasi-coherent, of finite type, of finite presentation and locally free are the conditions of Definition P2.6.26: local presentations by free modules. This section proves that on an affine scheme they are the conditions on modules that their names suggest. For a scheme $X$, write $\mathsf{QCoh}(X)$ for the full subcategory of $\mathsf{Mod}(\mathcal{O}_X)$ of quasi-coherent sheaves. For an open set $U$ and $f \in \mathcal{O}_X(U)$, write $U_f$ for the open set of the points of $U$ where $f$ does not vanish, as in Lemma P3.3.3. For an affine $U$ it is the basic open set $D(f)$.
@@ -120,10 +136,11 @@ Conversely, let $M$ be finitely presented with $M_\mathfrak{p}$ free of rank $r$
 5. (B) Let $X = \operatorname{Spec} A$ and let $\mathcal{F}$ be a quasi-coherent sheaf of finite type with $\mathcal{F}_\mathfrak{p} = 0$. Show that $\mathcal{F}|_{D(f)} = 0$ for some $f \notin \mathfrak{p}$. Show by the module $\bigoplus_{n \ge 1} \mathbb{Q}[x]/(x - n)$ over $\mathbb{Q}[x]$, at the generic point, that finite type is needed.
 6. (B) Let $A$ be a ring. Show that a finitely generated projective $A$-module $P$ gives a locally free sheaf $\widetilde{P}$ of finite rank, and conversely that $M$ is projective if $\widetilde{M}$ is locally free of finite rank. (For the converse, show that $\operatorname{Hom}_A(M, -)$ is exact by localizing at the primes, using that $\operatorname{Hom}_A(M, N)_\mathfrak{p} = \operatorname{Hom}_{A_\mathfrak{p}}(M_\mathfrak{p}, N_\mathfrak{p})$ for $M$ finitely presented.)
 7. (C) Let $X = \operatorname{Spec} A$ and $U = D(f_1) \cup \dots \cup D(f_r)$. Show that every quasi-coherent sheaf $\mathcal{G}$ on $U$ is the restriction of a quasi-coherent sheaf on $X$. (Use the pushforward $j_* \mathcal{G}$ along $j \colon U \to X$ and part 2 of Lemma P3.5.11 to compute its sections over $D(g)$; Section 5.4 proves the general case.)
+8. (B) Let $A = k[x]$, $U_1 = D(x)$ and $U_2 = D(x - 1)$, and let $\mathcal{L}$ be glued from $\mathcal{O}_{U_1} e_1$ and $\mathcal{O}_{U_2} e_2$ by $e_1 = u\, e_2$ for a unit $u$ of $A_{x(x - 1)}$. Show that $u = c\, x^m (x - 1)^n$ with $c \in k^\times$ and $m, n \in \mathbb{Z}$, and that $(x^{-m} e_1, c\, (x - 1)^n e_2)$ is a global section that generates $\mathcal{L}$, so that $\mathcal{L} \cong \mathcal{O}_X$. The worked example is $c = 1$, $m = -1$, $n = 1$.
 
 ### Lean
 
-Mathlib proves the main theorem of the section in the form `AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ`, and packages it as the equivalence `AlgebraicGeometry.tildeEquiv` between `ModuleCat R` and the full subcategory of quasi-coherent sheaves of modules on `Spec R`. Its notion of quasi-coherence is `SheafOfModules.IsQuasicoherent`, which asks for local presentations as in Definition P2.6.26. The finiteness statements of Proposition P3.5.14 and the exactness of sections in Corollary P3.5.13 are not in Lean as stated. The handbook adds no `MinimalModel` node here.
+Mathlib proves the main theorem of the section in the form `AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ`, and packages it as the equivalence `AlgebraicGeometry.tildeEquiv` between `ModuleCat R` and the full subcategory of quasi-coherent sheaves of modules on `Spec R`. Its notion of quasi-coherence is `SheafOfModules.IsQuasicoherent`, which asks for local presentations as in Definition P2.6.26. Locally free sheaves are `SheafOfModules.IsLocallyFree`, and the instance that a locally free sheaf is quasi-coherent, the first case of Exercise 1, is in `Mathlib/Algebra/Category/ModuleCat/Sheaf/LocallyFree.lean`. The finiteness statements of Proposition P3.5.14 and the exactness of sections in Corollary P3.5.13 are not in Lean as stated. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
