@@ -96,7 +96,7 @@ If $X$ is smooth and projective over a field of characteristic $0$, it degenerat
 
 **Example P2.4.31 (local to global Ext).** Let $X$ be a ringed space and $\mathcal{F}$, $\mathcal{G}$ sheaves of $\mathcal{O}_X$-modules. Then $\operatorname{Hom}(\mathcal{F}, -) = \Gamma(X, -) \circ \mathcal{H}om(\mathcal{F}, -)$, and $\mathcal{H}om(\mathcal{F}, \mathcal{I})$ is flasque for an injective $\mathcal{I}$ (P4 Ch. 8). Flasque sheaves are acyclic (Chapter 7), so the Grothendieck spectral sequence gives
 $$E_2^{p,q} = H^p(X, \mathcal{E}xt^q(\mathcal{F}, \mathcal{G})) \Rightarrow \operatorname{Ext}^{p+q}(\mathcal{F}, \mathcal{G}).$$
-Serre duality (P4 Ch. 7) and the deformation theory of the Hom and Hilbert schemes (P8 Ch. 1) use it in this form: if $\mathcal{F}$ is locally free, $\mathcal{E}xt^q(\mathcal{F}, \mathcal{G}) = 0$ for $q > 0$ and $\operatorname{Ext}^n(\mathcal{F}, \mathcal{G}) = H^n(X, \mathcal{F}^\vee \otimes \mathcal{G})$.
+Serre duality (P4 Ch. 7) and the deformation theory of the Hom and Hilbert schemes (P8 Ch. 1) use it in this form: if $\mathcal{F}$ is locally free of finite rank, $\mathcal{E}xt^q(\mathcal{F}, \mathcal{G}) = 0$ for $q > 0$ and $\operatorname{Ext}^n(\mathcal{F}, \mathcal{G}) = H^n(X, \mathcal{F}^\vee \otimes \mathcal{G})$.
 
 ### Proof
 
