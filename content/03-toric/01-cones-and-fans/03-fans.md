@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Fans and the separation lemma
 
+A toric variety is glued from affine pieces, one for each cone of a fan. This section answers the question: which finite sets of cones can be glued, and why is the result separated? The answer is the definition of a fan and the separation lemma.
+
+### A worked example
+
+In $\mathbb{R}^2$ take the five primitive vectors, in counterclockwise order,
+
+$$u_1 = (1,0), \quad u_2 = (1,1), \quad u_3 = (0,1), \quad u_4 = (-1,0), \quad u_5 = (0,-1),$$
+
+and let $\Sigma$ consist of $\{0\}$, the five rays and the five cones $\sigma_i = \operatorname{Cone}(u_i, u_{i+1})$, indices mod $5$. The angles of the $u_i$ are $0^\circ, 45^\circ, 90^\circ, 180^\circ, 270^\circ$. Consecutive angles differ by less than $180^\circ$, so each $\sigma_i$ is strongly convex, two consecutive cones meet in a common ray, two other cones meet in $\{0\}$, and the five cones cover the plane. So $\Sigma$ is a complete fan. Each cone is smooth, since
+
+$$\det(u_1,u_2) = \det(u_2,u_3) = \det(u_3,u_4) = \det(u_4,u_5) = \det(u_5,u_1) = 1.$$
+
+The relations $u_{i-1} + u_{i+1} = b_i u_i$ of Exercise 5 are $u_5 + u_2 = u_1$, $u_1 + u_3 = u_2$, $u_2 + u_4 = u_3$, $u_3 + u_5 = 0$ and $u_4 + u_1 = 0$, so $(b_1, \dots, b_5) = (1,1,1,0,0)$. Chapter 3 reads $-b_i$ as the self-intersection of the curve of $u_i$: this fan is the plane blown up at two points, with three $(-1)$-curves.
+
+Two separations show Lemma 3.1.21 at work. The cones $\sigma_1 = \operatorname{Cone}(u_1,u_2)$ and $\sigma_2 = \operatorname{Cone}(u_2,u_3)$ meet in $\operatorname{Cone}(u_2)$. The form $m = (1,-1)$ takes the values $1, 0$ at $u_1, u_2$ and $0, -1$ at $u_2, u_3$, so it is nonnegative on $\sigma_1$, nonpositive on $\sigma_2$, and cuts out $\operatorname{Cone}(u_2)$ on both. The cones $\sigma_1$ and $\sigma_4 = \operatorname{Cone}(u_4,u_5)$ meet in $\{0\}$. The form $m = (1,1)$ takes the values $1, 2$ at $u_1, u_2$ and $-1, -1$ at $u_4, u_5$, so it vanishes only at $0$ on each cone.
+
+Removing a ray with $b_i = 1$ and merging the two cones that contain it gives a fan again. Removing $u_2$ leaves $\pm e_1, \pm e_2$, the fan of $\mathbb{P}^1 \times \mathbb{P}^1$ in Example 3.1.25. Exercise 7 removes $u_1$ and then $u_3$ and ends at $\mathbb{P}^2$.
+
 ### Statement
 
 From now on a *cone* means a strongly convex rational polyhedral cone in $N_{\mathbb{R}}$, unless the text says otherwise.
@@ -29,7 +47,7 @@ Lean: `MinimalModel.Toric.Fan.support`, `MinimalModel.Toric.Fan.IsComplete`, `Mi
 
 **Definition 3.1.19.** A cone $\sigma$ is *smooth* if its minimal generators are part of a $\mathbb{Z}$-basis of $N$. It is *simplicial* if its minimal generators are linearly independent over $\mathbb{R}$. A fan is smooth, or simplicial, if all its cones are. For a simplicial cone $\sigma$ with $N_\sigma = \operatorname{span}(\sigma) \cap N$, the *multiplicity* is the index $\operatorname{mult}(\sigma) = [N_\sigma : \sum_{\rho \in \sigma(1)} \mathbb{Z} u_\rho]$. So a simplicial cone is smooth if and only if its multiplicity is 1.
 
-Lean: `MinimalModel.Toric.IsSimplicial` and `MinimalModel.Toric.Fan.IsSimplicialFan`. Smooth cones and the multiplicity are not yet in Lean.
+Lean: `MinimalModel.Toric.IsSimplicial` and `MinimalModel.Toric.Fan.IsSimplicialFan` (in `MinimalModel/Toric/Fan.lean`). A smooth cone of dimension $n$ is the cone on a family with `MinimalModel.Toric.IsLatticeBasis` (in `MinimalModel/Toric/Wall.lean`), a family of lattice points that is a basis of $\mathbb{Z}^n$. Smooth cones of smaller dimension and the multiplicity are not yet in Lean.
 
 **Proposition 3.1.20.** Let $\Sigma$ be a nonempty fan. Then $\{0\} \in \Sigma$, and $\sigma \cap \sigma' \in \Sigma$ for all $\sigma, \sigma' \in \Sigma$. Each cone of $\Sigma$ is a face of a maximal cone of $\Sigma$, so $\Sigma$ is the set of faces of its maximal cones.
 
@@ -39,7 +57,7 @@ Lean: `MinimalModel.Toric.Fan.bot_mem` and `MinimalModel.Toric.Fan.inf_mem`.
 
 $$\tau = \sigma \cap m^\perp = \sigma' \cap m^\perp.$$
 
-Lean: not yet in Lean.
+Lean: `MinimalModel.Toric.exists_separating_of_isFaceOf`, in the form of this lemma, and `MinimalModel.Toric.Fan.exists_separating`, for two cones of a fan (both in `MinimalModel/Toric/Separation.lean`). The consequence $S_{\sigma \cap \sigma'} = S_\sigma + S_{\sigma'}$ that Chapter 2 uses for the gluing is `MinimalModel.Toric.Fan.dualMonoid_inf`, in the same file.
 
 The form $m$ is nonnegative on $\sigma$ and nonpositive on $\sigma'$. So the hyperplane $m^\perp$ separates the two cones, and it meets each of them exactly in $\tau$. In Chapter 2 this lemma makes the gluing of affine charts separated.
 
@@ -61,7 +79,7 @@ $$u_1 = e_1, \quad u_2 = e_2, \quad u_3 = -e_1 + n e_2, \quad u_4 = -e_2,$$
 
 and the four maximal cones $\operatorname{Cone}(u_1, u_2)$, $\operatorname{Cone}(u_2, u_3)$, $\operatorname{Cone}(u_3, u_4)$, $\operatorname{Cone}(u_4, u_1)$. Consecutive generators form a basis, since $\det(u_2, u_3) = 1$ and $\det(u_3, u_4) = 1$, so the fan is smooth and complete. For $n = 0$ it is the fan of $\mathbb{P}^1 \times \mathbb{P}^1$. The relations $u_1 + u_3 = n u_2$ and $u_2 + u_4 = 0$ come back in Chapter 3, where they give the self-intersections $-n$ and $n$ of the two sections.
 
-**Example 3.1.26 (the weighted projective plane $\mathbb{P}(1,1,n)$).** Remove the ray $u_2$ from the fan of $\mathbb{F}_n$ and merge the two cones that contain it. The result has the rays $u_1, u_3, u_4$ and the maximal cones $\operatorname{Cone}(u_1, u_3)$, $\operatorname{Cone}(u_3, u_4)$, $\operatorname{Cone}(u_4, u_1)$. It is a complete simplicial fan, and $u_1 + u_3 + n u_4 = 0$. The cone $\operatorname{Cone}(u_1, u_3) = \operatorname{Cone}(e_1, -e_1 + n e_2)$ has multiplicity $n$. The linear map that exchanges $e_1$ and $e_2$ is in $\mathrm{GL}_2(\mathbb{Z})$. It maps $e_2$ to $u_1$ and $n e_1 - e_2$ to $u_3$, so it carries $\sigma_n$ to $\operatorname{Cone}(u_1, u_3)$, and the cone is the cone of $\frac1n(1,1)$. This fan is the fan of $\mathbb{P}(1,1,n)$, and in Chapter 2 the removal of $u_2$ becomes the contraction of the negative section of $\mathbb{F}_n$ to the singular point of $\mathbb{P}(1,1,n)$.
+**Example 3.1.26 (the weighted projective plane $\mathbb{P}(1,1,n)$).** Let $n \ge 1$. Remove the ray $u_2$ from the fan of $\mathbb{F}_n$ and merge the two cones that contain it. The result has the rays $u_1, u_3, u_4$ and the maximal cones $\operatorname{Cone}(u_1, u_3)$, $\operatorname{Cone}(u_3, u_4)$, $\operatorname{Cone}(u_4, u_1)$. It is a complete simplicial fan, and $u_1 + u_3 + n u_4 = 0$. The cone $\operatorname{Cone}(u_1, u_3) = \operatorname{Cone}(e_1, -e_1 + n e_2)$ has multiplicity $n$. The linear map that exchanges $e_1$ and $e_2$ is in $\mathrm{GL}_2(\mathbb{Z})$. It maps $e_2$ to $u_1$ and $n e_1 - e_2$ to $u_3$, so it carries $\sigma_n$ to $\operatorname{Cone}(u_1, u_3)$, and the cone is the cone of $\frac1n(1,1)$. This fan is the fan of $\mathbb{P}(1,1,n)$, and in Chapter 2 the removal of $u_2$ becomes the contraction of the negative section of $\mathbb{F}_n$ to the singular point of $\mathbb{P}(1,1,n)$.
 
 **Example 3.1.27 (a set of cones that is not a fan).** Let $\sigma = \operatorname{Cone}(e_1, e_2)$ and $\sigma' = \operatorname{Cone}(e_1 + e_2, -e_1 + e_2)$. Both are smooth cones. Their intersection is $\operatorname{Cone}(e_2, e_1 + e_2)$, which is not a face of $\sigma$ or of $\sigma'$. So the set of faces of $\sigma$ and $\sigma'$ is not a fan, and the separation lemma fails: a form that is nonnegative on $\sigma$, nonpositive on $\sigma'$ and zero on $\sigma \cap \sigma'$ must vanish on $e_2$ and on $e_1 + e_2$, so it is zero, and then it vanishes on all of $\sigma$.
 
@@ -83,6 +101,8 @@ Now $\tau \subseteq \sigma \cap m^\perp$: for $v \in \tau$, $v \in \sigma$ gives
 4. (B) Show that every complete fan in $\mathbb{R}^2$ is simplicial, and that the rays of a complete fan in $\mathbb{R}^2$ can be numbered $u_1, \dots, u_r$ in the counterclockwise order with maximal cones $\operatorname{Cone}(u_i, u_{i+1})$.
 5. (B) Let $\Sigma$ be a smooth complete fan in $\mathbb{R}^2$ with rays $u_1, \dots, u_r$ in counterclockwise order, indices mod $r$. Show that $u_{i-1} + u_{i+1} = b_i u_i$ for integers $b_i$. Compute the $b_i$ for $\mathbb{P}^2$ and $\mathbb{F}_n$.
 6. (B) Let $u_0, u_1, u_2 \in \mathbb{Z}^2$ be primitive with $q_0 u_0 + q_1 u_1 + q_2 u_2 = 0$ for positive integers $q_i$ with $\gcd(q_0, q_1, q_2) = 1$, and suppose that the $u_i$ span $\mathbb{Z}^2$. Show that the three cones spanned by pairs form a complete simplicial fan. It is the fan of the weighted projective plane $\mathbb{P}(q_0, q_1, q_2)$. Compute the multiplicities of its cones for $(q_0, q_1, q_2) = (1, 2, 3)$.
+7. (B) In the fan of the worked example, remove $u_1$ and merge $\sigma_5$ and $\sigma_1$ into $\operatorname{Cone}(u_5, u_2)$. Check that this cone is smooth and that the new $b_i$ of $u_2, u_3, u_4, u_5$ are $0, 1, 0, -1$. Find a matrix of $\mathrm{GL}_2(\mathbb{Z})$ that carries this fan to the fan of $\mathbb{F}_1$ of Example 3.1.25. Then remove $u_3$ and show that the result is the fan of $\mathbb{P}^2$. (Answer: $\det(u_5, u_2) = 1$. The map $(x, y) \mapsto (x, y - x)$ has determinant $1$ and carries $u_2, u_3, u_4, u_5$ to $e_1, e_2, -e_1 + e_2, -e_2$, the rays of $\mathbb{F}_1$. After the removal of $u_3$ the rays are $u_2, u_4, u_5$ with $u_2 + u_4 + u_5 = 0$, and the three cones have determinant $1$.)
+8. (C) Show that a smooth complete fan in $\mathbb{R}^2$ with $r$ rays satisfies $\sum_i b_i = 3r - 12$, and that if $r \ge 5$ some $b_i$ equals $1$. Check both statements on the worked example. (Hint: for the second, see Cox-Little-Schenck, Theorem 10.4.3, which builds every such fan from $\mathbb{P}^2$ or $\mathbb{F}_a$ by star subdivisions at sums $u_i + u_{i+1}$.)
 
 ### Lean
 
@@ -99,9 +119,10 @@ structure Fan (n : ℕ) where
   inter_face : ∀ σ ∈ cones, ∀ τ ∈ cones, PointedCone.IsFaceOf (σ ⊓ τ) σ
 ```
 
-- Status: the definition and the instances are in the project library. `MinimalModel.Toric.Fan.bot_mem` and `MinimalModel.Toric.Fan.inf_mem` prove Proposition 3.1.20 except its last sentence. The fans `MinimalModel.Toric.Fan.trivial`, `MinimalModel.Toric.Fan.ofCone`, `MinimalModel.Toric.Fan.affine`, `MinimalModel.Toric.P1.fan` and `MinimalModel.Toric.P2.fan` are instances. Check F2 of spec 06.3 asks for such instances, so that the hypotheses of a statement about fans can hold. The separation lemma is not yet in Lean.
+- Status: the definition is in `MinimalModel/Toric/Fan.lean`. `MinimalModel.Toric.Fan.bot_mem` and `MinimalModel.Toric.Fan.inf_mem` prove Proposition 3.1.20 except its last sentence. The fans `MinimalModel.Toric.Fan.trivial`, `MinimalModel.Toric.Fan.ofCone`, `MinimalModel.Toric.Fan.affine` (in `Fan.lean`), `MinimalModel.Toric.P1.fan`, `MinimalModel.Toric.P2.fan` (in `MinimalModel/Toric/Examples.lean`) and `MinimalModel.Toric.BlowUpP2.fan` (in `MinimalModel/Fidelity/ToricBlowUpPlane.lean`) are instances. Check F2 of spec 06.3 asks for such instances, so that the hypotheses of a statement about fans can hold. The separation lemma is `MinimalModel.Toric.Fan.exists_separating` (in `MinimalModel/Toric/Separation.lean`).
 - Fidelity: axiom 2 is stated for the first cone only, `inter_face`, and `MinimalModel.Toric.Fan.inter_face_right` gives it for the second. The lattice is always $\mathbb{Z}^n \subset \mathbb{R}^n$. A cone of the Lean library is simplicial if it is spanned by some linearly independent lattice points, `MinimalModel.Toric.IsSimplicial`. This agrees with Definition 3.1.19, since such points lie on the rays of the cone.
-- No node of the map covers this section. The fans of $\mathbb{P}^2$ and $\mathbb{F}_n$ are not yet in Lean.
+- Examples: the fan of $\mathbb{P}^2$ in Example 3.1.24 is `MinimalModel.Toric.P2.fan`, with `MinimalModel.Toric.P2.isComplete`, `MinimalModel.Toric.P2.isSimplicialFan`, the smoothness of two of its cones `MinimalModel.Toric.P2.isLatticeBasis_e1_e2` and `MinimalModel.Toric.P2.isLatticeBasis_e0_e2`, and the relation $u_0 + u_1 + u_2 = 0$ as `MinimalModel.Toric.P2.wall_relation`. The fan of $\mathbb{F}_1$ is `MinimalModel.Toric.BlowUpP2.fan`, with `MinimalModel.Toric.BlowUpP2.isComplete` and `MinimalModel.Toric.BlowUpP2.isSimplicialFan`. The fans of $\mathbb{F}_n$ for $n \ne 1$ and of the weighted projective planes are not yet in Lean.
+- No node of the map covers this section.
 
 ### Notes and history
 
