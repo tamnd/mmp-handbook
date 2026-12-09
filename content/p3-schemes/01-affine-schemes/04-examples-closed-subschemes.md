@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## Examples and closed subschemes
 
+A closed subset of $\operatorname{Spec} A$ is $V(I)$ for an ideal $I$, and many ideals give the same set. This section answers the question of what the ideal adds to the set: it makes $V(I)$ a scheme $\operatorname{Spec} A/I$, and this scheme counts multiplicities. The example counts them where a line meets a cuspidal curve.
+
+### A worked example
+
+Let $k$ be a field and $C = V(y^2 - x^3) \subset \mathbb{A}^2_k$, the cuspidal cubic of Example P3.1.38. Cut it with the line $L_\lambda = V(y - \lambda x)$ through the origin, for $\lambda \in k$. The scheme-theoretic intersection is the closed subscheme $V(y^2 - x^3, \ y - \lambda x)$, with ring
+$$k[x, y]/(y^2 - x^3, \ y - \lambda x) \cong k[x]/(\lambda^2 x^2 - x^3) = k[x]/\big(x^2 (\lambda^2 - x)\big),$$
+by putting $y = \lambda x$. This ring has dimension $3$ over $k$, with basis $1, x, x^2$.
+
+For $\lambda \neq 0$ the factors $x^2$ and $\lambda^2 - x$ are coprime, and the Chinese remainder theorem gives
+$$k[x]/\big(x^2 (\lambda^2 - x)\big) \cong k[x]/(x^2) \times k.$$
+So the support is two points, the origin and $(\lambda^2, \lambda^3)$. At the origin the subscheme is $\operatorname{Spec} k[x]/(x^2)$, a point of length $2$: every line through the cusp meets $C$ there with multiplicity at least $2$, because the cusp is a singular point of multiplicity $2$. For $\lambda = 0$ the ring is $k[x]/(x^3)$, one point of length $3$: the line $y = 0$ is the tangent line at the cusp. The vertical line $x = 0$ gives $k[x, y]/(y^2 - x^3, x) = k[y]/(y^2)$, of length $2$. The third point is at infinity: on the projective closure $y^2 z = x^3$ of Section 2.2, the line $x = 0$ also passes through the point $[0 : 1 : 0]$.
+
+The reduced subscheme on the same support forgets the lengths. For $\lambda \neq 0$ its ideal is the radical $(y - \lambda x, \ x(\lambda^2 - x))$, and its ring is $k \times k$. The total length $3$ for every line through the origin is the degree of $C$: this is the scheme form of Bezout's theorem for a line and a cubic.
+
 ### Statement
 
 A quotient $A \to A/I$ is the ring of functions on a closed piece of $\operatorname{Spec} A$, the piece where the functions in $I$ vanish. Different ideals with the same radical give the same closed set and different rings of functions. The scheme remembers the ring.
@@ -26,7 +40,7 @@ Chapter 3 defines closed subschemes of any scheme and proves that every closed s
 2. The map of sheaves $i^\# \colon \mathcal{O}_{\operatorname{Spec} A} \to i_* \mathcal{O}_{\operatorname{Spec} A/I}$ is surjective. Its stalk at $\mathfrak{p}$ is $A_\mathfrak{p} \to A_\mathfrak{p}/I A_\mathfrak{p}$ for $\mathfrak{p} \in V(I)$, and the stalk of the target is $0$ for $\mathfrak{p} \notin V(I)$.
 3. For ideals $I, J$, the closed subschemes $V(I)$ and $V(J)$ have the same support if and only if $\sqrt{I} = \sqrt{J}$, and they are equal as subschemes, that is, isomorphic over $\operatorname{Spec} A$, if and only if $I = J$.
 
-Lean: Mathlib `PrimeSpectrum.isClosedEmbedding_comap_of_surjective` and `PrimeSpectrum.range_comap_of_surjective` for part 1, and `AlgebraicGeometry.IsClosedImmersion.spec_of_surjective` for the statement that the morphism is a closed immersion (proved in Mathlib). Part 3 on supports is `PrimeSpectrum.zeroLocus_radical` with `PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical`. The equality of subschemes is not in Lean as stated.
+Lean: Mathlib `PrimeSpectrum.isClosedEmbedding_comap_of_surjective` and `range_comap_of_surjective` (in the root namespace) for part 1, and `AlgebraicGeometry.IsClosedImmersion.spec_of_surjective` for the statement that the morphism is a closed immersion (proved in Mathlib). Part 3 on supports is `PrimeSpectrum.zeroLocus_radical` with `PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical`. The equality of subschemes is not in Lean as stated.
 
 **Proposition P3.1.33 (reduced affine schemes).** The scheme $\operatorname{Spec} A$ is *reduced*, that is, every ring $\mathcal{O}(U)$ has no nonzero nilpotents, if and only if $A$ is reduced. The morphism $X_{\mathrm{red}} \to X$ is a homeomorphism, and $X_{\mathrm{red}}$ is reduced.
 
@@ -81,10 +95,11 @@ Part 3. The supports are $V(I)$ and $V(J)$, and $V(I) = V(J)$ if and only if $\s
 5. (B) Let $I = (y^2, xy) \subseteq k[x, y]$. Show that $I = (y) \cap (x, y)^2$ and that $I = (y) \cap (x, y^2)$, so a primary decomposition is not unique. Show that the associated primes, $(y)$ and $(x, y)$, are the same for both decompositions.
 6. (B) Let $X = \operatorname{Spec} A$ and let $I, J$ be ideals. Show that the closed subscheme $V(I + J)$ is the scheme-theoretic intersection and $V(I \cap J)$ is the scheme-theoretic union in the following sense: $V(I + J)$ is the largest closed subscheme contained in both, and $V(I \cap J)$ is the smallest closed subscheme that contains both. Compute $V(I J)$ and $V(I \cap J)$ for $I = (x)$, $J = (x, y)$ in $k[x, y]$, and show they differ.
 7. (C) Let $k$ be algebraically closed and $A$ a finitely generated $k$-algebra. Show that the map $Z \mapsto Z \cap \operatorname{Specm} A$ is a bijection from the closed sets of $\operatorname{Spec} A$ to the closed sets of the classical variety $\operatorname{Specm} A$ of P0, and that it identifies the irreducible closed sets with the points of $\operatorname{Spec} A$. (Use Proposition P3.1.35.)
+8. (B) Let $k$ be a field of characteristic not $2$, $N = V(y^2 - x^2(x + 1))$ the nodal cubic of Example P3.1.37 and $L_\lambda = V(y - \lambda x)$. Compute the ring of $N \cap L_\lambda$ as in the worked example. Show that its part at the origin has length $2$ when $\lambda \neq \pm 1$ and length $3$ when $\lambda = \pm 1$, and explain the lines $y = \pm x$ geometrically.
 
 ### Lean
 
-Mathlib proves that a surjective ring map gives a closed immersion, `AlgebraicGeometry.IsClosedImmersion.spec_of_surjective`, and on spaces `PrimeSpectrum.isClosedEmbedding_comap_of_surjective` with the image `PrimeSpectrum.range_comap_of_surjective`. Reduced schemes are `AlgebraicGeometry.IsReduced`, and `AlgebraicGeometry.affine_isReduced_iff` is Proposition P3.1.33. Affine space is `AlgebraicGeometry.AffineSpace`, defined by its universal property, with `AlgebraicGeometry.AffineSpace.isoOfIsAffine` comparing it with $\operatorname{Spec}$ of a polynomial ring. The description of closed points over an algebraically closed field is not in Lean as stated for schemes. The handbook adds no `MinimalModel` node here.
+Mathlib proves that a surjective ring map gives a closed immersion, `AlgebraicGeometry.IsClosedImmersion.spec_of_surjective`, and on spaces `PrimeSpectrum.isClosedEmbedding_comap_of_surjective` with the image `range_comap_of_surjective`. Reduced schemes are `AlgebraicGeometry.IsReduced`, and `AlgebraicGeometry.affine_isReduced_iff` is Proposition P3.1.33. Affine space is `AlgebraicGeometry.AffineSpace`, defined by its universal property, with `AlgebraicGeometry.AffineSpace.isoOfIsAffine` comparing it with $\operatorname{Spec}$ of a polynomial ring. The description of closed points over an algebraically closed field is not in Lean as stated for schemes, but two parts of its proof are in mmp-lean: `MvPolynomial.le_of_X_sub_C_mem` in `MinimalModel/ForMathlib/MvPolynomialPoint.lean` says that if an ideal $I$ of $k[x_1, \dots, x_n]$ contains each $x_i - a_i$, then every proper ideal that contains $I$ is equal to $I$, so that $(x_1 - a_1, \dots, x_n - a_n)$ is maximal, and `AlgebraicGeometry.surjective_residue_germ_appTop` in `MinimalModel/ForMathlib/ClosedPointResidueField.lean` says that the residue field at a closed point of a scheme locally of finite type over an algebraically closed field $k$ is $k$. The affine spaces of the program are `MinimalModel.affineLine`, `MinimalModel.affinePlane` and `MinimalModel.affineSpace`, the schemes $\operatorname{Spec} k[T_0, \dots, T_{n-1}]$ of Definition P3.1.34 as normal varieties over $k$, and `MinimalModel.AffSpace.toPrime` reads a point of $\mathbb{A}^n_k$ as a prime ideal of the polynomial ring. The point $0$ of the line, the prime $(x)$, is `MinimalModel.zeroPoint` in `MinimalModel/Fidelity/AffineLine.lean`. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
