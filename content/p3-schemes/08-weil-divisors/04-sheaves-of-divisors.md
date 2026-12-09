@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## The sheaves O_X(D)
 
+Which rational functions have poles bounded by a given divisor, and how do these functions describe the effective divisors in its class? This section turns the condition $\operatorname{div}(f) + D \geq 0$ into a sheaf $\mathcal{O}_X(D)$, and its global sections into the linear system $|D|$. The worked example computes both for a divisor on the plane that is not effective.
+
+### A worked example
+
+Let $k$ be a field, $X = \mathbb{P}^2_k$ with coordinates $x_0, x_1, x_2$, $L_i = V_+(x_i)$, and $u = x_1/x_0$, $v = x_2/x_0$ the coordinates on the chart $D_+(x_0) = \operatorname{Spec} k[u, v]$. Take $D = 2L_0 - L_1$. It is not effective, and its degree is $1$. By Theorem P3.8.29 below, the global sections of $\mathcal{O}_X(D)$ are the $f \in K^*$ with $\operatorname{div}(f) + D \geq 0$, together with $0$.
+
+The condition splits into two parts. Every prime divisor other than $L_0$ meets the chart $D_+(x_0)$, where $D$ restricts to $-V(u)$, since $L_1 \cap D_+(x_0) = V(u)$. So $f$ has no pole on the chart and vanishes along $V(u)$: by Proposition P3.8.4, $f = g$ is a polynomial in $k[u, v]$, and $u$ divides $g$. Along $L_0$ the condition is $\operatorname{ord}_{L_0}(g) \geq -2$. A polynomial $g$ of total degree $e$ is $G/x_0^e$ with $G$ its homogenization, which is not divisible by $x_0$, so $\operatorname{ord}_{L_0}(g) = -e$ by part 2 of Theorem P3.8.20. Hence
+$$\Gamma(X, \mathcal{O}_X(2L_0 - L_1)) = \{ g \in k[u, v] : \deg g \leq 2, \ u \mid g \} = k u \oplus k u^2 \oplus k uv ,$$
+a space of dimension $3$.
+
+Part 3 of Proposition P3.8.28 explains the answer. The function $1/u = x_0/x_1$ has $\operatorname{div}(1/u) = L_0 - L_1$, so $D - \operatorname{div}(1/u) = L_0$, and multiplication by $1/u$ maps the sections of $\mathcal{O}_X(D)$ onto the sections of $\mathcal{O}_X(L_0)$:
+$$\frac{1}{u} \cdot \operatorname{span}(u, u^2, uv) = \operatorname{span}(1, u, v) = \Gamma(X, \mathcal{O}_X(L_0)),$$
+the space of Proposition P3.8.30 for $d = 1$.
+
+Now the linear system. A nonzero section is $f = u(a + bu + cv)$ with $(a, b, c) \neq 0$. With $\ell = V_+(a x_0 + b x_1 + c x_2)$, one has $\operatorname{div}(a + bu + cv) = \operatorname{div}((a x_0 + b x_1 + c x_2)/x_0) = \ell - L_0$, and $\operatorname{div}(u) = L_1 - L_0$, so
+$$\operatorname{div}(f) + D = (L_1 - L_0) + (\ell - L_0) + 2L_0 - L_1 = \ell .$$
+So $|2L_0 - L_1|$ is the set of all lines of the plane, parametrized by $(a : b : c)$, as part 3 of Theorem P3.8.29 predicts: the projective space of lines in a space of dimension $3$ is a plane. The member $L_1$ itself comes from $f = u^2$. A divisor that is not effective can have a linear system full of effective members, and the sections only depend on the class of $D$.
+
 ### Statement
 
 In this section $X$ is a normal integral Noetherian scheme with function field $K$. Write $\mathcal{K}$ for the constant sheaf $K$ on $X$, the quasi-coherent sheaf of Example P3.5.5. For an open $U$ and $D \in \operatorname{Div}(X)$, write $D|_U$ for the image of $D$ in $\operatorname{Div}(U)$ (Theorem P3.8.13).
@@ -43,11 +61,11 @@ Lean: not in Lean as stated.
 2. The map $f \mapsto \operatorname{div}(f) + D$ induces a bijection from $(\Gamma(X, \mathcal{O}_X(D)) \setminus \{0\})/\mathcal{O}_X(X)^*$ to the set $|D|$ of effective divisors linearly equivalent to $D$, the *complete linear system* of $D$.
 3. If $X$ is a scheme over a field $k$ with $\mathcal{O}_X(X)^* = k^*$, for example $X = \mathbb{P}^n_k$, then $|D|$ is the set of $k$-points of the projective space of lines in $\Gamma(X, \mathcal{O}_X(D))$.
 
-Lean: not in Lean as stated.
+Lean: on a normal variety, part 1 is mmp-lean `MinimalModel.sections_eq_RRSpace`, and one direction of part 2 is `MinimalModel.exists_isLinSysMember` (theorems). Part 3 is not in Lean as stated.
 
 **Proposition P3.8.30 (divisors on projective space).** Let $H = V_+(x_0) \subseteq \mathbb{P}^n_k$ and $d \in \mathbb{Z}$. The map $F \mapsto F/x_0^d$ on homogeneous elements of degree $d$ of the localizations $S_{x_i}$ defines an isomorphism $\mathcal{O}_{\mathbb{P}^n}(d) \to \mathcal{O}_{\mathbb{P}^n}(dH)$. So $\Gamma(\mathbb{P}^n_k, \mathcal{O}(dH)) = \{F/x_0^d : F \in S_d\}$, and for $d \geq 0$, $|dH|$ is the set of hypersurfaces of degree $d$, counted with multiplicity.
 
-Lean: not in Lean as stated.
+Lean: for $n = 2$, the description of the global sections is mmp-lean `MinimalModel.mem_sections_planeLine_iff` and `MinimalModel.sections_planeLine_eq_bot` (theorems). The isomorphism of sheaves is not in Lean as stated.
 
 ### Proof in words
 
@@ -94,10 +112,13 @@ The sheaf $\mathcal{O}_X(D)$ consists of the rational functions whose poles are 
 5. (B) Let $D$ be locally principal and $E$ any divisor. Show that $\mathcal{O}_X(D) \otimes \mathcal{O}_X(E) \to \mathcal{O}_X(D + E)$ is an isomorphism.
 6. (B) Let $X = \mathbb{P}^1 \times \mathbb{P}^1$ and $D$ a divisor of bidegree $(a, b)$ with $a, b \geq 0$. Show that $\Gamma(X, \mathcal{O}_X(D))$ is isomorphic to the space of bihomogeneous polynomials of bidegree $(a, b)$, of dimension $(a + 1)(b + 1)$.
 7. (C) Let $\mathcal{F} \subseteq \mathcal{K}$ be a coherent subsheaf with $\mathcal{F} \neq 0$ such that $\mathcal{F}(U) \to \mathcal{F}(U \setminus Z)$ is bijective for every open $U$ and every closed $Z$ of codimension at least $2$. Show that $\mathcal{F} = \mathcal{O}_X(D)$ for a unique divisor $D$. Use Theorem P1.11.24 on affine opens.
+8. (B) Let $X = \operatorname{Spec} A$ with $A = k[x, y, z]/(xy - z^3)$, the cone $X_3$ of Proposition P3.8.22, and $L = V(x, z)$, $M = V(y, z)$. Show that $\operatorname{div}(x) = 3L$, $\operatorname{div}(z) = L + M$ and $\operatorname{div}(y) = 3M$. Show that $\Gamma(\mathcal{O}_X(-L)) = (x, z)$, $\Gamma(\mathcal{O}_X(-2L)) = (x, z^2)$, $\Gamma(\mathcal{O}_X(L)) = A + A \cdot y/z$ and $\Gamma(\mathcal{O}_X(2L)) = A + A \cdot y/z^2$. Show that $L$ and $2L$ are not locally principal at the vertex, while $3L$ is. (Hint: at the generic point of $L$ the function $y$ is a unit and $z$ is a uniformizer. Multiplication by $z^m$ maps $\mathcal{O}_X(mL)$ onto $\mathcal{O}_X(-mM)$. If $2L = \operatorname{div}(f)$ near the vertex, then $g = x/f$ is regular there and $x = fg$ with $f$ and $g$ in the maximal ideal $\mathfrak{m}$ of the vertex, while $x \notin \mathfrak{m}^2$.)
 
 ### Lean
 
-Mathlib has no sheaf $\mathcal{O}_X(D)$ of a Weil divisor, no divisorial sheaves and no linear systems of Weil divisors. The twisting sheaves $\mathcal{O}(d)$ of projective space are also not in Mathlib, so Proposition P3.8.30 is not in Lean as stated. For rings, divisorial fractional ideals are not in Mathlib either. The handbook adds no `MinimalModel` node here.
+Mathlib has no sheaf $\mathcal{O}_X(D)$ of a Weil divisor, no divisorial sheaves and no linear systems of Weil divisors. The twisting sheaves $\mathcal{O}(d)$ of projective space are also not in Mathlib. For rings, divisorial fractional ideals are not in Mathlib either.
+
+mmp-lean works with the global sections of $\mathcal{O}_X(D)$ on a normal variety, as a $k$-subspace of the function field. In `MinimalModel/Statements/Basic.lean`, `MinimalModel.sections` is the span of the nonzero $f$ with $D + \operatorname{div}(f) \geq 0$, `MinimalModel.h0` is its dimension, `MinimalModel.Divisor.roundDown` is the round down $\lfloor mD \rfloor$ of an $\mathbb{R}$-divisor, and `MinimalModel.IsCartier` says that a divisor is locally principal at every point, the condition of part 6 of Proposition P3.8.28. In `MinimalModel/Statements/LinearSystems.lean`, `MinimalModel.RRSpace` is the set of these functions with $0$, with `MinimalModel.mem_RRSpace_iff`, and `MinimalModel.IsLinSysMember` says that $E = D + \operatorname{div}(f)$ is the member of $|D|$ given by $f$. In `MinimalModel/Surface/Sections.lean`, `MinimalModel.sections_eq_RRSpace` says that the span adds nothing, which is part 1 of Theorem P3.8.29, `MinimalModel.sections_mono` is the inclusion of part 2 of Proposition P3.8.28 on global sections, `MinimalModel.sections_sub_eq_map` is part 3 on global sections, multiplication by $f$ mapping the sections of $D$ onto those of $D - \operatorname{div}(f)$, as in the worked example, and `MinimalModel.h0_eq_of_isPrincipal_sub` says that linearly equivalent divisors have the same $h^0$. `MinimalModel.exists_isLinSysMember` in `MinimalModel/Surface/PrincipalDivisor.lean` gives the effective member of $|D|$ of a nonzero section. For the plane, `MinimalModel/Fidelity/ProjectivePlaneSections.lean` proves the global part of Proposition P3.8.30: `MinimalModel.mem_sections_planeLine_iff` says that for $d \geq 0$ the sections of $d L_0$ are the polynomials of total degree at most $d$ in the chart coordinates, `MinimalModel.sections_planeLine_eq_bot` says that there are none for $d < 0$, and `MinimalModel.h0_projectivePlane` says that $h^0(D) = \binom{\deg D + 2}{2}$ for every divisor $D$ of $\mathbb{P}^2_k$, read as $0$ for $\deg D < 0$. For $D = 2L_0 - L_1$ of the worked example this gives $3$. The sheaves themselves, parts 1, 4, 5 and 6 of Proposition P3.8.28 and part 3 of Theorem P3.8.29 are not in Lean as stated.
 
 ### Notes and history
 
