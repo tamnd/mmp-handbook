@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Stalks and affine schemes
 
+What does $\operatorname{Spec} A$ look like near one point? This section answers with the stalk $A_\mathfrak{p}$ and the residue field $\kappa(\mathfrak{p})$, in which a function takes its value at $\mathfrak{p}$. The example computes both at three kinds of points of one scheme.
+
+### A worked example
+
+Let $k$ be a field, $A = k[x, y]/(xy)$ and $X = \operatorname{Spec} A$, the two axes of Section 1.1. Take the function $f = x + y$ and three points on the $x$-axis.
+
+The origin $\mathfrak{m} = (x, y)$. Here $A/\mathfrak{m} = k$, so $\kappa(\mathfrak{m}) = k$, and $f(\mathfrak{m}) = 0$. The stalk $A_\mathfrak{m}$ is not a domain. Indeed $x \cdot y = 0$, and $x \neq 0$ in $A_\mathfrak{m}$: an element $s \notin \mathfrak{m}$ is $s = c + x a(x) + y b(y)$ with $c \neq 0$, and $s x = x (c + x a(x)) \neq 0$ in $A$. In the same way $y \neq 0$ in $A_\mathfrak{m}$. So both axes pass through the origin, and the stalk sees both.
+
+The closed point $\mathfrak{n} = (x - 1, y)$. Here $x \notin \mathfrak{n}$, so $x$ is a unit in $A_\mathfrak{n}$, and $y = x^{-1} \cdot xy = 0$ there. So
+$$A_\mathfrak{n} = (A/(y))_{(x - 1)} = k[x]_{(x - 1)},$$
+a discrete valuation ring, the local ring of a line at a point. Its residue field is $k$, and $f(\mathfrak{n}) = 1 + 0 = 1$.
+
+The generic point $\mathfrak{p} = (y)$ of the $x$-axis. It is a prime, since $A/(y) = k[x]$ is a domain. Again $x \notin \mathfrak{p}$, so $y = 0$ in $A_\mathfrak{p}$, and
+$$A_\mathfrak{p} = k[x]_{(0)} = k(x) = \kappa(\mathfrak{p}).$$
+The value $f(\mathfrak{p})$ is $x \in k(x)$, a function and not a number. The three values $0 \in k$, $1 \in k$ and $x \in k(x)$ lie in three residue fields, as in the text after Definition P3.1.12. Finally, $\mathfrak{n}$ lies in $D(x)$, and by Proposition P3.1.13 the open set $D(x)$ is the affine scheme $\operatorname{Spec} A_x = \operatorname{Spec} k[x, x^{-1}]$, the punctured $x$-axis.
+
 ### Statement
 
 Let $A$ be a ring and $X = \operatorname{Spec} A$ with its structure sheaf $\mathcal{O}_X$ (Section 1.1). For a point $\mathfrak{p}$ write $A_\mathfrak{p}$ for the localization at the complement of $\mathfrak{p}$, a local ring with maximal ideal $\mathfrak{p} A_\mathfrak{p}$ (Corollary P1.2.7), and
@@ -81,10 +97,11 @@ $\varphi$ is surjective: an element $m/s$ of $M_\mathfrak{p}$ with $s \notin \ma
 5. (B) Let $A = k[x, y]/(y^2, xy)$ as in Example P3.1.19. For each point $\mathfrak{p}$ of $\operatorname{Spec} A$, decide whether $\mathcal{O}_{X, \mathfrak{p}}$ is reduced. Show that the set of points where the stalk is not reduced is closed.
 6. (B) Let $e \in A$ be idempotent. Show that $D(e) = V(1 - e)$ is open and closed, that $A_e \cong A/(1 - e)$, and that $\operatorname{Spec} A$ is the disjoint union of the affine schemes $\operatorname{Spec} A_e$ and $\operatorname{Spec} A_{1 - e}$ as locally ringed spaces.
 7. (B) Let $X$ be an affine scheme and $f \in \Gamma(X, \mathcal{O}_X)$. Define $X_f = \{x : f(x) \neq 0\}$. Show that $X_f$ is affine with ring $\Gamma(X, \mathcal{O}_X)_f$. (Reduce to Proposition P3.1.13 by an isomorphism $X \cong \operatorname{Spec} A$.)
+8. (B) Let $A = k[x, y]/(xy)$ and $U = D(x) \cup D(y)$, as in the worked example. Show that $U = D(x + y)$, so $U$ is affine. Show that $e = x/(x + y)$ is an idempotent of $A_{x + y}$, and that $A_{x + y} \cong k[x, x^{-1}] \times k[y, y^{-1}]$, in agreement with Section 1.1. (Hint: $x^2 = x(x + y)$ in $A$.)
 
 ### Lean
 
-Mathlib has the stalk isomorphism as `AlgebraicGeometry.Spec.stalkIso`, the locally ringed space $\operatorname{Spec} A$ as `AlgebraicGeometry.Spec.locallyRingedSpaceObj`, and the scheme as `AlgebraicGeometry.Spec`. A scheme is affine if the map to $\operatorname{Spec}$ of its global sections is an isomorphism, `AlgebraicGeometry.IsAffine`; this is equivalent to Definition P3.1.12 by the theorem of Section 1.3. The isomorphism of Proposition P3.1.13 is `AlgebraicGeometry.basicOpenIsoSpecAway`. The criterion for units is `AlgebraicGeometry.RingedSpace.isUnit_of_isUnit_germ`. The value of a section at a point and the residue field are `AlgebraicGeometry.Scheme.residueField` with the map `AlgebraicGeometry.Scheme.residue`. The handbook adds no `MinimalModel` node here.
+Mathlib has the stalk isomorphism as `AlgebraicGeometry.Spec.stalkIso`, the locally ringed space $\operatorname{Spec} A$ as `AlgebraicGeometry.Spec.locallyRingedSpaceObj`, and the scheme as `AlgebraicGeometry.Spec`. A scheme is affine if the map to $\operatorname{Spec}$ of its global sections is an isomorphism, `AlgebraicGeometry.IsAffine`; this is equivalent to Definition P3.1.12 by the theorem of Section 1.3. The isomorphism of Proposition P3.1.13 is `AlgebraicGeometry.basicOpenIsoSpecAway`. The criterion for units is `AlgebraicGeometry.RingedSpace.isUnit_of_isUnit_germ`. The value of a section at a point and the residue field are `AlgebraicGeometry.Scheme.residueField` with the map `AlgebraicGeometry.Scheme.residue`. mmp-lean computes the stalks of its first examples with Theorem P3.1.11. In `MinimalModel/Fidelity/AffineLine.lean`, `MinimalModel.isNormalScheme_affineLine` says that each stalk of $\operatorname{Spec} k[x]$ is integrally closed, because it is a localization of the principal ideal domain $k[x]$. In `MinimalModel/Fidelity/Point.lean`, `MinimalModel.isNormalScheme_spec` proves that the stalks of $\operatorname{Spec} k$ are integrally closed by identifying each of them with $k$ through `AlgebraicGeometry.Spec.stalkIso`, and `MinimalModel.pointVariety` is the point $\operatorname{Spec} k$ of Example P3.1.15 as a variety. The fact of that example for an open set of any scheme, that an affine open set whose ring of sections is a field has at most one point, is `AlgebraicGeometry.IsAffineOpen.subsingleton_of_isField` in `MinimalModel/ForMathlib/AffineOpenField.lean`. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

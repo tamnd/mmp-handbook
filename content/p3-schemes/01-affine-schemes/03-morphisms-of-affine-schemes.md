@@ -12,6 +12,26 @@ reviewed_by: []
 ---
 ## Morphisms into affine schemes
 
+How is a morphism into $\operatorname{Spec} A$ given? This section shows that it is given by a ring map from $A$ to the global functions, and that the point map and the map of sheaves can be read off from this ring map. The example reads them off for one map of lines.
+
+### A worked example
+
+Let $k$ be an algebraically closed field of characteristic not $2$, and let $\varphi \colon k[x] \to k[t]$ be the ring map with $x \mapsto t^2$. It gives the morphism $\pi = \operatorname{Spec} \varphi \colon \mathbb{A}^1_k \to \mathbb{A}^1_k$, from the $t$-line to the $x$-line.
+
+The point map. A closed point $(t - a)$ maps to
+$$\varphi^{-1}(t - a) = \{g \in k[x] : g(a^2) = 0\} = (x - a^2),$$
+since $\varphi(g) = g(t^2)$ vanishes at $t = a$ exactly when $g(a^2) = 0$. The generic point $(0)$ maps to $\varphi^{-1}(0) = (0)$, because $\varphi$ is injective. So $\pi$ is $a \mapsto a^2$ on closed points.
+
+The preimage of a point. The primes of $k[t]$ over $(x - b)$ are the primes that contain $t^2 - b$, and they are the points of $\operatorname{Spec} k[t]/(t^2 - b)$. For $b \neq 0$, let $c$ be a square root of $b$. Then $c \neq -c$, and by the Chinese remainder theorem
+$$k[t]/(t^2 - b) = k[t]/((t - c)(t + c)) \cong k \times k,$$
+two reduced points $t = \pm c$. For $b = 0$ the ring is $k[t]/(t^2)$, one point with a nilpotent. Chapter 3 calls these rings the fibres of $\pi$.
+
+The map of sheaves. On the basic open set $D(x)$ the map is $A_x \to B_{\varphi(x)}$, that is,
+$$k[x, x^{-1}] \to k[t, t^{-2}] = k[t, t^{-1}], \qquad x \mapsto t^2,$$
+and $\pi^{-1}(D(x)) = D(t^2) = D(t)$. At the point $(t)$ the map on stalks is $k[x]_{(x)} \to k[t]_{(t)}$, $x \mapsto t^2$. It is local, since $t^2 \in (t)$. The maximal ideal $(x)$ generates the ideal $(t^2)$, not the maximal ideal $(t)$: the map is ramified at $t = 0$.
+
+The theorem in the other direction. The morphism $\pi$ corresponds to the global function $t^2$ on the $t$-line. The proof of Theorem P3.1.22 recovers the point map from it: $\pi(q) = \{g : g(t^2) \text{ vanishes at } q\}$. At $q = (t - 2)$ this is the set of $g$ with $g(4) = 0$, the ideal $(x - 4)$, as above.
+
 ### Statement
 
 Morphisms of locally ringed spaces are those of Definition P2.6.1: a continuous map $f \colon X \to Y$ with a map of sheaves of rings $f^\# \colon \mathcal{O}_Y \to f_* \mathcal{O}_X$ whose maps on stalks $f^\#_x \colon \mathcal{O}_{Y, f(x)} \to \mathcal{O}_{X, x}$ are local. Taking global sections, a morphism gives a ring map $f^\#_Y \colon \Gamma(Y, \mathcal{O}_Y) \to \Gamma(X, \mathcal{O}_X)$, and this is a functor $\Gamma$ from locally ringed spaces to rings, with the arrows reversed.
@@ -87,10 +107,11 @@ Naturality. For a morphism $h \colon X' \to X$, $\Phi(f \circ h) = h^\#_X \circ 
 5. (B) Let $k$ be a field and $A$ a finitely generated $k$-algebra. Compute the morphisms $\operatorname{Spec} k[\epsilon]/(\epsilon^2) \to \operatorname{Spec} A$ over $k$ that send the point to the origin, for $A = k[x, y]/(y^2 - x^3)$ and for $A = k[x, y]/(y^2 - x^2 - x^3)$. Compare the dimensions of the tangent spaces at the origin with the dimension of the curve.
 6. (B) Let $X$ be a locally ringed space and $c_X$ as in Corollary P3.1.24. Show that $c_X$ is a homeomorphism onto its image when $X$ is $\operatorname{Spec} A \setminus \{\mathfrak{m}\}$ for $A = k[x, y]$ and $\mathfrak{m} = (x, y)$, and that its image is not all of $\operatorname{Spec} \Gamma(X, \mathcal{O}_X)$. Conclude again that $X$ is not affine.
 7. (B) Show that the theorem gives a bijection between the morphisms $\operatorname{Spec} B \to \operatorname{Spec} A$ of locally ringed spaces and the ring maps $A \to B$, and that the morphisms of ringed spaces between them form a larger set when $B$ is a DVR and $A = B$. (Generalize Example P3.1.25.)
+8. (B) Let $k$ be an algebraically closed field of characteristic $2$, and $\varphi \colon k[x] \to k[t]$, $x \mapsto t^2$. Show that $\operatorname{Spec} \varphi$ is a bijection and a homeomorphism, and that it is not an isomorphism. Compare with the worked example, where the characteristic is not $2$. (Hint: $t^2 - b = (t - c)^2$ when $c^2 = b$.)
 
 ### Lean
 
-Mathlib proves the adjunction between $\Gamma$ and $\operatorname{Spec}$ as `AlgebraicGeometry.ΓSpec.locallyRingedSpaceAdjunction` for locally ringed spaces and `AlgebraicGeometry.ΓSpec.adjunction` for schemes. The full faithfulness of $\operatorname{Spec}$ is `AlgebraicGeometry.Spec.fullyFaithful`, with the bijection `AlgebraicGeometry.Spec.homEquiv`, and the equivalence of affine schemes with the opposite of commutative rings is `AlgebraicGeometry.AffineScheme.equivCommRingCat`. The map $c_X$ is `AlgebraicGeometry.Scheme.toSpecΓ`, and Mathlib takes the condition that it is an isomorphism as the definition `AlgebraicGeometry.IsAffine`. The handbook adds no `MinimalModel` node here.
+Mathlib proves the adjunction between $\Gamma$ and $\operatorname{Spec}$ as `AlgebraicGeometry.ΓSpec.locallyRingedSpaceAdjunction` for locally ringed spaces and `AlgebraicGeometry.ΓSpec.adjunction` for schemes. The full faithfulness of $\operatorname{Spec}$ is `AlgebraicGeometry.Spec.fullyFaithful`, with the bijection `AlgebraicGeometry.Spec.homEquiv`, and the equivalence of affine schemes with the opposite of commutative rings is `AlgebraicGeometry.AffineScheme.equivCommRingCat`. The map $c_X$ is `AlgebraicGeometry.Scheme.toSpecΓ`, and Mathlib takes the condition that it is an isomorphism as the definition `AlgebraicGeometry.IsAffine`. The morphism $\operatorname{Spec} \kappa(x) \to X$ of a point is `AlgebraicGeometry.Scheme.fromSpecResidueField`. In mmp-lean, `AlgebraicGeometry.SpecMap_residue_germ_appTop` in `MinimalModel/ForMathlib/ClosedPointResidueField.lean` is Example P3.1.26 for a scheme over $\operatorname{Spec} R$: for a morphism $f \colon X \to \operatorname{Spec} R$ and a point $x$, the composite $\operatorname{Spec} \kappa(x) \to X \to \operatorname{Spec} R$ is $\operatorname{Spec}$ of the ring map $R \to \Gamma(X, \mathcal{O}_X) \to \mathcal{O}_{X, x} \to \kappa(x)$. The varieties of mmp-lean carry their structure morphism to $\operatorname{Spec} k$ as in Example P3.1.29: for the affine line `MinimalModel.affineLine` and the affine space `MinimalModel.affineSpace` it is the morphism `AlgebraicGeometry.Spec.map` of the inclusion of $k$ in the polynomial ring. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
