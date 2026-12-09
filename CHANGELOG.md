@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- P0, Chapters 1 and 2 are revised for students. Each section opens with a worked example: the circle $x^2 + y^2 = 1$ through the chapters of P0, the log resolution of the cusp by three blow-ups, the plane blown up at two points with its two ends $\mathbb{P}^2$ and $\mathbb{P}^1 \times \mathbb{P}^1$, a plane with normal bundle $\mathcal{O}(-2)$ in a 3-fold with discrepancy $\frac12$, and the toric fan of the same surface. The grades (A), (B), (C) match Volume 0, every section has graded exercises, and the Lean column of the black boxes gives the predicate `MinimalModel.HasLogResolution` and the field `finiteDim` of `MinimalModel.IntersectionData`. The text now says that minimal models are a theorem for 4-folds (Moraga) and that two fibres of one ruling of $\mathbb{P}^1 \times \mathbb{P}^1$ do not meet, and it proves that $K_Z$ is not $\mathbb{Q}$-Cartier after a small contraction.
+
 ## v0.0.22 - 2026-12-03
 
 ### Changed
