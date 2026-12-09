@@ -12,6 +12,18 @@ reviewed_by: []
 ---
 ## Resolutions and derived functors
 
+This section answers the question: given a left exact functor, how does one build the functors that measure its failure to be exact, and why do they not depend on the choices made? It starts with one left exact functor on modules over the line, the sections supported at the origin, and computes its derived functors from an injective resolution.
+
+### A worked example
+
+Let $A = k[x]$ with $k$ a field. For an $A$-module $M$ let $\Gamma_0(M)$ be the submodule of elements killed by some power of $x$: the elements supported at the origin. A map of modules sends such elements to such elements, so $\Gamma_0$ is a functor, and it is left exact: if $0 \to M' \to M \to M''$ is exact, an element of $M$ supported at the origin that maps to $0$ in $M''$ comes from an element of $M'$, which is killed by the same power of $x$, since $M' \to M$ is injective. It is not exact: $\Gamma_0(A) = 0$, while $A \to A/(x)$ is onto and $\Gamma_0(A/(x)) = A/(x)$.
+
+To compute $R^i \Gamma_0(A)$, take the injective resolution $0 \to A \to k(x) \to k(x)/A \to 0$. Both $k(x)$ and its quotient are divisible, so they are injective $A$-modules by Section 2.4, since $A$ is a principal ideal domain. Apply $\Gamma_0$. No nonzero element of the field $k(x)$ is killed by $x^n$, so $\Gamma_0(k(x)) = 0$. An element of $k(x)/A$ is the class of $f/g$ with $f$ and $g$ coprime, and it is killed by $x^n$ exactly when $g$ divides $x^n f$, that is, when $g$ divides $x^n$. So $\Gamma_0(k(x)/A)$ is the module of classes of $f/x^m$, which is $k[x, x^{-1}]/k[x]$, with the $k$-basis $x^{-1}, x^{-2}, x^{-3}, \ldots$. The complex $\Gamma_0(I^\bullet)$ is $0 \to k[x, x^{-1}]/k[x]$ in degrees $0$ and $1$, and
+$$R^0 \Gamma_0(A) = 0, \qquad R^1 \Gamma_0(A) \cong k[x, x^{-1}]/k[x], \qquad R^i \Gamma_0(A) = 0 \text{ for } i \geq 2.$$
+The first derived functor is the module of principal parts $c_1 x^{-1} + \cdots + c_m x^{-m}$ at the origin: the polar parts of functions regular away from $0$. These are the *local cohomology* modules $H^i_{\{0\}}(\mathbb{A}^1, \mathcal{O})$.
+
+The long exact sequence of the theorem below can be checked on $0 \to A \xrightarrow{x} A \to A/(x) \to 0$. It reads $0 \to 0 \to 0 \to \Gamma_0(A/(x)) \to R^1 \Gamma_0(A) \xrightarrow{x} R^1 \Gamma_0(A) \to R^1 \Gamma_0(A/(x)) \to 0$. Multiplication by $x$ on $k[x, x^{-1}]/k[x]$ sends $x^{-j}$ to $x^{-j + 1}$, so it is onto, and its kernel is spanned by $x^{-1}$. This matches $\Gamma_0(A/(x)) = A/(x) \cong k$, and gives $R^1 \Gamma_0(A/(x)) = 0$.
+
 ### Statement
 
 Throughout, $\mathcal{A}$ and $\mathcal{B}$ are abelian categories and $F: \mathcal{A} \to \mathcal{B}$ is an additive functor.
@@ -98,10 +110,11 @@ So $u$ factors through $E^{n+1}/\operatorname{im} d_E^n$, which embeds in $E^{n+
 5. (B) Let $A$ be any object and $F = \operatorname{Hom}(A, -)$. Show that $A$ is projective if and only if $R^1 F(B) = 0$ for every $B$.
 6. (B) Show that a bounded below exact complex of injective objects is contractible. (Hint: split off the first term and induct.)
 7. (C) Let $k$ be a field and $A = k[x]/(x^2)$. Show that $0 \to k \to A \xrightarrow{x} A \xrightarrow{x} A \to \cdots$ is an injective resolution of the $A$-module $k$, using Section 2.4, Exercise 4. Deduce that the right derived functors of $\operatorname{Hom}_A(k, -)$ at $k$ are $k$ in every degree $i \geq 0$.
+8. (B) Keep the notation of the worked example. Use the long exact sequences of $0 \to A \xrightarrow{x - 1} A \to A/(x - 1) \to 0$ and of $0 \to A \xrightarrow{x^n} A \to A/(x^n) \to 0$ to show that $R^i \Gamma_0(A/(x - 1)) = 0$ for all $i$, and that $\Gamma_0(A/(x^n)) = A/(x^n)$ and $R^1 \Gamma_0(A/(x^n)) = 0$. (Hint: $x - 1$ acts bijectively on $k[x, x^{-1}]/k[x]$, since it is invertible modulo every power of $x$.)
 
 ### Lean
 
-Mathlib has injective and projective resolutions as `InjectiveResolution` and `ProjectiveResolution`, their existence `InjectiveResolution.of`, the comparison maps `InjectiveResolution.desc` with the homotopies `descHomotopy`, and the homotopy equivalence `InjectiveResolution.homotopyEquiv` between two resolutions. Derived functors are `Functor.rightDerived` and `Functor.leftDerived`. Mathlib defines them as the composite of an injective resolution functor into the homotopy category with cohomology, `Functor.rightDerivedToHomotopyCategory`, which is the proof of part 1 of the proposition. The identification $R^0 F \cong F$ is `Functor.rightDerivedZeroIsoSelf`. The long exact sequence for `rightDerived` is not yet in Mathlib; the long exact sequences of `Abelian.Ext` are. The handbook adds no `MinimalModel` node here.
+Mathlib has injective and projective resolutions as `InjectiveResolution` and `ProjectiveResolution`, their existence `InjectiveResolution.of`, the comparison maps `InjectiveResolution.desc` with the homotopies `descHomotopy`, and the homotopy equivalence `InjectiveResolution.homotopyEquiv` between two resolutions. Derived functors are `Functor.rightDerived` and `Functor.leftDerived`. Mathlib defines them as the composite of an injective resolution functor into the homotopy category with cohomology, `Functor.rightDerivedToHomotopyCategory`, which is the proof of part 1 of the proposition. The identification $R^0 F \cong F$ is `Functor.rightDerivedZeroIsoSelf`. The long exact sequence for `rightDerived` is not yet in Mathlib; the long exact sequences of `Abelian.Ext` are. The functors $R^i \Gamma_0$ of the worked example are local cohomology. Mathlib defines `localCohomology J i`, in `Mathlib/Algebra/Homology/LocalCohomology.lean`, as the direct limit of $\operatorname{Ext}^i(R/J^t, -)$ over $t$, which is another model of the derived functors of the elements killed by a power of $J$. The submodule of elements killed by one element $a$ is `Submodule.torsionBy`. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
