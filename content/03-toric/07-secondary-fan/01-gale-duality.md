@@ -12,6 +12,33 @@ reviewed_by: []
 ---
 ## Gale duality
 
+Which divisor classes on a projective simplicial toric variety are nef, ample or effective, and how can one read this off from the ray generators alone? This section answers it by passing from the rays $u_\rho$ in $N_{\mathbb{R}}$ to their Gale dual, the classes $[D_\rho]$ in $N^1(X)$.
+
+### A worked example
+
+Take the blow-up $X$ of $\mathbb{P}^3$ along the torus-invariant line $V(\operatorname{Cone}(e_1, e_2))$, the threefold of the worked example of Section 6.3. Its rays are $U = (e_0, e_1, e_2, e_3, v)$ in $N = \mathbb{Z}^3$, with $e_0 = -e_1 - e_2 - e_3$ and $v = e_1 + e_2$, so $r = 5$, $n = 3$, and the space of classes has dimension $r - n = 2$. The relations among the five vectors have the basis
+
+$$f_1 = (1, 0, 0, 1, 1), \text{ from } e_0 + e_3 + v = 0, \qquad f_2 = (0, 1, 1, 0, -1), \text{ from } e_1 + e_2 - v = 0.$$
+
+These are the classes of the two extremal rays of $NE(X)$ found in Section 6.3: $f_2$ is a fibre of the exceptional divisor $E = D_v$ over the line, and $f_1$ is a line in a fibre of the morphism $X \to \mathbb{P}^1$ given by the planes through the line. Identify $G_U$ with $\mathbb{R}^2$ by $g \mapsto (\langle g, f_1 \rangle, \langle g, f_2 \rangle)$. The coordinates of $\beta_\rho$ are the entries of $f_1$ and $f_2$ at $\rho$:
+
+$$\beta_0 = \beta_3 = (1, 0), \qquad \beta_1 = \beta_2 = (0, 1), \qquad \beta_v = (1, -1).$$
+
+So the class of $\sum_\rho a_\rho D_\rho$ is $(a_0 + a_3 + a_v, \ a_1 + a_2 - a_v)$. A principal divisor $\operatorname{div}(\chi^m) = \sum_\rho \langle m, u_\rho \rangle D_\rho$ gets $(\langle m, e_0 + e_3 + v \rangle, \langle m, e_1 + e_2 - v \rangle) = (0, 0)$, as it must. In geometric terms, $D_0$ is the pullback $\pi^* H$ of the plane $x_0 = 0$, which does not contain the line, and $D_1$ is the strict transform of the plane $x_1 = 0$, which does, so $D_1 \sim \pi^* H - E$. Indeed $\beta_0 - \beta_v = (0, 1) = \beta_1$.
+
+Part 3 of Lemma 3.7.2 below computes such coordinates from a single maximal cone. For $\sigma = \operatorname{Cone}(e_0, e_1, e_3)$ and $D = D_0$, the form $m_I$ with $\langle m_I, e_0 \rangle = -1$ and $\langle m_I, e_1 \rangle = \langle m_I, e_3 \rangle = 0$ is the second coordinate function $e_2^*$. The divisor $D_0 + \operatorname{div}(\chi^{e_2^*}) = D_0 + (-D_0 + D_2 + D_v) = D_2 + E$ has coefficient zero on the rays of $\sigma$, and so $[D_0] = \beta_2 + \beta_v$, which is $(0, 1) + (1, -1) = (1, 0)$.
+
+Now Theorem 3.7.3. The six maximal cones of $X$ and the complements of their sets of rays are:
+
+- $\operatorname{Cone}(e_0, e_1, v)$, $\operatorname{Cone}(e_0, v, e_2)$, $\operatorname{Cone}(e_1, v, e_3)$ and $\operatorname{Cone}(v, e_2, e_3)$, with the complements $\{e_2, e_3\}$, $\{e_1, e_3\}$, $\{e_0, e_2\}$ and $\{e_0, e_1\}$, which all give $\operatorname{Cone}((1, 0), (0, 1))$;
+- $\operatorname{Cone}(e_0, e_1, e_3)$ and $\operatorname{Cone}(e_0, e_2, e_3)$, with the complements $\{e_2, v\}$ and $\{e_1, v\}$, which give $\operatorname{Cone}((0, 1), (1, -1)) = \{(x, y) : x \ge 0, \ x + y \ge 0\}$.
+
+The quadrant lies in the second cone, so
+
+$$\operatorname{Nef}(X) = \operatorname{Cone}(\beta_0, \beta_1) = \{x \ge 0, \ y \ge 0\}, \qquad \operatorname{Eff}(X) = \operatorname{Cone}(B) = \operatorname{Cone}(\beta_1, \beta_v),$$
+
+and the ample cone is the open quadrant. The nef cone is the dual of $NE(X) = \operatorname{Cone}(f_1, f_2)$, since the coordinates are the pairings with $f_1$ and $f_2$. Each edge of the nef cone is a contraction: $\beta_0 = [\pi^* H]$ vanishes on $f_2$ and gives the blow-down $X \to \mathbb{P}^3$, and $\beta_1 = [\pi^* H - E]$ vanishes on $f_1$ and gives $X \to \mathbb{P}^1$. The class $\beta_1$ also spans an edge of the effective cone: it is the pullback of a point of $\mathbb{P}^1$, effective but not big. The other edge of $\operatorname{Eff}(X)$ is $\beta_v = [E]$, the class of the exceptional divisor, which has no other effective divisor in its class. Finally, $-K_X = \sum_\rho D_\rho$ has the class $\sum_\rho \beta_\rho = (3, 1)$, which is $4 [\pi^* H] - [E]$ and lies in the open quadrant. So $X$ is Fano, in accordance with $K_X \cdot f_1 = -3$ and $K_X \cdot f_2 = -1$ in Section 6.3.
+
 ### Statement
 
 A complete simplicial fan lives in $N_{\mathbb{R}}$, but its nef cone, its effective cone and the steps of its minimal model program live in $N^1(X) = \operatorname{Cl}(X) \otimes \mathbb{R}$. Gale duality is the bridge between the two spaces. It sends the list of ray generators $u_\rho \in N_{\mathbb{R}}$ to the list of divisor classes $[D_\rho] \in N^1(X)$, and it turns statements about subsets of the $u_\rho$ into statements about the complementary subsets of the $[D_\rho]$. This section sets up the duality and computes the nef, ample and effective cones of a projective simplicial toric variety in its terms.
@@ -43,7 +70,7 @@ Lean: not yet in Lean.
 2. If $X$ is projective, the ample cone of $X$ is $\bigcap_{\sigma} \operatorname{Cone}^\circ(\beta_\rho : \rho \notin \sigma(1))$, where $\operatorname{Cone}^\circ(\beta_\rho : \rho \in J)$ is the set of the sums $\sum_{\rho \in J} c_\rho \beta_\rho$ with all $c_\rho > 0$.
 3. The cone $\operatorname{Eff}(X) \subset N^1(X)$ of the classes of effective $\mathbb{R}$-divisors is $\operatorname{Cone}(B)$. It is a strongly convex rational polyhedral cone of dimension $r - n$.
 
-Lean: not yet in Lean.
+Lean: not yet in Lean in this form. The step of part 1 that identifies nefness on $X_\Sigma$ with convexity of the support function is `MinimalModel.Toric.Fan.isNef_toRDivisor_iff`, and the step of part 3 that moves a divisor to a torus-invariant one is `MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor`.
 
 For a maximal cone $\sigma$ the vectors $\beta_\rho$, $\rho \notin \sigma(1)$, form a basis of $G_U$ by part 3 of Lemma 3.7.2, since $\sigma$ is simplicial. So each cone in part 1 is simplicial of full dimension, and $\operatorname{Cone}^\circ$ in part 2 is its interior. The coordinates of $[D]$ in this basis are the numbers $a_\rho + \langle m_\sigma, u_\rho \rangle$, the coefficients of the effective divisor $D + \operatorname{div}(\chi^{m_\sigma})$, which vanishes on $U_\sigma$. Part 1 says that $D$ is nef if and only if all these divisors are effective.
 
@@ -105,11 +132,17 @@ Part 3. Every $\sum_\rho c_\rho D_\rho$ with $c \ge 0$ is effective, so $\operat
 4. (B) Show that $\operatorname{Cone}(U) = N_{\mathbb{R}}$ if and only if $U$ spans $N_{\mathbb{R}}$ and $R(U)$ contains a vector with all coordinates positive.
 5. (B) In the situation of Theorem 3.7.3, let $\rho$ be a ray. Show that $\beta_\rho$ spans an edge of $\operatorname{Eff}(X)$ if $D_\rho$ is contracted by a birational toric morphism to a projective toric variety, as in Theorem 3.5.15, part 4.
 6. (C) Let $\Sigma$ be complete simplicial. Show that the cone $\operatorname{Mov}(X) = \bigcap_\rho \operatorname{Cone}(\beta_{\rho'} : \rho' \neq \rho)$ is the set of classes $[D]$ such that for each $\rho$ some effective torus-invariant divisor in the class does not contain $D_\rho$, and show that $\operatorname{Nef}(X) \subseteq \operatorname{Mov}(X)$.
+7. (A) In the worked example, compute $[-K_X]$ from the maximal cone $\operatorname{Cone}(e_0, e_1, e_3)$ by part 3 of Lemma 3.7.2, as $c_2 \beta_2 + c_v \beta_v$. (Hint: the form $m_I$ takes the value $-1$ on $e_0$, $e_1$ and $e_3$. The answer is $4 \beta_2 + 3 \beta_v$, that is, $4 (\pi^* H - E) + 3 E$.)
+8. (B) Let $U$ and $U'$ be the lists of ray generators of complete simplicial fans $\Sigma$ in $N_{\mathbb{R}}$ and $\Sigma'$ in $N'_{\mathbb{R}}$, and let $U \sqcup U'$ be the list of the vectors $(u, 0)$ and $(0, u')$, the rays of the product fan $\Sigma \times \Sigma'$ of $X_\Sigma \times X_{\Sigma'}$. Show that $R(U \sqcup U') = R(U) \oplus R(U')$, that $G_{U \sqcup U'} = G_U \oplus G_{U'}$ with the Gale dual $(\beta_\rho, 0)$, $(0, \beta'_{\rho'})$, and that the nef cone and the effective cone of the product are the products of the cones of the factors. (Hint: the maximal cones of $\Sigma \times \Sigma'$ are the products $\sigma \times \sigma'$, and the complement of the rays of $\sigma \times \sigma'$ is the union of the two complements.)
 
 ### Lean
 
-- Status: not yet in Lean. The library has fans, support functions and the wall relations, but no class group, no space $N^1$ and no Gale dual.
-- Fidelity: a Lean form of Lemma 3.7.2 is linear algebra over $\mathbb{R}$ and needs no scheme. Part 1 of Theorem 3.7.3 with nef read as convexity of the support function, `MinimalModel.Toric.Fan.IsNef`, is also a statement on fans. Part 3 needs the global sections of $\mathcal{O}(D)$ and so the scheme $X_\Sigma$.
+- Status: not yet in Lean. The library has no space of classes $G_U$ and no Gale dual. It has the pieces of the identification $G_U = N^1(X_\Sigma)$ on the toric variety $X_\Sigma$, `MinimalModel.Toric.Fan.toNormalVariety` in `MinimalModel/Toric/ToricNormalVariety.lean`:
+  - the principal divisors $\partial(m)$: `MinimalModel.Toric.Fan.charDivisor` is $\sum_\rho \langle m, u_\rho \rangle D_\rho$, and `MinimalModel.Toric.Fan.isPrincipal_charDivisor` says that it is $\operatorname{div}(\chi^m)$, in `MinimalModel/Toric/CharacterDivisor.lean`;
+  - Theorem 3.3.4, that each Weil divisor is a torus-invariant divisor plus a principal one: `MinimalModel.Toric.Fan.exists_isPrincipal_sub_toDivisor` in `MinimalModel/Toric/ClassGroup.lean`;
+  - the pairing of $G_U$ with $R(U)$, on a projective simplicial fan: `MinimalModel.Toric.Fan.dotLinear_eq_sum` gives $D \cdot C = \sum_\rho a_\rho (D_\rho \cdot C)$, and `MinimalModel.Toric.Fan.sum_mul_dotLinear_single_eq_zero` says that the degrees $(D_\rho \cdot C)_\rho$ of a curve form a relation in $R(U)$, both in `MinimalModel/Toric/NefCone.lean`;
+  - the nef cone: `MinimalModel.Toric.Fan.isNef_toRDivisor_iff` in the same file says that a torus-invariant $\mathbb{R}$-divisor is nef on $X_\Sigma$ if and only if it is nef on the fan, `MinimalModel.Toric.Fan.IsNef` in `MinimalModel/Toric/Cone.lean`, that is, its support function is `ConcaveOn` in Mathlib's sense.
+- Fidelity: a Lean form of Lemma 3.7.2 is linear algebra over $\mathbb{R}$ and needs no scheme. Part 1 of Theorem 3.7.3 with nef read as `MinimalModel.Toric.Fan.IsNef` is a statement on fans. Part 3 needs the global sections of $\mathcal{O}(D)$ on $X_\Sigma$, which the library does not compute, and the effective cone, which `MinimalModel.effCone` in `MinimalModel/Statements/Cones.lean` defines for any variety with intersection data but which is not computed for toric varieties.
 - No node of the map covers this section.
 
 ### Notes and history
