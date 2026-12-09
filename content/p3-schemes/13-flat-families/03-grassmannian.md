@@ -12,6 +12,28 @@ reviewed_by: []
 ---
 ## Representable functors and the Grassmannian
 
+How can a scheme be defined by the families it parametrizes? This section gives a criterion for a functor to be represented by a scheme and uses it to build the Grassmannian. The example follows one line of $\mathbb{P}^3$ through two charts of $\operatorname{Gr}(2, 4)$ and checks that its Plücker coordinates do not depend on the chart.
+
+### A worked example
+
+Let $k$ be a field with $\operatorname{char} k \neq 2$, and give $\mathbb{P}^3_k$ the coordinates $x, y, z, w$, numbered $1, 2, 3, 4$. Let $L$ be the line through $P = [1 : 0 : 1 : 2]$ and $Q = [0 : 1 : 3 : 4]$. As in Example P3.13.30 below, $L$ is the quotient of rank $2$ of the space $V$ of linear forms given by evaluation, $\ell \mapsto (\ell(P), \ell(Q))$. Its matrix has the rows $P$ and $Q$:
+$$
+M = \begin{pmatrix} 1 & 0 & 1 & 2 \\ 0 & 1 & 3 & 4 \end{pmatrix}.
+$$
+The kernel is the space of forms that vanish at $P$ and $Q$, spanned by $z - x - 3y$ and $w - 2x - 4y$, so $L = V_+(z - x - 3y, \, w - 2x - 4y)$.
+
+The columns $1$ and $2$ of $M$ form the identity matrix, so $L$ is a point of the chart $U_{12}$, with $a = 1$, $b = 2$, $c = 3$, $d = 4$ in the notation of Example P3.13.29. Its Plücker coordinates are
+$$
+(p_{12}, p_{13}, p_{14}, p_{23}, p_{24}, p_{34}) = (1, 3, 4, -1, -2, -2),
+$$
+and $p_{12} p_{34} - p_{13} p_{24} + p_{14} p_{23} = -2 + 6 - 4 = 0$.
+
+The minor $M_{34} = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ has determinant $-2$, a unit as $\operatorname{char} k \neq 2$, so $L$ also lies in the chart $U_{34}$. To get its coordinates there, use the isomorphism $\psi = M_{34}^{-1}$ of the quotient, as in the proof of Theorem P3.13.26:
+$$
+M' = M_{34}^{-1} M = \begin{pmatrix} -2 & 1 \\ 3/2 & -1/2 \end{pmatrix} M = \begin{pmatrix} -2 & 1 & 1 & 0 \\ 3/2 & -1/2 & 0 & 1 \end{pmatrix}.
+$$
+In general, on $U_{12} \cap U_{34}$, where $\Delta = ad - bc$ is a unit, $M_{34}^{-1} = \Delta^{-1} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$, so the coordinates of $U_{34}$ are $d/\Delta$, $-b/\Delta$, $-c/\Delta$ and $a/\Delta$. This is the gluing of the two charts in Theorem P3.13.24. The minors of $M'$ are $\det(\psi) \det M_J = -\frac{1}{2} p_J$: for example the minor in the columns $1, 2$ is $(-2)(-\frac{1}{2}) - 1 \cdot \frac{3}{2} = -\frac{1}{2}$, and the one in the columns $3, 4$ is $1$. So the point of $\mathbb{P}^5$ does not depend on the chart, as the proof of Theorem P3.13.27 says: a change of basis of the quotient multiplies every minor by its determinant.
+
 ### Statement
 
 A scheme $X$ is determined by its functor of points $h_X = \operatorname{Hom}(-, X)$ (Theorem P3.2.33). A moduli problem gives a functor $F \colon \mathsf{Sch}^{\mathrm{op}} \to \mathsf{Set}$, which sends $T$ to the set of families over $T$ and a morphism $g \colon T' \to T$ to the pullback of families. For $\xi \in F(T)$ write $g^* \xi = F(g)(\xi)$.
@@ -95,10 +117,11 @@ Let $k$ be a field. By base change $\operatorname{Gr}(r, n)_k$ is a closed subsc
 4. (B) Show that the image of $\operatorname{Gr}(2, n)$ in $\mathbb{P}^N$ lies in the quadrics $p_{ij} p_{kl} - p_{ik} p_{jl} + p_{il} p_{jk}$ for $i < j < k < l$. (Expand the determinant of the $4 \times 4$ matrix of the columns $i, j, k, l$ of $M$ stacked on itself.)
 5. (B) Let $\mathcal{E}$ be locally free of rank $n$ on a scheme $Y$. Define the functor of quotients of rank $r$ of $\mathcal{E}$ on $Y$-schemes, and show that it is represented by a $Y$-scheme $\operatorname{Gr}(r, \mathcal{E})$ that is locally $\operatorname{Gr}(r, n) \times U$ over opens $U$ where $\mathcal{E}$ is free. For $r = 1$ it is $\mathbb{P}(\mathcal{E})$.
 6. (C) Let $k$ be a field and $x \in \operatorname{Gr}(r, n)(k)$ the quotient $k^n \to Q$ with kernel $K$. Using Proposition P3.7.13, show that the tangent space of $\operatorname{Gr}(r, n)_k$ at $x$ is $\operatorname{Hom}_k(K, Q)$, of dimension $r(n - r)$.
+7. (B) Number the coordinates $x, y, z, w$ of $\mathbb{P}^3_k$ as $1, 2, 3, 4$, and describe a line $L$ by the matrix $M$ whose rows are two of its points, as in the worked example. Show that $L$ meets the line $V_+(x, y)$ if and only if $p_{12} = 0$. So the lines that meet a given line form a hyperplane section of the Klein quadric.
 
 ### Lean
 
-Mathlib has `Module.Grassmannian` as a set of submodules with locally free quotient of rank $k$, which is the convention of quotients used in Definition P3.13.25, and `Module.Grassmannian.functor`, the functor $\mathbf{G}(k, M)$ on commutative $R$-algebras with base change `Module.Grassmannian.map`. The comments of the Mathlib file explain that this convention is chosen so that the functor is representable. The representing scheme, the charts $U_I$ and the Plücker embedding are not in Lean as stated. `CategoryTheory.Functor.RepresentableBy` is part 1 of Definition P3.13.23 in any category. mmp-lean does not use the Grassmannian, and the handbook adds no `MinimalModel` node here.
+Mathlib has `Module.Grassmannian` (Mathlib/RingTheory/Grassmannian.lean, Stacks tag 089R) as a set of submodules with locally free quotient of rank $k$, which is the convention of quotients used in Definition P3.13.25, and `Module.Grassmannian.functor`, the functor $\mathbf{G}(k, M)$ on commutative $R$-algebras with base change `Module.Grassmannian.map`. The comments of the Mathlib file explain that this convention is chosen so that the functor is representable. The representing scheme, the charts $U_I$ and the Plücker embedding are not in Lean as stated. `CategoryTheory.Functor.RepresentableBy` is part 1 of Definition P3.13.23 in any category. The names were checked at Mathlib 56a0058. mmp-lean does not use the Grassmannian, and the handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
