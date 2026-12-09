@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Tensor products
 
+How does one compute a tensor product, and what does it compute? This section builds the tensor product from bilinear maps and proves that it is right exact. The worked example uses one consequence, $A/I \otimes_A A/J \cong A/(I + J)$, to intersect a parabola with lines, and the answer counts the points of intersection with multiplicity.
+
+### A worked example
+
+Let $k$ be algebraically closed with $\operatorname{char} k \neq 2$, let $A = k[x, y]$, and let $C = V(y - x^2)$ be the parabola and $L_c = V(y - c)$ a horizontal line. By Corollary P1.1.36 below, with $I = (y - x^2)$ and $J = (y - c)$,
+$$A/I \otimes_A A/J \cong A/(I + J) = k[x, y]/(y - x^2, \ y - c) \cong k[x]/(x^2 - c),$$
+where the last step replaces $y$ by $c$. This ring is the ring of the intersection $C \cap L_c$.
+
+For $c = a^2$ with $a \neq 0$ the ideals $(x - a)$ and $(x + a)$ are comaximal, since $(x + a) - (x - a) = 2a$ is a unit. The Chinese remainder theorem gives
+$$k[x]/(x^2 - a^2) \cong k[x]/(x - a) \times k[x]/(x + a) \cong k \times k,$$
+the two points $(a, a^2)$ and $(-a, a^2)$. For $c = 0$ the line is tangent to the parabola at the origin, and the ring is $k[x]/(x^2)$. It has one prime ideal $(x)$ and the nonzero nilpotent $x$. In both cases the ring has dimension $2$ over $k$: the tensor product counts the tangent point twice, as Bezout's theorem counts the intersection of a conic and a line. The nilpotent $x$ records the direction of the common tangent line $y = 0$.
+
+The base ring matters. Over $k$ instead of $A$,
+$$A/I \otimes_k A/J \cong k[x] \otimes_k k[x] \cong k[x_1, x_2],$$
+by the coproduct proposition below, since $A/I \cong k[x]$ and $A/J \cong k[x]$. This is the ring of the product $C \times L_c$, a surface, and not of the intersection. Over $A$ the relations $y \otimes 1 = 1 \otimes y$ and $x \otimes 1 = 1 \otimes x$ hold, and they cut the product down to the intersection.
+
 ### Statement
 
 **Definition P1.1.32 (tensor product).** Let $M, N$ be $A$-modules. A *tensor product* of $M$ and $N$ is an $A$-module $T$ with an $A$-bilinear map $\beta: M \times N \to T$ such that for every $A$-module $P$ and every bilinear map $f: M \times N \to P$ there is a unique $A$-linear map $\tilde f: T \to P$ with $f = \tilde f \circ \beta$. One writes $T = M \otimes_A N$ and $m \otimes n = \beta(m, n)$.
@@ -62,7 +78,7 @@ Lean: Mathlib `TensorProduct.quotTensorEquivQuotSMul` (a definition, with its pr
 
 **Definition P1.1.37 (extension of scalars and tensor products of algebras).** Let $A \to B$ be a ring homomorphism and $M$ an $A$-module. Then $B \otimes_A M$ is a $B$-module by $b(b' \otimes m) = bb' \otimes m$. It is the *extension of scalars* of $M$ to $B$. If $B$ and $C$ are $A$-algebras, then $B \otimes_A C$ is an $A$-algebra with $(b \otimes c)(b' \otimes c') = bb' \otimes cc'$.
 
-Lean: Mathlib `TensorProduct.AlgebraTensorModule` for the module structure, `LinearMap.baseChange` for maps, and the algebra structure on `A ⊗[R] B` in the namespace `Algebra.TensorProduct`.
+Lean: Mathlib `TensorProduct.leftModule` for the module structure (with the maps of the namespace `TensorProduct.AlgebraTensorModule`), `LinearMap.baseChange` for maps, and the algebra structure `Algebra.TensorProduct.instAlgebra` on `A ⊗[R] B` in the namespace `Algebra.TensorProduct`.
 
 **Proposition P1.1.38 (coproduct of algebras).** Let $B, C$ be $A$-algebras. The maps $B \to B \otimes_A C$, $b \mapsto b \otimes 1$, and $C \to B \otimes_A C$, $c \mapsto 1 \otimes c$, are $A$-algebra maps. For every $A$-algebra $D$ and $A$-algebra maps $u: B \to D$, $v: C \to D$ there is a unique $A$-algebra map $w: B \otimes_A C \to D$ with $w(b \otimes c) = u(b) v(c)$. For example $B \otimes_A A[x_1, \dots, x_n] \cong B[x_1, \dots, x_n]$, and $B \otimes_A A[x]/(f) \cong B[x]/(f)$, where $f$ also denotes the image of $f$ in $B[x]$.
 
@@ -94,10 +110,12 @@ In geometry, the tensor product of algebras is the fibre product. If $X = \opera
 4. (B) Let $(A, \mathfrak{m}, k)$ be local and let $M, N$ be finitely generated $A$-modules with $M \otimes_A N = 0$. Show that $M = 0$ or $N = 0$. (Hint: reduce to $k$ with the corollary and Nakayama's lemma. Atiyah-Macdonald, Chapter 2, Exercise 3.)
 5. (B) Let $A = k[x, y]$ and $B = k[x, u]$, made an $A$-algebra by $x \mapsto x$, $y \mapsto xu$. This is one chart of the blow-up of the origin of $\mathbb{A}^2$ (P0 Ch. 5). Compute the fibre ring $B \otimes_A A/(x - a, y - b)$ for every point $(a, b)$, and describe the fibres.
 6. (B) Let $L/K$ be a finite separable extension of fields, $L = K[x]/(f)$. Show that $L \otimes_K \overline{K} \cong \overline{K}^{[L:K]}$, for an algebraic closure $\overline{K}$.
+7. (A) Compute $k[x, y]/(y - x^3) \otimes_{k[x, y]} k[x, y]/(y)$ and its dimension over $k$. What does it say about the line $y = 0$ and the cubic $y = x^3$ at the origin?
+8. (B) Let $A = k[x, y]$, $\mathfrak{m} = (x, y)$ and $k = A/\mathfrak{m}$. Show that $\mathfrak{m} \otimes_A k \cong \mathfrak{m}/\mathfrak{m}^2 \cong k^2$, and deduce that $\mathfrak{m}$ is not a free $A$-module. (Hint: a free ideal of a domain has rank at most $1$, because $b \cdot a + (-a) \cdot b = 0$ for any two elements $a, b$.)
 
 ### Lean
 
-Mathlib builds the tensor product as `TensorProduct`, written `M ⊗[R] N`, with the universal map `TensorProduct.lift` and the basic isomorphisms `TensorProduct.lid`, `TensorProduct.comm`, `TensorProduct.assoc` and `TensorProduct.directSum`. Right exactness is `rTensor_exact` and `lTensor_exact`; the isomorphism $(A/I) \otimes M \cong M/IM$ is `TensorProduct.quotTensorEquivQuotSMul`. The algebra $B \otimes_A C$ is in the namespace `Algebra.TensorProduct`, with `Algebra.TensorProduct.lift`. The handbook adds no `MinimalModel` node here.
+Mathlib builds the tensor product as `TensorProduct`, written `M ⊗[R] N`, with the universal map `TensorProduct.lift` and the basic isomorphisms `TensorProduct.lid`, `TensorProduct.comm`, `TensorProduct.assoc` and `TensorProduct.directSum`. Right exactness is `rTensor_exact` and `lTensor_exact`; the isomorphism $(A/I) \otimes M \cong M/IM$ is `TensorProduct.quotTensorEquivQuotSMul`. The algebra $B \otimes_A C$ is in the namespace `Algebra.TensorProduct`, with the maps `Algebra.TensorProduct.includeLeft` and `Algebra.TensorProduct.includeRight` of the coproduct proposition and the universal map `Algebra.TensorProduct.lift`. mmp-lean uses these constructions as tools, for instance for differentials of function fields, and states no result of this section on its own. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
