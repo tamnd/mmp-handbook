@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## The Grothendieck and Leray spectral sequences
 
+This section answers the question: when a functor is a composite $F G$ of two left exact functors, how are the derived functors of $F G$ computed from those of $F$ and of $G$? It starts with the elements of a module over the line that are killed by $x$, found in two steps: first the elements supported at the origin, then among them those killed by $x$.
+
+### A worked example
+
+Let $A = k[x]$ with $k$ a field, let $k = A/(x)$ be the residue field of the origin, and let $\Gamma_0$ be the functor of elements killed by a power of $x$, as in Sections 3.2 and 3.3. Let $F = \operatorname{Hom}_A(k, -)$. A map $k \to M$ is the choice of an element of $M$ killed by $x$, and such an element lies in $\Gamma_0(M)$. So $F(\Gamma_0(M)) = F(M)$, naturally in $M$, and $F \circ \Gamma_0 = F$. Its derived functors are $\operatorname{Ext}^n_A(k, -)$.
+
+The derived functors of $F$ are known. By Proposition P2.3.33, applied to the nonzerodivisor $x$, for every module $T$
+$$\operatorname{Ext}^0_A(k, T) = \{t \in T : x t = 0\}, \qquad \operatorname{Ext}^1_A(k, T) = T/x T, \qquad \operatorname{Ext}^n_A(k, T) = 0 \text{ for } n \geq 2.$$
+Check the hypothesis of Theorem P2.4.25 below for $G = \Gamma_0$: it sends injective modules to $F$-acyclic modules. Let $I$ be injective. Then $I$ is divisible (Section 2.4). Let $t \in \Gamma_0(I)$, killed by $x^n$, and choose $s \in I$ with $x s = t$. Then $x^{n+1} s = 0$, so $s \in \Gamma_0(I)$. So $x$ is onto on $\Gamma_0(I)$, hence $\operatorname{Ext}^1_A(k, \Gamma_0(I)) = 0$, and $\Gamma_0(I)$ is $F$-acyclic. The theorem gives a spectral sequence
+$$E_2^{p,q} = \operatorname{Ext}^p_A(k, R^q \Gamma_0(M)) \Rightarrow \operatorname{Ext}^{p+q}_A(k, M).$$
+Only the columns $p = 0$ and $p = 1$ are nonzero. So it degenerates on page $2$, and by Section 4.1, Exercise 2, there are short exact sequences
+$$0 \to \operatorname{Ext}^1_A(k, R^{n-1} \Gamma_0(M)) \to \operatorname{Ext}^n_A(k, M) \to \operatorname{Hom}_A(k, R^n \Gamma_0(M)) \to 0.$$
+Take $M = A$. By Section 3.2, $R^0 \Gamma_0(A) = 0$, $R^1 \Gamma_0(A) = P$ with $P = k[x, x^{-1}]/k[x]$, the principal parts at the origin, and $R^q \Gamma_0(A) = 0$ for $q \geq 2$. Multiplication by $x$ on $P$ is onto, with kernel spanned by the class of $x^{-1}$. So
+$$E_2^{0,1} = \operatorname{Hom}_A(k, P) = k \cdot x^{-1}, \qquad E_2^{1,1} = P/x P = 0,$$
+and all other terms are $0$. The spectral sequence gives $\operatorname{Ext}^0_A(k, A) = 0$, $\operatorname{Ext}^1_A(k, A) \cong k$ and $\operatorname{Ext}^n_A(k, A) = 0$ for $n \geq 2$. The direct computation with the resolution $0 \to A \xrightarrow{x} A \to k \to 0$ gives the complex $A \xrightarrow{x} A$ in degrees $0$ and $1$, with the same cohomology $0$ and $A/x A = k$. The spectral sequence also says where the class comes from: the principal part $x^{-1}$, which corresponds to the extension $0 \to A \to A x^{-1} \to k \to 0$ inside $k(x)$. This is the one-variable form of $\operatorname{Ext}^2(k, k[x, y]) \cong k$ in Section 3.4. The Leray spectral sequence below has the same shape, with $\Gamma(X, -) = \Gamma(Y, -) \circ f_*$ in place of $F \circ \Gamma_0$.
+
 ### Statement
 
 Throughout, $\mathcal{A}$ and $\mathcal{B}$ are abelian categories with enough injectives, and $\mathcal{C}$ is abelian. A complex $K^\bullet$ is *nonnegative* if $K^p = 0$ for $p < 0$. For a complex $K^\bullet$ write $Z^p(K)$, $B^p(K)$ and $H^p(K)$ for its cycles, boundaries and cohomology in degree $p$.
@@ -123,7 +139,7 @@ For a morphism of ringed spaces, the left adjoint $f^*$ of $f_*$ on sheaves of m
 
 ### Lean
 
-Mathlib provides the general machine of spectral objects after Verdier, `CategoryTheory.Abelian.SpectralObject`, from which `CategoryTheory.Abelian.SpectralObject.spectralSequence` builds spectral sequences. Cartan-Eilenberg resolutions, hyperderived functors, the Grothendieck spectral sequence and the Leray spectral sequence are not yet in Mathlib in this form. In the language of Chapter 8, the Grothendieck spectral sequence comes from the isomorphism $\mathbf{R}(F G) \cong \mathbf{R} F \circ \mathbf{R} G$ of total derived functors, and this is the form a formalization would likely take. The handbook adds no `MinimalModel` node here.
+Mathlib provides the general machine of spectral objects after Verdier, `CategoryTheory.Abelian.SpectralObject`, from which `CategoryTheory.Abelian.SpectralObject.spectralSequence` builds spectral sequences. Cartan-Eilenberg resolutions, hyperderived functors, the Grothendieck spectral sequence and the Leray spectral sequence are not yet in Mathlib in this form. In the language of Chapter 8, the Grothendieck spectral sequence comes from the isomorphism $\mathbf{R}(F G) \cong \mathbf{R} F \circ \mathbf{R} G$ of total derived functors, and this is the form a formalization would likely take. Sheaf cohomology itself is in Mathlib as `CategoryTheory.Sheaf.H`, defined as $\operatorname{Ext}$ from the constant sheaf $\mathbb{Z}$ (`Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.lean`). The handbook adds no `MinimalModel` node here, but mmp-lean uses the corollary on vanishing of higher direct images in the form of its hypothesis. In `MinimalModel/Statements/Cohomology.lean`, `MinimalModel.HigherDirectImagesVanish` says that $R^i f_* \mathcal{O}_X(D) = 0$ for $i > 0$, read as $H^i(f^{-1} W, \mathcal{O}_X(D)) = 0$ for every affine open $W$ of the target, with the cohomology `MinimalModel.HigherCohomologyVanishes` taken in `CategoryTheory.Sheaf.H`. This is the conclusion of the relative Kawamata-Viehweg theorem, stated as `MinimalModel.KawamataViehweg` in `MinimalModel/Statements/Foundations.lean`, which is the input of the example on contractions. The contraction theorem used there is `MinimalModel.ContractionTheorem` in the same file.
 
 ### Notes and history
 
