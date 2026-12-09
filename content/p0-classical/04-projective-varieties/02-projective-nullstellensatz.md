@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Projective algebraic sets and the projective Nullstellensatz
 
+Which homogeneous polynomials vanish on a projective algebraic set, and when does a set of homogeneous equations have no common zero in $\mathbb{P}^n$? This section first answers both questions for a conic and two lines. Then it proves the projective Nullstellensatz, which answers them in general.
+
+### A worked example
+
+Let $C = V(x_0 x_2 - x_1^2) \subset \mathbb{P}^2$, the conic of Example P0.4.15, and cut it with two lines.
+
+**A secant line.** Take the line $x_1 = 0$ and the ideal $J_1 = (x_0 x_2 - x_1^2, \ x_1)$. Modulo $x_1$ the first generator is $x_0 x_2$, so $J_1 = (x_1, \ x_0 x_2)$. A common zero has $x_1 = 0$ and $x_0 = 0$ or $x_2 = 0$, so
+$$V(J_1) = \{[1 : 0 : 0], \ [0 : 0 : 1]\},$$
+two points. The ideal $J_1$ is radical, because $S/J_1 \cong k[x_0, x_2]/(x_0 x_2)$ has no nonzero nilpotents. In fact $J_1 = (x_1, x_2) \cap (x_0, x_1)$, the intersection of the ideals of the two points. So $I(V(J_1)) = J_1$.
+
+**A tangent line.** Take the line $x_0 = 0$ and $J_2 = (x_0 x_2 - x_1^2, \ x_0)$. Modulo $x_0$ the first generator is $-x_1^2$, so $J_2 = (x_0, \ x_1^2)$. A common zero has $x_0 = x_1 = 0$, so
+$$V(J_2) = \{[0 : 0 : 1]\},$$
+one point. Now $x_1$ vanishes at this point, but $x_1 \notin J_2$, since every element of $J_2$ is $x_0 g + x_1^2 h$ and has no term $c \, x_1$. So $J_2$ is not radical. Its radical is $\sqrt{J_2} = (x_0, x_1)$, and this is $I(V(J_2))$, as part 2 of Theorem P0.4.18 says.
+
+**Counting.** The dimension of the degree $d$ part of $S/J$ counts the points with their multiplicity. For $d \geq 1$, the space $(S/J_1)_d \cong k[x_0, x_2]_d / (x_0 x_2)_d$ has the basis $x_0^d, x_2^d$. The space $(S/J_2)_d \cong k[x_1, x_2]_d / (x_1^2)_d$ has the basis $x_2^d, x_1 x_2^{d-1}$. Both have dimension 2. The radical ideal $(x_0, x_1)$ of the single point gives dimension 1. So the tangent line meets the conic in one point counted twice, and the nilpotent $x_1$ of $S/J_2$ records the tangency. Chapter 7 makes this count into the intersection multiplicity.
+
 ### Statement
 
 Let $S = k[x_0, \dots, x_n]$ and let $S_d$ be the space of homogeneous polynomials of degree $d$, so that $S = \bigoplus_{d \geq 0} S_d$. Every $f \in S$ is a unique sum $f = \sum_d f_d$ of homogeneous components $f_d \in S_d$. The ideal $S_+ = (x_0, \dots, x_n) = \bigoplus_{d > 0} S_d$ is the irrelevant ideal.
@@ -88,10 +104,12 @@ Let $X = \{[1 : 0], [0 : 1]\} \subset \mathbb{P}^1$. Then $I(X) = (x_0 x_1)$. It
 4. (B) Let $F \in S_d$ be a nonconstant homogeneous polynomial with factorization $F = c F_1^{m_1} \cdots F_r^{m_r}$ into distinct irreducible factors. Show that each $F_i$ is homogeneous, and that the irreducible components of $V(F)$ are the $V(F_i)$.
 5. (B) Show that the Zariski topology on $\mathbb{P}^n$ is Noetherian, and that every projective algebraic set is a finite union of projective varieties.
 6. (B) Let $X \subseteq \mathbb{P}^n$ be a projective variety. Show that the homogeneous coordinate ring $S(X) = S/I(X)$ is a graded domain, and that $X$ is a point if and only if $\dim_k S(X)_d = 1$ for all $d$.
+7. (A) Let $\operatorname{char} k \neq 2$. Show that the line $x_0 = x_2$ meets the conic $x_0 x_2 = x_1^2$ in the two points $[1 : 1 : 1]$ and $[1 : -1 : 1]$, and that the ideal $(x_0 x_2 - x_1^2, \ x_0 - x_2)$ is radical. What happens in characteristic 2?
+8. (B) The saturation of a homogeneous ideal $J$ is $J^{\mathrm{sat}} = \{f \in S : f S_d \subseteq J \text{ for some } d\}$. Show that $J^{\mathrm{sat}}$ is a homogeneous ideal with $V(J^{\mathrm{sat}}) = V(J)$. For $J = (x_0^2, x_0 x_1, x_0 x_2) \subset k[x_0, x_1, x_2]$, show that $J^{\mathrm{sat}} = (x_0)$ and that $J_d = (x_0)_d$ for all $d \geq 2$. So two different homogeneous ideals can agree in all large degrees.
 
 ### Lean
 
-Mathlib has homogeneous ideals of a graded ring as `Ideal.IsHomogeneous`, with the radical and primality lemmas used above. It has the projective spectrum `ProjectiveSpectrum` of a graded ring, with `ProjectiveSpectrum.zeroLocus` and `ProjectiveSpectrum.vanishingIdeal`, and the scheme `AlgebraicGeometry.Proj`. The classical form for points of $\mathbb{P}^n$ over an algebraically closed field is not in Lean as stated. The handbook uses these Mathlib names and adds no `MinimalModel` node here.
+Mathlib has homogeneous ideals of a graded ring as `Ideal.IsHomogeneous`, with the radical and primality lemmas used above. It has the projective spectrum `ProjectiveSpectrum` of a graded ring, with `ProjectiveSpectrum.zeroLocus` and `ProjectiveSpectrum.vanishingIdeal`, and the scheme `AlgebraicGeometry.Proj`. The classical form for points of $\mathbb{P}^n$ over an algebraically closed field is not in Lean as stated. mmp-lean adds two facts on homogeneous polynomials in `MinimalModel/ForMathlib/MvPolynomialHomogeneous.lean`: a homogeneous polynomial of degree $d$ satisfies $F(\lambda a) = \lambda^d F(a)$ (`MvPolynomial.IsHomogeneous.aeval_mul_const`), which is why $V(F)$ is well defined, and the component of highest degree of a nonzero polynomial is not zero (`MvPolynomial.homogeneousComponent_totalDegree_ne_zero`), which the proof of Lemma P0.4.13 uses. The scheme form of one direction of the last part of Corollary P0.4.19, that a homogeneous prime gives an irreducible set, is `AlgebraicGeometry.Proj.isIntegral_of_isDomain` in `MinimalModel/ForMathlib/ProjIntegral.lean`: the $\operatorname{Proj}$ of a graded domain with a nonzero element of positive degree is an integral scheme. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
