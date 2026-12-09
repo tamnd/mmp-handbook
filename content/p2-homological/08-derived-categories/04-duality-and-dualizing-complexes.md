@@ -12,6 +12,26 @@ reviewed_by: []
 ---
 ## Duality and dualizing complexes
 
+This section answers the question: what is the canonical sheaf of a variety that may be singular, and what does Serre duality say about it? It starts with the nodal plane cubic, a rational curve whose canonical sheaf is trivial and whose $H^1(\mathcal{O})$ is not $0$.
+
+### A worked example
+
+Let $k$ be a field of characteristic $0$ and $C \subseteq \mathbb{P}^2$ the nodal cubic $y^2 z = x^3 + x^2 z$. In the chart $z = 1$ it is $y^2 = x^3 + x^2$, and the origin $p$ is a node: both partial derivatives vanish there, and the tangent cone $y^2 = x^2$ is two lines. The line $y = t x$ through $p$ meets $C$ again at $x = t^2 - 1$, $y = t (t^2 - 1)$, so the normalization is
+$$\nu: \mathbb{P}^1 \to C, \qquad t \mapsto (t^2 - 1, \ t (t^2 - 1)),$$
+with $t = \infty$ going to the point $[0 : 1 : 0]$ at infinity and with the two points $t = 1$ and $t = -1$ over the node. So $C$ is a rational curve.
+
+Example P2.8.28 below, with $n = 1$ and $d = 3$, gives $\omega_C^\bullet \cong \mathcal{O}_C[1]$, so $C$ is Cohen-Macaulay and $\omega_C \cong \mathcal{O}_C$. The ideal sequence $0 \to \mathcal{O}_{\mathbb{P}^2}(-3) \to \mathcal{O}_{\mathbb{P}^2} \to \mathcal{O}_C \to 0$ and $H^0(\mathbb{P}^2, \mathcal{O}(-3)) = H^1(\mathbb{P}^2, \mathcal{O}(-3)) = 0$ give $H^0(C, \mathcal{O}_C) = k$. Serre duality, part 3 of Theorem P2.8.25 with $n = 1$ and $\mathcal{F} = \mathcal{O}_C$, then gives
+$$H^1(C, \mathcal{O}_C)^\vee \cong H^0(C, \omega_C) = H^0(C, \mathcal{O}_C) = k.$$
+So $C$ has arithmetic genus $1$, although it is the image of $\mathbb{P}^1$.
+
+This can be checked without duality. The sequence $0 \to \mathcal{O}_C \to \nu_* \mathcal{O}_{\mathbb{P}^1} \to k_p \to 0$, where the last map sends a function $f$ near the node to $f(1) - f(-1)$, is exact: away from $p$ the map $\nu$ is an isomorphism, and near $p$ a function on the normalization comes from $C$ exactly when it takes the same value on the two branches. Since $\nu$ is finite, $H^1(C, \nu_* \mathcal{O}_{\mathbb{P}^1}) = H^1(\mathbb{P}^1, \mathcal{O}) = 0$, and $H^0(C, \nu_* \mathcal{O}_{\mathbb{P}^1}) = k$ consists of the constants. The long exact sequence is
+$$0 \to H^0(C, \mathcal{O}_C) \to k \xrightarrow{0} k \to H^1(C, \mathcal{O}_C) \to 0,$$
+where the middle map is $0$ because a constant takes the same value at $t = 1$ and $t = -1$. So $H^1(C, \mathcal{O}_C) \cong k$, as duality predicted.
+
+The generator of $H^0(C, \omega_C)$ can be seen on the normalization. The form $dx / 2y$ pulls back to
+$$\frac{2 t \, dt}{2 t (t^2 - 1)} = \frac{dt}{t^2 - 1} = \frac{1}{2} \Big( \frac{1}{t - 1} - \frac{1}{t + 1} \Big) dt.$$
+With $t = 1/u$ this is $-du/(1 - u^2)$, which is regular at $t = \infty$. So it has exactly two poles, at the two points over the node, both simple, with residues $\tfrac{1}{2}$ and $-\tfrac{1}{2}$. A section of $\omega_C$ is not a regular form on the normalization but a form with poles over the singular point whose residues there add up to $0$. This is Rosenlicht's description of $\omega_C$ for a curve, and it is why $\omega_C$ is invertible at the node while $\Omega^1_C$ is not (Exercise 4).
+
 ### Statement
 
 All schemes in this section are noetherian and separated, and all morphisms are of finite type. $D_{qc}(X)$ and $D^b_{coh}(X)$ are the full subcategories of $D(\mathcal{O}_X)$ of complexes with quasi-coherent cohomology, and of bounded complexes with coherent cohomology. Section 8.3 gives $Rf_*$ for a morphism $f: X \to Y$. Grothendieck duality says that $Rf_*$ has a right adjoint when $f$ is proper, and it computes the adjoint.
@@ -104,10 +124,14 @@ By part 1, the left side is $f_* \omega_Y[n]$. Suppose $X$ has rational singular
 4. (B) Show that a reduced curve is Cohen-Macaulay, so that $\omega_C^\bullet = \omega_C[1]$. For the nodal cubic, show that $\omega_C \cong \mathcal{O}_C$ while $\Omega^1_C$ is not invertible at the node, so that $\omega_C$ and $\Omega^1_C$ differ.
 5. (B) Let $X = V(x y - z^2) \subseteq \mathbb{A}^3$ and let $f: Y \to X$ be the blow-up of the vertex, with exceptional curve $E \cong \mathbb{P}^1$. Show that $\omega_X \cong \mathcal{O}_X$ and that $\omega_Y \cong f^* \omega_X$, using the adjunction formula on $Y$ and $E^2 = -2$. Granting $R^1 f_* \mathcal{O}_Y = 0$, verify Kempf's criterion.
 6. (C) In Example P2.8.29, show directly that the function equal to $1$ on $P_1 \setminus 0$ and $0$ on $P_2 \setminus 0$ is regular on $X \setminus 0$ and does not lie in $A$. Deduce $H^1_{\mathfrak{m}}(A) \neq 0$ from the exact sequence $0 \to H^0_{\mathfrak{m}}(A) \to A \to \Gamma(X \setminus 0, \mathcal{O}_X) \to H^1_{\mathfrak{m}}(A) \to 0$. Show also that the normalization of $X$ is $P_1 \sqcup P_2$ and that $X$ has no rational singularities in the sense of Example P2.8.20.
+7. (A) Let $i: Z = \{0\} \to X = \mathbb{A}^1_k$ be the origin, an effective Cartier divisor. Use part 2 of Proposition P2.8.23 with $\mathcal{G} = \mathcal{O}_X$ to show that $i^\flat \mathcal{O}_X \cong k[-1]$. Deduce from $\omega_X^\bullet = \mathcal{O}_X[1]$ and parts 2 and 4 of Theorem P2.8.22 that $\omega_Z^\bullet \cong k$, as it must be for $Z = \operatorname{Spec} k$. Compare with the worked example of Section 8.3, which gives $i^\flat \mathcal{O} \cong k[-2]$ for the origin of $\mathbb{A}^2$.
+8. (B) Let $C \subseteq \mathbb{P}^2$ be the cuspidal cubic $y^2 z = x^3$, with normalization $\nu: t \mapsto (t^2, t^3)$. Show that $\omega_C \cong \mathcal{O}_C$ and $h^1(C, \mathcal{O}_C) = 1$, as in the worked example. Show that the local ring of $C$ at the cusp is the localization of $k[t^2, t^3]$, so that $\nu_* \mathcal{O}_{\mathbb{P}^1} / \mathcal{O}_C$ is $k$ at the cusp, spanned by $t$, and check $h^1(C, \mathcal{O}_C) = 1$ again from this. In characteristic $0$, show that $dx / 2y$ pulls back to $dt / t^2$, a form with a double pole and no residue over the cusp.
 
 ### Lean
 
-Mathlib has no Grothendieck duality, no functor $f^!$, no dualizing complex, no local cohomology of sheaves in this form, no Serre duality and no canonical sheaf of a singular variety. All statements of this section are marked "not in Lean as stated". The derived category of an abelian category exists in Mathlib (Section 8.2), but the derived category of quasi-coherent sheaves on a scheme, which duality needs, does not. The handbook adds no `MinimalModel` node here.
+Mathlib has no Grothendieck duality, no functor $f^!$, no dualizing complex, no local cohomology of sheaves in this form, no Serre duality and no canonical sheaf of a singular variety. All statements of this section are marked "not in Lean as stated". The derived category of an abelian category exists in Mathlib (Section 8.2), but the derived category of quasi-coherent sheaves on a scheme, which duality needs, does not. Mathlib has local cohomology of modules over a commutative ring, `localCohomology`, defined as the colimit over $t$ of $\operatorname{Ext}^i(R/J^t, M)$, which is the algebraic form of the groups $H^i_{\mathfrak{m}}$ of Theorem P2.8.25 and Example P2.8.29, with `localCohomology.isoSelfLERadical` for the colimit over all ideals with the same radical, when $R$ is noetherian.
+
+The handbook adds no `MinimalModel` node here, but mmp-lean defines the canonical divisor of part 5 of Theorem P2.8.25 directly from top forms, without the dualizing complex. In `MinimalModel/Statements/Basic.lean`, `MinimalModel.TopForm` is the top exterior power of the Kähler differentials of the function field, and `MinimalModel.CanonicalDivisor` is a divisor together with a nonzero rational top form whose divisor it is. In `MinimalModel/Fidelity/ProjectiveSpaceCanonical.lean`, `MinimalModel.projectiveSpaceCanonical` is the canonical divisor $-(n + 2) H$ of $\mathbb{P}^{n+1}$, the divisor of $dT_0 \wedge \cdots \wedge dT_n$ in a chart, which matches $\omega = \mathcal{O}(-n-1)$ on $\mathbb{P}^n$ in Example P2.8.27. In `MinimalModel/Fidelity/CanonicalRingForms.lean`, `MinimalModel.exists_canonicalDivisor_eq` says that every canonical divisor of $\mathbb{P}^{n+1}$ differs from this one by the divisor of a nonzero rational function.
 
 ### Notes and history
 

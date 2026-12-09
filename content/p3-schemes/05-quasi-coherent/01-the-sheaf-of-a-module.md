@@ -12,6 +12,27 @@ reviewed_by: []
 ---
 ## The sheaf of a module
 
+An $A$-module $M$ gives a sheaf $\widetilde{M}$ on $\operatorname{Spec} A$. This section answers two questions: how do module maps, exact sequences and tensor products pass to these sheaves, and which morphisms of sheaves come from modules? The example computes one sheaf completely, with its sections, stalks, morphisms and a tensor product.
+
+### A worked example
+
+Let $k$ be a field, $A = k[x]$, $X = \operatorname{Spec} A$ and $M = A/(x^2 - x)$. As $x^2 - x = x(x - 1)$ with coprime factors, the Chinese remainder theorem gives
+$$M \cong A/(x) \times A/(x - 1) = k \times k, \qquad p \mapsto (p(0), p(1)).$$
+The classes of $1$ and $x$ are a $k$-basis of $M$, and $a + bx$ maps to $(a, a + b)$: an element of $M$ is a pair of values at the two points $0$ and $1$.
+
+Sections over basic open sets. In $M$ we have $x(1 - x) = 0$. So in $M_x$, where $x$ is invertible, $1 - x = 0$, that is, $x = 1$, and $a + bx$ becomes $a + b$. In $M_{x - 1}$ we have $x = 0$ in the same way, and $a + bx$ becomes $a$. In $M_{x(x - 1)}$ the element $x(x - 1)$, which acts as $0$, is inverted, so this module is $0$. Hence
+$$\widetilde{M}(D(x)) = k, \qquad \widetilde{M}(D(x - 1)) = k, \qquad \widetilde{M}(D(x(x - 1))) = 0,$$
+and the restriction from $X$ to $D(x)$ is the value at the point $1$, which lies in $D(x)$, while the restriction to $D(x - 1)$ is the value at $0$. For a general $f$, the element $f$ acts on $k \times k$ as $(f(0), f(1))$, so $M_f$ is $k \times k$, $k$ or $0$ according as $D(f)$ contains both points, one of them or neither. So $\widetilde{M} = k(0) \oplus k(1)$ is the sum of the skyscraper sheaves at the two points, as in Example P3.5.4. Its stalks are $k$ at $(x)$ and at $(x - 1)$, and $0$ at every other point, including the generic point.
+
+Exactness. The exact sequence $0 \to A \xrightarrow{x^2 - x} A \to M \to 0$ gives, by part 2 of Proposition P3.5.1, the exact sequence of sheaves
+$$0 \to \mathcal{O}_X \xrightarrow{x^2 - x} \mathcal{O}_X \to k(0) \oplus k(1) \to 0.$$
+
+Morphisms. By Theorem P3.5.2, $\operatorname{Hom}(\mathcal{O}_X, \widetilde{M}) = \operatorname{Hom}_A(A, M) = M = k^2$: a morphism is a choice of one value at each point. In the other direction $\operatorname{Hom}(\widetilde{M}, \mathcal{O}_X) = \operatorname{Hom}_A(M, A) = 0$, because $x(x - 1)$ kills $M$ and $A$ is a domain. A sheaf supported at finitely many points has no nonzero map to $\mathcal{O}_X$.
+
+Tensor product. By part 2 of Theorem P3.5.2,
+$$\widetilde{M} \otimes \widetilde{A/(x)} \cong (M \otimes_A A/(x))^\sim = (A/(x^2 - x, x))^\sim = (A/(x))^\sim = k(0).$$
+On stalks this is $k \otimes k = k$ at the origin and $k \otimes 0 = 0$ at the point $1$: tensoring with the skyscraper at $0$ keeps the part of $\widetilde{M}$ at $0$.
+
 ### Statement
 
 Throughout the section $A$ is a ring and $X = \operatorname{Spec} A$. For an $A$-module $M$, Definition P3.1.4 gives the $\mathcal{O}_X$-module $\widetilde{M}$, with $\widetilde{M}(D(f)) = M_f$ by Corollary P3.1.5 and $\widetilde{M}_\mathfrak{p} = M_\mathfrak{p}$ by Theorem P3.1.11. For a basic open set $D$, write $S_D$ for the multiplicative set of the $g \in A$ with $D \subseteq D(g)$, so that $\widetilde{M}(D) = S_D^{-1} M$ (Definition P3.1.2). Write $\mathsf{Mod}_A$ for the category of $A$-modules.
@@ -52,7 +73,7 @@ The adjunction says more: a morphism $\widetilde{M} \to \mathcal{F}$ is the same
 
 **Example P3.5.4 (a skyscraper sheaf).** Let $k$ be a field, $A = k[x]$ and $M = A/(x) = k$. For $f \in A$, $M_f = k$ if $f(0) \neq 0$ and $M_f = 0$ if $f(0) = 0$, since then $f$ acts as $0$ on $M$ and is inverted. So $\widetilde{M}(U) = k$ if $0 \in U$ and $0$ otherwise: $\widetilde{M}$ is the skyscraper sheaf $k(0)$ at the origin, in the sense of Example P2.6.8. Its stalks are $k$ at the origin and $0$ at every other point, including the generic point. The exact sequence $0 \to A \xrightarrow{x} A \to M \to 0$ gives the exact sequence $0 \to \mathcal{O}_X \xrightarrow{x} \mathcal{O}_X \to k(0) \to 0$.
 
-**Example P3.5.5 (the function field as a sheaf).** Let $A = k[x]$ and $M = K = k(x)$. Every nonzero $f$ is a unit of $K$, so $K_f = K$ for $f \neq 0$, and every restriction map between nonempty open sets is the identity. So $\widetilde{K}$ is the constant sheaf with value $K$ on the irreducible space $\mathbb{A}^1_k$. Its stalk at every point is $K$. It is not of finite type. Suppose that $\mathcal{O}_U^n \to \widetilde{K}|_U$ is surjective on a nonempty open set $U$, and choose $D(f) \subseteq U$ nonempty. By part 1 of Proposition P3.5.3 and part 1 of Theorem P3.5.2, the restriction to $D(f)$ is $\widetilde{u}$ for an $A_f$-linear map $u \colon A_f^n \to K$, and $u$ is surjective by part 4 of Proposition P3.5.1. But a finitely generated $A_f$-submodule of $K$ has all its elements of the form $a/d$ for one fixed $d \in A$, and $1/p$ is not of this form for an irreducible $p$ that does not divide $d f$. The stalk at the generic point is $K$, which is finitely generated over $\mathcal{O}_{X, \eta} = K$, so the failure is not visible on stalks.
+**Example P3.5.5 (the function field as a sheaf).** Let $A = k[x]$ and $M = K = k(x)$. Every nonzero $f$ is a unit of $K$, so $K_f = K$ for $f \neq 0$, and every restriction map between nonempty open sets is the identity. So $\widetilde{K}$ is the constant sheaf with value $K$ on the irreducible space $\mathbb{A}^1_k$. Its stalk at every point is $K$. It is not of finite type. Suppose that $\mathcal{O}_U^n \to \widetilde{K}|_U$ is surjective on a nonempty open set $U$, and choose $D(f) \subseteq U$ nonempty. By part 1 of Proposition P3.5.3 and part 1 of Theorem P3.5.2, the restriction to $D(f)$ is $\widetilde{u}$ for an $A_f$-linear map $u \colon A_f^n \to K$, and $u$ is surjective by part 4 of Proposition P3.5.1. But a finitely generated $A_f$-submodule of $K$, generated by $a_1/d_1, \dots, a_n/d_n$, has all its elements of the form $a/(d f^m)$ with $d = d_1 \cdots d_n$ fixed, $a \in A$ and $m \geq 0$, and $1/p$ is not of this form for an irreducible $p$ that does not divide $d f$. The stalk at the generic point is $K$, which is finitely generated over $\mathcal{O}_{X, \eta} = K$, so the failure is not visible on stalks.
 
 **Example P3.5.6 (tensor products of ideals).** Let $A = k[x, y]$ and $I = (x, y)$. The multiplication map $I \otimes_A I \to I^2$ is surjective, and the element $x \otimes y - y \otimes x$ lies in its kernel. This element is not $0$: the map $I \otimes I \to (I/I^2) \otimes_k (I/I^2)$, a vector space of dimension $4$ with basis $\bar x \otimes \bar x, \bar x \otimes \bar y, \bar y \otimes \bar x, \bar y \otimes \bar y$, sends it to $\bar x \otimes \bar y - \bar y \otimes \bar x \neq 0$. By Theorem P3.5.2, $\widetilde{I} \otimes \widetilde{I} \to \widetilde{I^2}$ is not injective. The kernel is supported at the origin: on $D(x)$ and on $D(y)$ the ideal $I$ becomes the unit ideal and the map is an isomorphism. So the tensor product of two ideal sheaves can have torsion where the ideals are not locally principal.
 
@@ -95,6 +116,7 @@ Conversely, let $\psi \colon \widetilde{M} \to \mathcal{F}$ be $\mathcal{O}_X$-l
 5. (B) Let $M$ and $N$ be $A$-modules with $M$ finitely presented. Show that $\mathcal{H}om(\widetilde{M}, \widetilde{N}) \cong \operatorname{Hom}_A(M, N)^\sim$. (Construct the map with Theorem P3.5.2, and compare stalks with part 4 of Proposition P2.6.27 and the fact that $\operatorname{Hom}_A(M, N)_\mathfrak{p} = \operatorname{Hom}_{A_\mathfrak{p}}(M_\mathfrak{p}, N_\mathfrak{p})$ for $M$ finitely presented.)
 6. (B) Let $A = k[x]$ and $M = k[x, x^{-1}]$. Show that $\operatorname{Hom}_A(M, A) = 0$, but that $\mathcal{H}om(\widetilde{M}, \mathcal{O}_X)$ has sections $A_x$ over $D(x)$. Conclude that the map of Exercise 5 is not an isomorphism for this $M$, which is not finitely generated.
 7. (C) Let $M$ be an $A$-module and $U = \operatorname{Spec} A \setminus V(I)$ for an ideal $I = (f_1, \dots, f_r)$. Show that $\Gamma(U, \widetilde{M})$ is the kernel of $\prod_i M_{f_i} \to \prod_{i, j} M_{f_i f_j}$. For $A = k[x, y]$, $M = A$ and $I = (x, y)$, recover $\Gamma(U, \mathcal{O}) = k[x, y]$ (Example P3.1.10), and compute $\Gamma(U, \widetilde{M})$ for $M = A/(x)$.
+8. (A) Let $A = k[x]$ and $M = A/(x^2)$. Show that $M_f = M$ if $f(0) \neq 0$ and $M_f = 0$ otherwise, so that $\widetilde{M}$, like $k(0)$, has support the origin. Show that $\operatorname{Hom}(k(0), \widetilde{M}) \cong k$ and $\operatorname{Hom}(\widetilde{M}, k(0)) \cong k$, and that $\widetilde{M} \not\cong k(0)$. (Use Theorem P3.5.2 and compare the global sections, of dimensions $2$ and $1$.)
 
 ### Lean
 

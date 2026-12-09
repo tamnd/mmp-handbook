@@ -12,6 +12,18 @@ reviewed_by: []
 ---
 ## Projective space by gluing
 
+What is projective space as a scheme, and what are its functions and its points? This section glues $\mathbb{P}^n_A$ from $n + 1$ affine spaces, shows that its only global functions are the constants, and describes its points with values in a field or a local ring by homogeneous coordinates. The example follows one plane curve through the three charts of $\mathbb{P}^2_k$.
+
+### A worked example
+
+Let $k$ be a field and $F = x_1^2 x_2 - x_0^3$, a cubic form on $\mathbb{P}^2_k$, and let $C = V(F)$ be the closed subscheme of Example P3.2.16. On each chart $U_i$, $C$ is cut out by $F/x_i^3$.
+
+1. On $U_2$, with $x = x_0/x_2$ and $y = x_1/x_2$, the equation is $y^2 - x^3 = 0$. This is the cuspidal cubic of Example P3.1.38.
+2. On $U_1$, with $u = x_0/x_1$ and $w = x_2/x_1$, the equation is $w - u^3 = 0$. So $C \cap U_1 = \operatorname{Spec} k[u, w]/(w - u^3) \cong \operatorname{Spec} k[u]$, an affine line, by $w \mapsto u^3$.
+3. On $U_0$, with $p = x_1/x_0$ and $q = x_2/x_0$, the equation is $p^2 q - 1 = 0$. So $p$ is a unit, $q = p^{-2}$, and $C \cap U_0 \cong \operatorname{Spec} k[p, p^{-1}] = \mathbb{G}_{m, k}$.
+
+The points of $C$ outside $U_2$ have $x_2 = 0$, so $x_0^3 = 0$, and the only one is $[0 : 1 : 0]$, the point $u = w = 0$ of $U_1$. The line at infinity $V(x_2)$ meets $C$ in the scheme $\operatorname{Spec} k[u, w]/(w, w - u^3) = \operatorname{Spec} k[u]/(u^3)$, of length $3$: the line at infinity is a flex tangent of $C$. The line $V(x_0)$, which is the line $x = 0$ of the chart $U_2$, meets $C$ at the origin of $U_2$ in $\operatorname{Spec} k[x, y]/(x, y^2 - x^3) = \operatorname{Spec} k[y]/(y^2)$, with length $2$, and at $[0 : 1 : 0]$ in $\operatorname{Spec} k[u, w]/(u, w - u^3) = \operatorname{Spec} k$, with length $1$. The total is $2 + 1 = 3 = \deg F$, as Bezout predicts. Every point of $C \cap U_0$ has $x_1 \neq 0$ and $x_2 \neq 0$, so it lies in $U_1$ and in $U_2$. So $C$ is covered by the two charts $C \cap U_1$ and $C \cap U_2$, and on their overlap $w \neq 0$ the coordinates are related by $u = x/y$ and $w = 1/y$. With them the equation $w = u^3$ reads $1/y = x^3/y^3$, which is $y^2 = x^3$, as it must.
+
 ### Statement
 
 Let $A$ be a ring and $n \geq 0$. Let $S = A[x_0, \dots, x_n]$ and $L = A[x_0^{\pm 1}, \dots, x_n^{\pm 1}]$, the ring of Laurent polynomials. For each $i$ let $S_{(x_i)} \subseteq S_{x_i}$ be the subring of elements of degree $0$, that is, of fractions $g/x_i^m$ with $g$ homogeneous of degree $m$. It is the polynomial ring $A[x_0/x_i, \dots, x_n/x_i]$ in the $n$ elements $x_j/x_i$, $j \neq i$ (Example P1.13.27 for $A = k$; the same proof works over any $A$).
@@ -22,11 +34,11 @@ Lean: not in Lean as stated. Mathlib has the homogeneous spectrum `AlgebraicGeom
 
 **Theorem P3.2.11 (global functions on projective space).** For $n \geq 1$, the map $A \to \Gamma(\mathbb{P}^n_A, \mathcal{O})$ is an isomorphism.
 
-Lean: not in Lean as stated.
+Lean: not in Lean in this generality. For $\mathbb{P}^2_k$ over a field $k$, mmp-lean proves it as `MinimalModel.toΓ_bijective_projectivePlane` in `MinimalModel/Fidelity/ProjectivePlaneF2.lean`.
 
 **Corollary P3.2.12 (projective space is not affine).** If $n \geq 1$ and $A \neq 0$, then $\mathbb{P}^n_A$ is not affine.
 
-Lean: not in Lean as stated.
+Lean: not in Lean in this generality. For $\mathbb{P}^2_k$ over a field $k$, mmp-lean proves it as `MinimalModel.not_isAffineOpen_top_projectivePlane` in `MinimalModel/Fidelity/KleimanVariants.lean`.
 
 **Proposition P3.2.13 (points of projective space).** Let $K$ be a field, or more generally a local ring, with an $A$-algebra structure. Let $\mathrm{Um}(K)$ be the set of $(a_0, \dots, a_n) \in K^{n+1}$ that generate the unit ideal, that is, with some $a_i$ a unit. The morphisms $\operatorname{Spec} K \to \mathbb{P}^n_A$ over $\operatorname{Spec} A$ are in bijection with $\mathrm{Um}(K)/K^\times$, where $K^\times$ acts by scalar multiplication. The class of $(a_0, \dots, a_n)$ is written $[a_0 : \dots : a_n]$, and it corresponds to the morphism into $U_i$, for any $i$ with $a_i$ a unit, given by $x_j/x_i \mapsto a_j/a_i$.
 
@@ -71,10 +83,11 @@ Conversely let $a \in \mathrm{Um}(K)$. Since $K$ is local and the $a_i$ generate
 5. (B) Let $R$ be any $A$-algebra. Show that each $(a_0, \dots, a_n) \in R^{n+1}$ that generates the unit ideal defines a morphism $\operatorname{Spec} R \to \mathbb{P}^n_A$, by gluing the morphisms $\operatorname{Spec} R_{a_i} \to U_i$ with Proposition P3.2.4, and that $(a_i)$ and $(\lambda a_i)$ give the same morphism for $\lambda \in R^\times$. (Chapter 6 shows that not every morphism arises in this way when $\operatorname{Pic}(R) \neq 0$.)
 6. (B) Show that $V(x_0 x_2 - x_1^2) \subseteq \mathbb{P}^2_k$ is isomorphic to $\mathbb{P}^1_k$, by gluing the isomorphisms $\operatorname{Spec} k[t] \to V \cap U_0$, $t \mapsto (x_1/x_0 = t, x_2/x_0 = t^2)$, and its analogue on $V \cap U_2$.
 7. (C) Show that for $n \geq 1$ every morphism $\mathbb{P}^n_A \to \mathbb{A}^1_A$ over $A$ is constant, that is, factors through a section $\operatorname{Spec} A \to \mathbb{A}^1_A$. (Use Theorem P3.2.11 and Theorem P3.1.22.)
+8. (B) Let $C = V(x_1^2 x_2 - x_0^3) \subseteq \mathbb{P}^2_k$ be the curve of the worked example. Show that $[s : t] \mapsto [s^2 t : s^3 : t^3]$ defines a morphism $\nu \colon \mathbb{P}^1_k \to C$, by giving it on the two charts of $\mathbb{P}^1_k$, and that it is a bijection on $k$-points. Deduce that $C(\mathbb{F}_q)$ has $q + 1$ points. Show that $\nu$ is not an isomorphism. (Hint: the cusp $[0 : 0 : 1]$ is the image of $[0 : 1]$, and the local ring of $C$ there is not a discrete valuation ring.)
 
 ### Lean
 
-Mathlib does not have $\mathbb{P}^n_A$ as a glued scheme with the statements of this section. It has `AlgebraicGeometry.Proj`, the scheme of a graded ring, and `AlgebraicGeometry.AffineSpace` for the charts. The computation of global sections, the failure of affineness and the description of points with values in a local ring are not in Lean as stated. The handbook adds no `MinimalModel` node here.
+Mathlib does not have $\mathbb{P}^n_A$ as a glued scheme with the statements of this section. It has `AlgebraicGeometry.Proj`, the scheme of a graded ring, and `AlgebraicGeometry.AffineSpace` for the charts. The computation of global sections and the failure of affineness are not in Mathlib, and the description of points with values in a local ring is not in Lean as stated. mmp-lean builds $\mathbb{P}^n_k$ over a field as $\operatorname{Proj} k[x_0, \dots, x_n]$, and then proves the chart description of Definition P3.2.10. In `MinimalModel/ForMathlib/HomogeneousLocalizationFin.lean`, `MvPolynomial.ProjSpace.awayEquiv` identifies the degree $0$ part $S_{(x_i)}$ with a polynomial ring in the $n$ elements $x_j/x_i$, and `MvPolynomial.ProjSpace.dehomogenize` is the map that sets $x_i = 1$. In `MinimalModel/Fidelity/ProjectiveSpace.lean`, the scheme is `MinimalModel.PSpace`, the charts `MinimalModel.spaceChart` are open immersions of the affine space onto the sets $x_i \neq 0$, and `MinimalModel.iSup_opensRange_spaceChart` says that the $n + 1$ charts cover. The plane case is `MinimalModel.P2` with the charts `MinimalModel.planeChart` in `MinimalModel/Fidelity/ProjectivePlane.lean`. The chart maps come from Mathlib `AlgebraicGeometry.Proj.awayι`, and the structure morphism to $\operatorname{Spec}$ of the degree $0$ part is `AlgebraicGeometry.Proj.toSpecZero`. The step of the proof of Proposition P3.2.13 that compares one point in two charts is `AlgebraicGeometry.Proj.specMap_awayι_eq` in `MinimalModel/ForMathlib/ProjAwayCompat.lean`: for $f$ and $g$ of degree $1$, two ring maps $\alpha$ on $S_{(f)}$ and $\beta$ on $S_{(g)}$ to a ring $R$ give the same morphism $\operatorname{Spec} R \to \operatorname{Proj} S$ when $\alpha(a/f^n) = \beta(a/g^n) \, \alpha(g/f)^n$ for every $a$ of degree $n$. This is the rule that the tuple in the chart $U_j$ is $b/b_j$. For the plane over a field, mmp-lean proves Theorem P3.2.11 and Corollary P3.2.12. The scheme `MinimalModel.projectivePlane` of `MinimalModel/Fidelity/ProjectivePlane.lean` is `MinimalModel.P2` as a normal variety, and `MinimalModel.NormalVariety.toΓ` of `MinimalModel/Statements/Basic.lean` is the map from $k$ to its global functions. `MinimalModel.toΓ_bijective_projectivePlane` in `MinimalModel/Fidelity/ProjectivePlaneF2.lean` says that this map is bijective: a global function is a polynomial on the chart $U_0$ with no pole along the line $x_0 = 0$, so it has degree $0$. `MinimalModel.not_isAffineOpen_top_projectivePlane` in `MinimalModel/Fidelity/KleimanVariants.lean` says that $\mathbb{P}^2_k$ is not affine, with the argument that an affine scheme whose ring of global functions is the field $k$ has one point. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
