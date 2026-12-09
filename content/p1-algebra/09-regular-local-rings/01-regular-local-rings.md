@@ -12,6 +12,20 @@ reviewed_by: []
 ---
 ## Regular local rings
 
+This section asks when the local ring of a point is as simple as the local ring of a point of affine space. The answer is a count: the maximal ideal needs exactly $\dim A$ generators, and then $A$ is a domain whose associated graded ring is a polynomial ring.
+
+### A worked example
+
+Let $k$ be a field, $A = k[x, y, z]/(xy - z^2)$ the quadric cone, and $P = (x - 1, y, z)$ the maximal ideal of the point $(1, 0, 0)$ of the cone. The ring $A$ is a domain of dimension $2$, since Example P1.8.14 identifies it with $k[u^2, uv, v^2]$, and $A/P = k$, so $\dim A_P = 2$ by Corollary P1.5.42. Write $\mathfrak{m} = PA_P$.
+
+Since $x \notin P$, the element $x$ is a unit of $A_P$, and the equation gives $y = x^{-1} z^2$. So $y \in \mathfrak{m}^2$ and $\mathfrak{m} = (x - 1, z)$. The maximal ideal has two generators and $\dim A_P = 2$, so $A_P$ is regular with regular system of parameters $x - 1, z$. The cotangent space $\mathfrak{m}/\mathfrak{m}^2$ has the basis given by the classes of $x - 1$ and $z$, and the class of $y$ is $0$. Dually, the tangent plane of the cone at $(1, 0, 0)$ is the plane $y = 0$.
+
+By Theorem P1.9.2, the map $k[T, Z] \to \operatorname{gr}_\mathfrak{m}(A_P)$ with $T \mapsto (x - 1) + \mathfrak{m}^2$ and $Z \mapsto z + \mathfrak{m}^2$ is an isomorphism. In particular $z^2 \notin \mathfrak{m}^3$. Since $x^{-1} - 1 = -x^{-1}(x - 1) \in \mathfrak{m}$, the difference $y - z^2 = (x^{-1} - 1) z^2$ lies in $\mathfrak{m}^3$, so $\operatorname{ord}(y) = 2$ and the initial form of $y$ is $Z^2$.
+
+Now cut by one parameter, as in Proposition P1.9.4. The element $z$ is part of a regular system of parameters, so $A_P/zA_P$ should be regular of dimension $1$. Indeed $A/zA = k[x, y]/(xy)$, and once $x$ is a unit the relation $xy = 0$ gives $y = 0$, so $A_P/zA_P \cong k[x]_{(x - 1)}$, a discrete valuation ring with uniformizer $x - 1$. Its curve is the line $y = z = 0$ of the cone. The element $y$ lies in $\mathfrak{m}^2$, and $A_P/yA_P$ is not regular: $A/yA = k[x, z]/(z^2)$, so $A_P/yA_P = k[x, z]_{(x - 1, z)}/(z^2)$ has dimension $1$, embedding dimension $2$ and the nonzero nilpotent $z$. The plane $y = 0$ is tangent to the cone along the line $y = z = 0$, and it meets the cone in that line counted twice.
+
+So near $(1, 0, 0)$ the line $\mathfrak{q} = (y, z)$ is cut out by one equation: $\mathfrak{q}A_P = (x^{-1}z^2, z) = zA_P$. At the vertex this fails, since the class of the line is not zero in the local class group $\mathbb{Z}/2$ of Example P1.9.28. Section 9.3 shows that this is the general picture: in a regular local ring every prime of height one is principal.
+
 ### Statement
 
 Throughout, $(A, \mathfrak{m}, k)$ is a Noetherian local ring of dimension $d$. By Corollary P1.1.26 the least number of generators of $\mathfrak{m}$ is the embedding dimension $\dim_k \mathfrak{m}/\mathfrak{m}^2$, and by Corollary P1.5.19 it is at least $d$.
@@ -98,7 +112,7 @@ The dimension theorem identifies $\dim A$ with the growth rate of $\ell(A/\mathf
 **Example P1.9.9 (the standard singular points).** By the example on hypersurfaces, each of the following local rings at the origin is a domain of dimension $n - 1$ that is not regular, since the equation has order $2$:
 
 - the cusp $y^2 = x^3$ and the node $y^2 = x^2 + x^3$ in the plane, with $\dim = 1$ and embedding dimension $2$;
-- the quadric cone $xy = z^2$ and the cones $xy = z^m$ in $3$-space, with $\dim = 2$ and embedding dimension $3$;
+- the quadric cone $xy = z^2$ and the cones $xy = z^m$ with $m \geq 2$ in $3$-space, with $\dim = 2$ and embedding dimension $3$;
 - the cone $xw = yz$ over a quadric surface in $4$-space, with $\dim = 3$ and embedding dimension $4$.
 
 The coordinate cross $xy = 0$ is not regular at the origin either, and here the corollary gives a second reason: the ring is not a domain. The class groups computed in Section 8.2 for the cones are not zero, and Section 9.3 explains why: a regular local ring is factorial.
@@ -107,18 +121,20 @@ The coordinate cross $xy = 0$ is not regular at the origin either, and here the 
 
 ### Exercises
 
-1. (A) Show that a Noetherian local ring is regular of dimension $0$ if and only if it is a field, and regular of dimension $1$ if and only if it is a discrete valuation ring.
+1. (A) Let $A = k[x, y, z]/(xy - z^2)$ and $M = (x - 1, y - 1, z - 1)$, the point $(1, 1, 1)$ of the quadric cone. Write $x = 1 + a$, $y = 1 + b$ and $z = 1 + c$. Show that $b \equiv 2c - a$ modulo $M^2$, that $A_M$ is regular, and that $x - 1, z - 1$ is a regular system of parameters. Find the tangent plane of the cone at $(1, 1, 1)$. (Hint: expand $(1 + a)(1 + b) - (1 + c)^2$.)
 2. (A) Let $A = k[x, y, z]_{(x, y, z)}/(xy, xz, yz)$, the local ring of the three coordinate axes at the origin. Compute $\dim A$ and the embedding dimension of $A$, and show that $A$ is not regular.
 3. (A) Let $A = k[[t^2, t^3]] \subseteq k[[t]]$. Show that $A \cong k[[x, y]]/(y^2 - x^3)$, that $\dim A = 1$ and that the embedding dimension is $2$.
 4. (B) Let $(A, \mathfrak{m})$ be a Noetherian local ring and $x \in \mathfrak{m}$ a nonzerodivisor such that $A/xA$ is regular. Show that $A$ is regular. (Hint: $x$ lies in no associated prime by Proposition P1.2.44, hence in no minimal prime, so $\dim A/xA \leq \dim A - 1$, and the embedding dimension drops by at most one.)
-5. (B) Let $A$ be regular of dimension $d$. Show that $\ell_A(A/\mathfrak{m}^n) = \binom{n+d-1}{d}$ for all $n$, so that the multiplicity of $A$ is $1$.
+5. (B) Let $A = k[x, y, z]_{(x, y, z)}/(xy - z^2)$, the local ring of the quadric cone at the vertex. Use Exercise 8 with $d = 3$ and $r = 2$ to show that $\ell_A(A/\mathfrak{m}^n) = n^2$, so that the multiplicity of $A$ is $2$, while a regular local ring of dimension $2$ has $\ell(A/\mathfrak{m}^n) = \binom{n+1}{2}$ and multiplicity $1$. Deduce that $\operatorname{gr}_\mathfrak{m}(A) \cong k[X, Y, Z]/(XY - Z^2)$. (Hint: the map $k[X, Y, Z]/(XY - Z^2) \to \operatorname{gr}_\mathfrak{m}(A)$ is surjective, and both sides have dimension $2j + 1$ in degree $j$.) This graded ring is a domain, although $A$ is not regular, so "polynomial ring" in Theorem P1.9.2 cannot be weakened to "domain".
 6. (B) Compute $\operatorname{gr}_\mathfrak{m}(A)$ for the node $A = k[x, y]_{(x, y)}/(y^2 - x^2 - x^3)$, with $k$ of characteristic not $2$, and use the theorem on the associated graded ring to show again that $A$ is not regular.
 7. (C) Let $A$ be regular of dimension $d$, and let $I$ be an ideal such that $A/I$ is regular of dimension $d - i$. Show that $I$ is generated by part of a regular system of parameters of length $i$. (Hint: choose $x_1, \dots, x_i \in I$ whose images span $(I + \mathfrak{m}^2)/\mathfrak{m}^2$, and compare the domains $A/(x_1, \dots, x_i)$ and $A/I$, which have the same dimension.)
 8. (C) Let $A$ be regular of dimension $d \geq 1$ and $x \in \mathfrak{m}$ with $\operatorname{ord}(x) = r$. Show that $xA \cap \mathfrak{m}^n = x\mathfrak{m}^{n-r}$ for $n \geq r$, and deduce that $\ell(A/(xA + \mathfrak{m}^n)) = \binom{n+d-1}{d} - \binom{n-r+d-1}{d}$. Conclude that the multiplicity of $A/xA$ is $r$, which extends Example P1.5.37.
 
 ### Lean
 
-Mathlib defines `IsRegularLocalRing` for a Noetherian local ring whose maximal ideal is spanned by `ringKrullDim R` elements, proves the equivalent form `IsRegularLocalRing.iff_finrank_cotangentSpace` with the cotangent space `IsLocalRing.CotangentSpace`, and has an instance showing that a local principal ideal domain is regular. The associated graded ring of a regular local ring, the fact that a regular local ring is a domain, and the statement on completions are not in Mathlib. The handbook adds no `MinimalModel` node here.
+Mathlib defines `IsRegularLocalRing` for a Noetherian local ring whose maximal ideal is spanned by `ringKrullDim R` elements, proves the equivalent form `IsRegularLocalRing.iff_finrank_cotangentSpace` with the cotangent space `IsLocalRing.CotangentSpace`, and has an instance showing that a local principal ideal domain is regular. The inequality $\dim A \leq$ the number of generators of $\mathfrak{m}$ is `ringKrullDim_le_spanFinrank_maximalIdeal`, and `IsRegularLocalRing.of_spanFinrank_maximalIdeal_le` proves regularity from the reverse inequality, which is how the worked example argues. The associated graded ring of a regular local ring, the fact that a regular local ring is a domain, and the statement on completions are not in Mathlib.
+
+mmp-lean proves one case of the example on affine space for its varieties. In `MinimalModel/Fidelity/SurfacePointsTwoGenerators.lean`, `MinimalModel.isMaximal_idealOfVars` says that $(T_0, T_1)$ is a maximal ideal of $k[T_0, T_1]$, and `MinimalModel.maximalIdeal_stalk_planeOrigin` says that the maximal ideal of the local ring of $\mathbb{A}^2$ at the origin is generated by $T_0$ and $T_1$. The theorem `MinimalModel.isClosed_and_maximalIdeal_eq_span_pair` in the same file carries this to the image of the origin under an open immersion of $\mathbb{A}^2$ into a variety, which is a closed point whose maximal ideal has two generators.
 
 ### Notes and history
 
