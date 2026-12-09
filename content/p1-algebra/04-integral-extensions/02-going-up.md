@@ -12,6 +12,18 @@ reviewed_by: []
 ---
 ## Lying over, going up and incomparability
 
+How do the primes of a ring compare with the primes of an integral extension? This section proves that every prime has a prime over it, that chains of primes lift upwards, and that the primes over a given prime are incomparable, so that a finite morphism is surjective and closed and has finite fibres.
+
+### A worked example
+
+**A double cover of the plane.** Let $k$ be algebraically closed with $\operatorname{char} k \neq 2$, let $A = k[x, y]$ and let $B = k[x, y, z]/(z^2 - xy)$, the quadric cone. It is free over $A$ with basis $1, z$, so $B$ is integral over $A$, and $(x, y, z) \mapsto (x, y)$ is a double cover of the plane. The primes of $B$ over a prime $\mathfrak{p}$ of $A$ correspond to the primes of the fibre ring $\kappa(\mathfrak{p})[z]/(z^2 - xy)$, so they depend on whether $xy$ is a square in $\kappa(\mathfrak{p})$, as for $\mathbb{Z}[i]$ in Example P1.4.15. Three curves in the plane show the three cases.
+
+- Over the line $\mathfrak{p} = (x - y)$, $\kappa(\mathfrak{p}) = k(x)$ and $z^2 - xy = z^2 - x^2 = (z - x)(z + x)$. There are two primes, $(x - y, z - x)$ and $(x - y, z + x)$, two lines on the cone. The line splits.
+- Over the parabola $\mathfrak{p} = (x - y^2)$, $\kappa(\mathfrak{p}) = k(y)$ and $z^2 - xy = z^2 - y^3$, which is irreducible since $y^3$ is not a square in $k(y)$. There is one prime, $\mathfrak{p}B$, the cuspidal curve $x = y^2$, $z^2 = y^3$ on the cone, whose function field has degree $2$ over $k(y)$. The parabola is inert.
+- Over the axis $\mathfrak{p} = (x)$, $\kappa(\mathfrak{p}) = k(y)$ and $z^2 - xy = z^2$. There is one prime, $(x, z)$, and the fibre ring $k(y)[z]/(z^2)$ is not reduced. The axis is ramified: the cover is branched along $xy = 0$.
+
+Here is going up. The chain $0 \subset (x - y) \subset (x - 1, y - 1)$ in $A$ lifts over $\mathfrak{q}_1 = (x - y, z - x)$ to the chain $0 \subset \mathfrak{q}_1 \subset (x - 1, y - 1, z - 1)$. The other point $(x - 1, y - 1, z + 1)$ over $(1, 1)$ does not contain $\mathfrak{q}_1$, since $z - x = -2$ there. The two points over $(1, 1)$ are maximal ideals, so neither contains the other, as incomparability says, and both chains have length $2 = \dim A = \dim B$.
+
 ### Statement
 
 Throughout, $A \subseteq B$ are rings with $B$ integral over $A$. For a prime $\mathfrak{q}$ of $B$, the prime $\mathfrak{q} \cap A$ of $A$ is its *contraction*, and $\mathfrak{q}$ *lies over* $\mathfrak{q} \cap A$.
@@ -79,10 +91,12 @@ In every case the fibre is the spectrum of an algebra of dimension $2$ over $\ma
 3. (B) Let $A \subseteq B$ be integral and $\mathfrak{p}$ a prime of $A$. Show that $\mathfrak{p}B \cap A = \mathfrak{p}$. Show by an example that $\mathfrak{p}B$ need not be prime.
 4. (B) Let $A \subseteq B$ be integral and $J$ an ideal of $B$. Show that the image of $V(J)$ in $\operatorname{Spec} A$ is $V(J \cap A)$. Deduce that $\operatorname{Spec} B \to \operatorname{Spec} A$ is a closed map.
 5. (C) Let $B$ be a finite $A$-algebra, not necessarily containing $A$. Show that $\operatorname{Spec} B \to \operatorname{Spec} A$ has finite fibres, and that the number of primes over $\mathfrak{p}$ is at most the number of generators of $B$ as an $A$-module. (Hint: $B \otimes_A \kappa(\mathfrak{p})$.)
+6. (A) In the worked example, find the primes of $B$ over $(y - 1)$ and over $(x + y)$. For $(x + y)$, compare $k = \mathbb{C}$ with the same ring over $\mathbb{R}$.
+7. (B) Let $A \subseteq B$ be integral and $\mathfrak{q}$ a prime of $B$. Show that $\operatorname{ht} \mathfrak{q} \leq \operatorname{ht}(\mathfrak{q} \cap A)$. For $A = k[x, y]$ embedded in $B = k[x, y] \times k$ by $f \mapsto (f, f(0, 0))$, show that $B$ is finite over $A$, and that the prime $k[x, y] \times 0$ has height $0$ and lies over $(x, y)$, which has height $2$. (Geometrically, $\operatorname{Spec} B$ is a plane together with an extra point over the origin.)
 
 ### Lean
 
-Mathlib proves lying over as `Ideal.exists_ideal_over_prime_of_isIntegral` and incomparability as `Ideal.IsIntegral.under_lt_under`. Going up is the class `Algebra.HasGoingUp`, with the instance `Algebra.HasGoingUp.of_isIntegral` for integral algebras. The statements on maximal ideals are `Ideal.isMaximal_of_isIntegral_of_isMaximal_under` and `Ideal.isMaximal_under_of_isIntegral_of_isMaximal`. The handbook adds no `MinimalModel` node here.
+Mathlib proves lying over as `Ideal.exists_ideal_over_prime_of_isIntegral` and incomparability as `Ideal.IsIntegral.under_lt_under`. Going up is the class `Algebra.HasGoingUp`, with the instance `Algebra.HasGoingUp.of_isIntegral` for integral algebras. The statements on maximal ideals are `Ideal.isMaximal_of_isIntegral_of_isMaximal_under` and `Ideal.isMaximal_under_of_isIntegral_of_isMaximal`. mmp-lean uses incomparability in `MinimalModel/Fidelity/Conifold.lean`: `ringKrullDim_le_of_isIntegral` says that if a ring $A$ is integral over $P$ by a ring map $P \to A$, then $\dim A \leq \dim P$, because contraction of primes is strictly monotone. This is one half of the corollary on dimension. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
