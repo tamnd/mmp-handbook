@@ -12,6 +12,16 @@ reviewed_by: []
 ---
 ## Delta functors and acyclic resolutions
 
+This section answers the question: why are derived functors determined by their long exact sequences, and which resolutions, other than injective ones, compute them? It starts by computing the functors $R^i \Gamma_0$ of Section 3.2 a second time, with a smaller resolution that is not injective.
+
+### A worked example
+
+Let $A = k[x]$ and let $\Gamma_0$ be the functor of elements killed by a power of $x$, as in the worked example of Section 3.2. Consider the resolution
+$$0 \to A \to k[x, x^{-1}] \to k[x, x^{-1}]/k[x] \to 0.$$
+The middle term is not an injective $A$-module: it is not divisible by $x - 1$, since $(x - 1) g = 1$ has no solution $g$ in $k[x, x^{-1}]$. But it is $\Gamma_0$-acyclic, in the sense of Definition P2.3.24 below. More generally, let $M$ be a module on which $x$ acts bijectively. Embed $M$ in a divisible module $D$, for instance the divisible hull built in Section 2.4. Then $D$ and $D/M$ are divisible, hence injective, so $0 \to M \to D \to D/M \to 0$ is an injective resolution, and $R^i \Gamma_0(M) = 0$ for $i \geq 2$ while $R^1 \Gamma_0(M)$ is the cokernel of $\Gamma_0(D) \to \Gamma_0(D/M)$. This map is onto. Let $d \in D$ with $x^n d \in M$. Since $x$ is bijective on $M$, $x^n d = x^n m$ for some $m \in M$, and then $d - m$ is killed by $x^n$ and has the same class as $d$ in $D/M$. So $R^1 \Gamma_0(M) = 0$, and $M$ is $\Gamma_0$-acyclic. The last term $k[x, x^{-1}]/k[x]$ is divisible, by the same argument as for $\mathbb{Z}[1/p]/\mathbb{Z}$ in Section 2.4, so it is injective and in particular acyclic.
+
+Theorem P2.3.25 below says that an acyclic resolution computes the derived functors. Apply $\Gamma_0$ to the two acyclic terms: $\Gamma_0(k[x, x^{-1}]) = 0$, since $x$ is injective on it, and $\Gamma_0(k[x, x^{-1}]/k[x]) = k[x, x^{-1}]/k[x]$, since every class is killed by a power of $x$. So $R^0 \Gamma_0(A) = 0$ and $R^1 \Gamma_0(A) = k[x, x^{-1}]/k[x]$, the answer of Section 3.2, now read off from the localization $A \to A_x = k[x, x^{-1}]$ without any field of fractions. This is the pattern that Chapter 7 follows for sheaves: the Čech complex of an affine cover is a resolution by sheaves that are acyclic without being injective, and its terms are localizations.
+
 ### Statement
 
 Throughout, $\mathcal{A}$ and $\mathcal{B}$ are abelian categories.
@@ -93,6 +103,8 @@ The sequence $0 \to K^i \to J^i \to J^{i+1}$ is exact and $F$ is left exact, so 
 4. (B) Let $L: \mathcal{B} \to \mathcal{A}$ be left adjoint to $F: \mathcal{A} \to \mathcal{B}$. Show that if $L$ is exact, then $F$ sends injective objects to injective objects. (This applies to $f_*$ on sheaves, whose left adjoint $f^{-1}$ is exact; see Chapter 5.)
 5. (B) Let $F$ be left exact and $0 \to A \to J^0 \to J^1 \to 0$ an $F$-acyclic resolution of length one. Show that $R^i F(A) = 0$ for $i \geq 2$ and that $R^1 F(A) = \operatorname{coker}(F(J^0) \to F(J^1))$.
 6. (C) A weaker definition calls $T$ effaceable if each $A$ has a monomorphism $u: A \to M$ with $T^i(u) = 0$ for all $i > 0$. Prove Grothendieck's theorem under this weaker assumption. (Hint: check that each step of the proof uses only that the maps $T^i(A) \to T^i(M)$ are zero, and that $T^i$ of the map $A \to M \oplus N$ of Step 3 is zero.)
+7. (B) Show that a $k[x]$-module $T$ in which every element is killed by a power of $x$ is $\Gamma_0$-acyclic. (Hint: embed $T$ in a divisible module $D$ and show that $\Gamma_0(D) \to \Gamma_0(D/T)$ is onto: if $x^n d \in T$, then $d$ itself is killed by a power of $x$.)
+8. (B) Let $M$ be a $k[x]$-module with no nonzero element killed by a power of $x$. Show that $0 \to M \to M_x \to M_x/M \to 0$ is a $\Gamma_0$-acyclic resolution, and deduce that $R^1 \Gamma_0(M) \cong M_x/M$ and $R^i \Gamma_0(M) = 0$ for $i \geq 2$. Compute $R^1 \Gamma_0(k[x, y])$, with $k[x, y]$ seen as a $k[x]$-module. (Answer: the $k$-span of the classes of $x^{-i} y^j$ with $i \geq 1$ and $j \geq 0$.)
 
 ### Lean
 
