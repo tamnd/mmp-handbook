@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Pullback of divisors
 
+How do divisors move along a morphism? This section pulls back Cartier divisors by pulling back their local equations, extends the pullback to $\mathbb{Q}$-Cartier divisors by clearing denominators, and proves the ramification formula on curves. The worked example pulls back the line of the quadric cone to its minimal resolution, where the coefficient $\frac{1}{2}$ appears along the exceptional curve.
+
+### A worked example
+
+Let $k$ be a perfect field and $X_2 = \operatorname{Spec} k[x, y, z]/(xy - z^2)$, with the lines $L = V(x, z)$ and $M = V(y, z)$ of Example P3.9.13, so that $\operatorname{div}(x) = 2L$, $\operatorname{div}(y) = 2M$ and $\operatorname{div}(z) = L + M$. The line $L$ is not Cartier, while $2L$ is. Let $\widetilde{X}$ be glued from $V_1 = \operatorname{Spec} k[a, b]$ and $V_2 = \operatorname{Spec} k[c, d]$ along the open sets $b \neq 0$ and $c \neq 0$, by $c = b^{-1}$ and $d = a b^2$, with inverse $b = c^{-1}$ and $a = c^2 d$. Define $g \colon \widetilde{X} \to X_2$ by
+$$
+g(a, b) = (a, \ a b^2, \ a b) \ \text{ on } V_1, \qquad g(c, d) = (c^2 d, \ d, \ c d) \ \text{ on } V_2 .
+$$
+Both maps land in $X_2$, since $a \cdot a b^2 = (ab)^2$ and $c^2 d \cdot d = (cd)^2$, and they agree on the overlap: substituting $a = c^2 d$ and $b = c^{-1}$ in the first gives the second. Over $D(x)$ the map is an isomorphism, from $V_1 \cap \{a \neq 0\}$ onto $D(x) = \operatorname{Spec} k[x^{\pm 1}, z]$ with inverse $a = x$, $b = z/x$. So $g$ is birational, in particular dominant, and $\widetilde{X}$ is a smooth surface. The fibre $E = g^{-1}(0)$ is $V(a)$ in $V_1$ and $V(d)$ in $V_2$, a projective line, the exceptional curve. The curve $\widetilde{L} = V(c) \subseteq V_2$ is the complement of $V_1$, so it is closed in $\widetilde{X}$, and $g$ maps it isomorphically onto $L$, as $g(0, d) = (0, d, 0)$. It is the strict transform of $L$.
+
+By Proposition P3.9.28, $g^* L = \frac{1}{2} [g^*(2L)]$ with $2L = \operatorname{div}(x)$. The function $g^* x$ is $a$ on $V_1$ and $c^2 d$ on $V_2$. Its divisor is $E$ on $V_1$, and $2 \widetilde{L} + E$ on $V_2$. These agree on the overlap, where $c$ is a unit, so $[g^*(2L)] = 2 \widetilde{L} + E$ and
+$$
+g^* L = \widetilde{L} + \frac{1}{2} E .
+$$
+The pullback of the integral divisor $L$ has the fractional coefficient $\frac{1}{2}$ along $E$, and the denominator $2$ is the index of $L$. Compare the double cover of Example P3.9.31, where the pullback of $L$ is integral. On a resolution the pullback of a $\mathbb{Q}$-Cartier divisor has rational coefficients along the exceptional curves, and the discrepancies of the minimal model program are coefficients of this kind.
+
 ### Statement
 
 Let $f \colon X \to Y$ be a morphism of integral schemes, with generic points $\eta_X$ and $\eta_Y$ and function fields $K(X)$ and $K(Y)$. Put $\xi = f(\eta_X)$. The map on stalks $f^\sharp_{\eta_X} \colon \mathcal{O}_{Y, \xi} \to \mathcal{O}_{X, \eta_X} = K(X)$ is a local homomorphism to a field, so it sends units to nonzero elements. For $g \in \mathcal{O}_{Y, \xi}$ write $f^* g$ for its image in $K(X)$. If $f$ is dominant, then $\xi = \eta_Y$, $\mathcal{O}_{Y, \xi} = K(Y)$, and $f^* \colon K(Y) \to K(X)$ is the field extension of $f$.
@@ -22,7 +38,7 @@ f^* D = \{(f^{-1}(U_i), f^* f_i)\} ,
 $$
 over the $i$ with $f^{-1}(U_i) \neq \emptyset$. Write $\operatorname{CaDiv}_f(Y)$ for the set of Cartier divisors $D$ with $\xi \notin \operatorname{Supp} D$.
 
-Lean: not in Lean as stated.
+Lean: for normal varieties, with Cartier divisors as locally principal Weil divisors, mmp-lean states this definition as `MinimalModel.IsCartierPullbackAlong` (definition, in `MinimalModel/Statements/LcTrivial.lean`). The definition for integral schemes is not in Lean as stated.
 
 **Proposition P3.9.27 (properties of the pullback).** In the situation of Definition P3.9.26:
 
@@ -42,7 +58,7 @@ f^* D = \tfrac{1}{m} [f^*(mD)] \in \operatorname{Div}(X) \otimes \mathbb{Q}
 $$
 does not depend on $m$. It is additive, it agrees with $[f^* D]$ when $D$ is Cartier, it is effective when $D$ is, and $D \sim_\mathbb{Q} D'$ implies $f^* D \sim_\mathbb{Q} f^* D'$ when both pullbacks are defined. The same formula defines $f^* \Delta$ for a $\mathbb{Q}$-Cartier $\mathbb{Q}$-divisor $\Delta$ with $f(\eta_X) \notin \operatorname{Supp} \Delta$.
 
-Lean: not in Lean as stated.
+Lean: the linear extension to $\mathbb{R}$-Cartier divisors is the definition `MinimalModel.IsRPullbackAlong` in `MinimalModel/Statements/LcTrivial.lean`. The independence of $m$ and the other statements are not in Lean as stated.
 
 **Proposition P3.9.29 (pullback on Dedekind schemes).** Let $X$ and $Y$ be Dedekind schemes, that is, normal integral Noetherian schemes of dimension $1$, and $f \colon X \to Y$ a dominant morphism. Let $y \in Y$ be a closed point with uniformizer $t_y$ of the discrete valuation ring $\mathcal{O}_{Y, y}$. Then $f^{-1}(y)$ is a finite set of closed points, and
 $$
@@ -100,10 +116,13 @@ A Cartier divisor is given by local equations, and a local equation can be compo
 5. (B) Show that the open immersion $\mathbb{A}^1_k \to \mathbb{P}^1_k$ induces the zero map $\operatorname{Pic}(\mathbb{P}^1_k) \to \operatorname{Pic}(\mathbb{A}^1_k)$. Show that for $X$ locally factorial and $U \subseteq X$ a nonempty open subscheme, $\operatorname{Pic}(X) \to \operatorname{Pic}(U)$ is surjective.
 6. (B) In the situation of Proposition P3.9.28 assume $f$ is dominant. Show that $f^*$ is a homomorphism from the group of $\mathbb{Q}$-Cartier Weil divisors to $\operatorname{Div}(X) \otimes \mathbb{Q}$, and that its image consists of $\mathbb{Q}$-Cartier $\mathbb{Q}$-divisors.
 7. (C) Let $Y$ be an integral scheme, $\pi \colon Y \times \mathbb{A}^1 \to Y$ the projection and $s \colon Y \to Y \times \mathbb{A}^1$ the zero section. Show that $\pi^* \colon \operatorname{Pic}(Y) \to \operatorname{Pic}(Y \times \mathbb{A}^1)$ is injective. For $Y$ normal and Noetherian and $D$ a Cartier divisor on $Y$, show that $s^* \pi^* D = D$.
+8. (B) In the worked example let $\widetilde{M} = V(b) \subseteq V_1$. Show that $g^* M = \widetilde{M} + \frac{1}{2} E$ and $g^* \operatorname{div}(z) = \widetilde{L} + \widetilde{M} + E$, so that $g^* L + g^* M = g^* \operatorname{div}(z)$. Show that $L - M = \operatorname{div}(x/z)$ and that $g^*(L - M) = \widetilde{L} - \widetilde{M}$, as part 3 of Proposition P3.9.27 predicts.
 
 ### Lean
 
-Mathlib defines the pullback of sheaves of modules on schemes, `AlgebraicGeometry.Scheme.Modules.pullback`, and the map on Picard groups of rings `CommRing.Pic.mapRingHom`. There is no Cartier divisor, and so no pullback of divisors. The statements of this section are not in Lean as stated. The handbook adds no `MinimalModel` node here.
+Mathlib defines the pullback of sheaves of modules on schemes, `AlgebraicGeometry.Scheme.Modules.pullback`, and the map on Picard groups of rings `CommRing.Pic.mapRingHom`. There is no Cartier divisor in Mathlib, and so no pullback of divisors.
+
+mmp-lean states the pullback by local equations, as in Definition P3.9.26, for normal varieties. In `MinimalModel/Statements/LcTrivial.lean`, `MinimalModel.IsFunctionPullback` says that a map $\sigma \colon K(Y) \to K(X)$ is the pullback $f^*$ of rational functions along a morphism $f$ that sends the generic point to the generic point. `MinimalModel.IsCartierPullbackAlong` says that $D$ is Cartier and that $D'$ is the divisor of $\sigma(\varphi)$ on $f^{-1}(U)$ whenever $D$ is the divisor of $\varphi$ on $U$, so that $D' = f^* D$. `MinimalModel.IsRPullbackAlong` extends this linearly to $\mathbb{R}$-Cartier divisors, as Proposition P3.9.28 does for $\mathbb{Q}$-Cartier divisors. For a birational model, `MinimalModel.IsCartierPullback` and `MinimalModel.IsRPullback` in `MinimalModel/Statements/GeneralizedPairs.lean` are the same notions with $\sigma$ an isomorphism of function fields. The identity is checked in `MinimalModel/Fidelity/LcTrivialIdentity.lean`: `MinimalModel.isFunctionPullback_id` and `MinimalModel.isCartierPullbackAlong_id` say that a Cartier divisor is its own pullback along the identity. Propositions P3.9.27 to P3.9.29 are not in Lean as stated.
 
 ### Notes and history
 
