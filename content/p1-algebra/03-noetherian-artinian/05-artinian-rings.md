@@ -12,6 +12,18 @@ reviewed_by: []
 ---
 ## Artinian rings
 
+What does a ring with the descending chain condition look like? This section proves that an Artinian ring is a Noetherian ring in which every prime is maximal, and that it is a finite product of local Artinian rings, one for each of its finitely many points.
+
+### A worked example
+
+**A node and a circle.** Let $k$ be a field with $\operatorname{char} k \neq 2$. The node $xy = 0$ and the circle $(x - 1)^2 + (y - 1)^2 = 2$, that is $x^2 + y^2 = 2x + 2y$, meet in the ring
+$$A = k[x, y]/(xy,\ x^2 + y^2 - 2x - 2y).$$
+On the line $x = 0$ the circle gives $y^2 = 2y$, and on $y = 0$ it gives $x^2 = 2x$, so the points are $(0, 0)$, $(2, 0)$ and $(0, 2)$. In $k[x, y]/(xy)$ every element is $c + xp(x) + yq(y)$, and since $xy = 0$ the multiples of $g = x^2 + y^2 - 2x - 2y$ are spanned by $g$, the $x^i(x^2 - 2x)$ and the $y^j(y^2 - 2y)$ for $i, j \geq 1$. So in $A$ we have $x^3 = 2x^2$ and $y^3 = 2y^2$, and $A$ is spanned by $1, x, x^2, y, y^2$ with the one relation $x^2 + y^2 = 2x + 2y$. It has dimension $4$, so it is Artinian, and the structure theorem applies.
+
+The splitting can be written down. Since $x^4 = 2x^3 = 4x^2$, the element $e_1 = x^2/4$ satisfies $e_1^2 = x^4/16 = e_1$. In the same way $e_2 = y^2/4$ is idempotent, $e_1e_2 = x^2y^2/16 = 0$, and $e_0 = 1 - e_1 - e_2 = 1 - (x + y)/2$ is idempotent. So $A = Ae_0 \times Ae_1 \times Ae_2$. The factor $Ae_1 = kx^2$ is a copy of $k$: it is the point $(2, 0)$, where $e_1$ takes the value $1$. In the same way $Ae_2 = ky^2$ is the point $(0, 2)$. The factor at the origin has dimension $4 - 1 - 1 = 2$. Put $\varepsilon = xe_0 = x - x^2/2$. The relation gives $ye_0 = y - y^2/2 = (x + y) - (x^2 + y^2)/2 - \varepsilon = -\varepsilon$, and $\varepsilon^2 = x^2e_0 = x^2 - x^4/4 = 0$. So $Ae_0 \cong k[\varepsilon]/(\varepsilon^2)$, and
+$$A \cong k[\varepsilon]/(\varepsilon^2) \times k \times k.$$
+The lengths $2 + 1 + 1$ add up to $4 = 2 \cdot 2$, the product of the degrees of the two conics, as Bézout's theorem predicts. The fat point at the origin points along $x = \varepsilon$, $y = -\varepsilon$, the direction of the line $x + y = 0$, which is the tangent line of the circle at the origin. The nilradical of $A$ is $k\varepsilon$, with square zero, and for $\mathfrak{m}_0 = (x, y)$ the factor $A/\mathfrak{m}_0^2 = k[x, y]/(x^2, xy, y^2, 2x + 2y)$ is $k[x]/(x^2)$, as the structure theorem says with exponent $2$.
+
 ### Statement
 
 **Proposition P1.3.33 (primes in an Artinian ring).** Let $A$ be an Artinian ring. Then every prime ideal of $A$ is maximal, $A$ has finitely many maximal ideals, and the nilradical of $A$, which equals its Jacobson radical, is nilpotent.
@@ -68,10 +80,12 @@ Geometrically, $\operatorname{Spec} A$ of an Artinian ring is a finite discrete 
 4. (B) Show that in an Artinian ring every element is a unit or a zero divisor, and that a reduced Artinian ring is a finite product of fields.
 5. (B) Let $A$ be a Noetherian local ring with maximal ideal $\mathfrak{m}$. Show that $A$ is Artinian if and only if $\mathfrak{m}^n = 0$ for some $n$. Deduce that for an ideal $I$, the ring $A/I$ is Artinian if and only if $I$ is $\mathfrak{m}$-primary, and that $A/\mathfrak{m}^n$ has finite length for every $n$.
 6. (C) Let $B$ be a finite dimensional $k$-algebra and $K/k$ a field extension. Show that $\dim_k B = \dim_K (B \otimes_k K)$, that $B \otimes_k K$ is Artinian, and give an example where $B$ is a field and $B \otimes_k K$ is not reduced.
+7. (A) Let $A = k[x, y]/(x^2, y^2 - y)$. Show that $y$ is idempotent and that $A \cong k[x]/(x^2) \times k[x]/(x^2)$: two fat points, at $(0, 0)$ and $(0, 1)$, each of length $2$.
+8. (B) Let $k$ be algebraically closed and $f = \prod_{i=1}^r (x - a_i)^{e_i}$ with distinct $a_i$. Show that $k[x]/(f) \cong \prod_i k[x]/((x - a_i)^{e_i})$, and that the least $n$ with $\mathfrak{N}^n = 0$ is the largest $e_i$.
 
 ### Lean
 
-Mathlib proves that primes in a commutative Artinian ring are maximal (`IsArtinianRing.isMaximal_of_isPrime`), that there are finitely many (`IsArtinianRing.setOfPred_isMaximal_finite`), and that the Jacobson radical is nilpotent (`IsArtinianRing.isNilpotent_jacobson_bot`). The theorem of Akizuki and Hopkins is `isArtinianRing_iff_isNoetherianRing_krullDimLE_zero`, stated with `Ring.KrullDimLE 0`. The structure theorem appears as `IsArtinianRing.quotNilradicalPowEquivPi`; with $n = k$ the left side is $A$. Localizations of Artinian rings are Artinian by `IsArtinianRing.localization_artinian`. The handbook adds no `MinimalModel` node here.
+Mathlib proves that primes in a commutative Artinian ring are maximal (`IsArtinianRing.isMaximal_of_isPrime`), that there are finitely many (`IsArtinianRing.setOfPred_isMaximal_finite`), and that the Jacobson radical is nilpotent (`IsArtinianRing.isNilpotent_jacobson_bot`). The theorem of Akizuki and Hopkins is `isArtinianRing_iff_isNoetherianRing_krullDimLE_zero`, stated with `Ring.KrullDimLE 0`. The structure theorem appears as `IsArtinianRing.quotNilradicalPowEquivPi`; with $n = k$ the left side is $A$. Localizations of Artinian rings are Artinian by `IsArtinianRing.localization_artinian`. mmp-lean uses the splitting of a fibre into its local factors. In `MinimalModel/ForMathlib/FundamentalIdentity.lean`, `finsum_eq_finrank` is the fundamental identity at $X = 0$: for $k$ algebraically closed and a Dedekind domain $B$ that is finite over $k[X]$, the sum over the points $w$ of $B$ over $X = 0$ of the order of vanishing of $X$ at $w$ is the degree of the fraction field of $B$ over $k(X)$. The order of vanishing at $w$ is the length of the local factor at $w$ of the Artinian fibre $B/XB$, so the identity says that the total length of the fibre is the degree, as in Example P1.3.38. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 

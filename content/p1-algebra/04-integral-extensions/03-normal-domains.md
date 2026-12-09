@@ -12,6 +12,16 @@ reviewed_by: []
 ---
 ## Normal domains and going down
 
+Which domains contain every element of their fraction field that is integral over them, and what does that give? This section defines normal domains, shows that normality is local and passes to rings of invariants, and proves going down over a normal base.
+
+### A worked example
+
+**The Whitney umbrella.** Let $A = k[x, y, z]/(x^2 - y^2z)$, the Whitney umbrella, a surface that contains the $z$-axis. In $\operatorname{Frac}(A)$ put $t = x/y$. Then $t^2 = x^2/y^2 = z$, so $t$ is integral over $A$, and $x = ty$, $z = t^2$. The map $k[x, y, z] \to k[y, t]$ with $x \mapsto ty$, $y \mapsto y$, $z \mapsto t^2$ has kernel $(x^2 - y^2z)$. Indeed, modulo $x^2 - y^2z$ every element is $p(y, z) + xq(y, z)$, with image $p(y, t^2) + ty\,q(y, t^2)$. The first part has only even powers of $t$ and the second only odd ones, so the image is $0$ only when $p = q = 0$. So $A = k[y, ty, t^2] \subseteq k[y, t]$. Both rings have fraction field $k(y, t)$, and $k[y, t]$ is integral over $A$ and normal, being factorial. So the normalization is
+$$\bar{A} = k[y, t] = A + At,$$
+and $A$ is not normal, since $t \notin A$. Geometrically, the normalization is the plane mapping to the umbrella by $(y, t) \mapsto (ty, y, t^2)$. Off the line $y = 0$ it is a bijection onto its image, with inverse $t = x/y$. The line $y = 0$ folds two to one onto the $z$-axis, since $(0, t)$ and $(0, -t)$ both go to $(0, 0, t^2)$.
+
+The failure of normality sits on the $z$-axis. The elements of $A$ are the $f \in k[y, t]$ whose part odd in $t$ is divisible by $y$. So $y\bar{A} \subseteq A$, and if $c\bar{A} \subseteq A$ then $c$ and $ct$ lie in $A$, which forces $y$ to divide $c$. The conductor, the largest ideal of $\bar{A}$ contained in $A$, is therefore $y\bar{A} = yA + xA$, the ideal $(x, y)$ of the $z$-axis. Away from it, $A[1/y] = k[y, 1/y, t]$ is normal.
+
 ### Statement
 
 **Definition P1.4.18 (normal domain).** A domain $A$ with fraction field $K$ is *integrally closed*, or *normal*, if every element of $K$ that is integral over $A$ lies in $A$. The integral closure $\bar{A}$ of $A$ in $K$ is the *normalization* of $A$; it is a normal domain by the transitivity of Section 4.1. A variety is normal if its local rings are normal domains.
@@ -32,7 +42,7 @@ Lean: Mathlib `isIntegrallyClosed_of_isLocalization` and `IsIntegrallyClosed.of_
 
 **Proposition P1.4.21 (rings of invariants).** Let $B$ be a normal domain and $G$ a finite group acting on $B$ by ring automorphisms. Then $A = B^G$ is a normal domain, and $B$ is integral over $A$.
 
-Lean: not in Lean in this form.
+Lean: Mathlib `Algebra.IsInvariant.isIntegral` proves that $B$ is integral over the invariants (proved in Mathlib). The normality of $B^G$ is not in Lean in this form.
 
 *Proof.* For $b \in B$, $b$ is a root of the monic polynomial $\prod_{g \in G}(X - gb)$, whose coefficients are $G$-invariant. So $B$ is integral over $A$. Let $x \in \operatorname{Frac}(A)$ be integral over $A$. Then $x \in \operatorname{Frac}(B)$ is integral over $B$, so $x \in B$. Write $x = a/a'$ with $a, a' \in A$; then $gx = x$ for all $g$, since $g$ fixes $a$ and $a'$. So $x \in B^G = A$. $\square$
 
@@ -73,10 +83,12 @@ The element $x$ satisfies $X^2 - X - (x^2 - x) = 0$ with $x^2 - x \in A$, so $B 
 3. (B) Show that $k[x, y, z]/(z^2 - xy)$ is not a unique factorization domain by showing that $x$, $y$ and $z$ are irreducible and pairwise not associated. (Use the grading.)
 4. (B) In the last example, show that $A = k[x^2 - x, x^3 - x^2, y]$, that $\operatorname{Frac}(A) = k(x, y)$, and that $B$ is the normalization of $A$.
 5. (C) Let $A$ be a normal domain with fraction field $K$, let $L/K$ be a finite extension, and let $B$ be the integral closure of $A$ in $L$. Show that the minimal polynomial over $K$ of every $b \in B$ has coefficients in $A$. Deduce that the trace $\operatorname{Tr}_{L/K}(b)$ and the norm $N_{L/K}(b)$ lie in $A$.
+6. (A) For the cusp $A = k[t^2, t^3]$ and for the node $A = k[t^2 - 1, t^3 - t]$ of Example P1.4.23, both inside $k[t]$, find the conductor $\{c \in k[t] : c\,k[t] \subseteq A\}$, and show that $k[t]/A$ has dimension $1$ over $k$ in both cases. (Hint: the node ring consists of the $f \in k[t]$ with $f(1) = f(-1)$.)
+7. (B) Let $n \geq 2$, let $k$ contain a primitive $n$-th root of unity $\zeta$, and let $\zeta$ act on $k[u, v]$ by $(u, v) \mapsto (\zeta u, \zeta^{-1} v)$. Show that the invariant ring is $k[u^n, uv, v^n] \cong k[x, y, z]/(xy - z^n)$, and deduce that the surface $xy = z^n$ is normal. For $n = 2$ this is the quadric cone of Example P1.4.25. (Hint: $u^a v^b$ is invariant when $n$ divides $a - b$. For the kernel, write an element modulo $xy - z^n$ with no monomial divisible by $xy$.)
 
 ### Lean
 
-Mathlib defines `IsIntegrallyClosed` for a domain with respect to its fraction field. Factorial rings are integrally closed by `UniqueFactorizationMonoid.instIsIntegrallyClosed`. Localization preserves normality by `isIntegrallyClosed_of_isLocalization`, and the local criterion is `IsIntegrallyClosed.of_localization_maximal`. Going down is the class `Algebra.HasGoingDown`; Mathlib provides it for integral extensions of an integrally closed domain, and `Algebra.HasGoingDown.of_flat` for flat algebras. The handbook adds no `MinimalModel` node here.
+Mathlib defines `IsIntegrallyClosed` for a domain with respect to its fraction field. Factorial rings are integrally closed by `UniqueFactorizationMonoid.instIsIntegrallyClosed`. Localization preserves normality by `isIntegrallyClosed_of_isLocalization`, and the local criterion is `IsIntegrallyClosed.of_localization_maximal`. Going down is the class `Algebra.HasGoingDown`; Mathlib provides it for integral extensions of an integrally closed domain, and `Algebra.HasGoingDown.of_flat` for flat algebras. mmp-lean proves the normality of toric singularities of this kind. In `MinimalModel/ForMathlib/MonoidAlgebraNormal.lean`, `AddMonoidAlgebra.isIntegrallyClosed_of_eqLocus` says that the monoid algebra $k[N]$ is integrally closed when $N$ embeds in $\mathbb{N}^\sigma$ as the set of vectors $g$ with $\varphi(g) = \psi(g)$ for two additive maps $\varphi, \psi$. `MinimalModel.isIntegrallyClosed_conifoldRing` in `MinimalModel/Fidelity/Conifold.lean` applies it to the conifold $ab = cd$. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
