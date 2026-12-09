@@ -12,6 +12,24 @@ reviewed_by: []
 ---
 ## Intersection multiplicity and Bézout's theorem
 
+Two plane curves of degrees $d$ and $e$ meet in $de$ points, if we count the points at infinity and count each point with the right multiplicity. This section defines that multiplicity and proves the count, which is Bézout's theorem. It starts with a circle and a parabola, where the count can be done by hand.
+
+### A worked example
+
+Let $\operatorname{char} k \neq 2$, and take the parabola and the circle
+$$p = y - x^2, \qquad c = x^2 + y^2 - 2y.$$
+The circle has centre $(0, 1)$ and radius 1, so it touches the $x$-axis at the origin, and so does the parabola. Bézout's theorem predicts $2 \cdot 2 = 4$ intersection points.
+
+**The points.** On the parabola $x^2 = y$, so $c$ becomes $y + y^2 - 2y = y(y - 1)$. So the common points in $\mathbb{A}^2$ have $y = 0$ or $y = 1$: they are $(0, 0)$, $(1, 1)$ and $(-1, 1)$. At infinity, the forms $YZ - X^2$ and $X^2 + Y^2 - 2YZ$ with $Z = 0$ give $X^2 = 0$ and $X^2 + Y^2 = 0$, so $X = Y = 0$, which is not a point. So there are only three common points, and one of them must count twice.
+
+**The multiplicities, by the definition.** In $k[x, y]$ we have $c + p = y^2 - y = y(y - 1)$. So the ideal $(p, c)$ is $(y - x^2, \ y(y - 1))$. At the origin, $y - 1$ is a unit of $\mathcal{O}_P$, so
+$$\mathcal{O}_P / (p, c) = \mathcal{O}_P / (y - x^2, \ y) \cong k[x]_{(x)} / (x^2),$$
+with the basis $1, x$. So the multiplicity at the origin is 2. At $P = (1, 1)$, the element $y$ is a unit and $x + 1$ is a unit, so
+$$\mathcal{O}_P / (p, c) = \mathcal{O}_P / (y - x^2, \ y - 1) \cong k[x]_{(x - 1)} / (x^2 - 1) = k[x]_{(x - 1)} / (x - 1),$$
+which has dimension 1. The point $(-1, 1)$ is the same. The total is $2 + 1 + 1 = 4$, as Bézout's theorem says.
+
+**The multiplicities, by the rules.** Theorem P0.7.12 below gives the same numbers without a basis: $I(P, p \cap c) = I(P, p \cap (c + p)) = I(P, p \cap y) + I(P, p \cap (y - 1))$. At the origin the second term is 0 and the first is 2, because the line $y = 0$ is tangent to the parabola. The tangency is what makes the origin count twice. Proposition P0.7.13 says the same thing: both curves are smooth at the origin, with the common tangent line $y = 0$, so the multiplicity is larger than $1 \cdot 1$.
+
 ### Statement
 
 Let $\mathcal{O}_P$ be the local ring of $\mathbb{A}^2$ at a point $P$: the rational functions $a/b$ with $a, b \in k[x, y]$ and $b(P) \neq 0$.
@@ -50,7 +68,7 @@ Property (5) and a short computation show that the projective definition does no
 
 Lean: not in Lean.
 
-*Proof.* Fulton proves this in Ch. 3. The proof compares $\dim_k k[x, y]/(f, g, \mathfrak{m}^n)$ with $\dim_k k[x, y]/\mathfrak{m}^n$ for large $n$, where $\mathfrak{m} = (x, y)$. The handbook uses only the case where $g$ is a line, and the next proposition proves that case. $\square$
+*Proof.* Fulton proves this in Ch. 3. The proof compares $\dim_k k[x, y]/(f, g, \mathfrak{m}^n)$ with $\dim_k k[x, y]/\mathfrak{m}^n$ for large $n$, where $\mathfrak{m} = (x, y)$. The next proposition proves the case where $g$ is a line. The general case, which the worked example of Section 7.1 and some exercises use, is cited from Fulton. $\square$
 
 **Proposition P0.7.14 (a curve and a line).** Let $F$ be a projective curve of degree $d$ and let $L$ be a line that is not a component of $F$. Choose a parametrization $[s : t] \mapsto sA + tB$ of $L$, with $A, B \in k^3$ independent. Then $F(sA + tB)$ is a nonzero binary form of degree $d$, and for $P = s_0 A + t_0 B$ on $L$, $I(P, F \cap L)$ is the multiplicity of $[s_0 : t_0]$ as a root of this form. In particular $\sum_{P \in L} I(P, F \cap L) = d$, and $I(P, F \cap L) \ge m_P(F)$, with equality if and only if $L$ is not a tangent line of $F$ at $P$.
 
@@ -67,7 +85,7 @@ $$
 \sum_{P \in V(F) \cap V(G)} I(P, F \cap G) = de .
 $$
 
-Lean: not in Lean; Mathlib has `Polynomial.resultant`, the usual tool of an elimination proof.
+Lean: not in Lean in this form; Mathlib has `Polynomial.resultant`, the usual tool of an elimination proof. In characteristic 0, mmp-lean `MinimalModel.isIntersectionNumber_projectivePlane` gives the total $de$ for a divisor and a curve of $\mathbb{P}^2$, with local terms defined by places (see the Lean part below).
 
 *Proof.* The proof follows Fulton, Ch. 5. The set $V(F) \cap V(G)$ is finite by the Lemma in Section 7.1, applied in each chart. As $k$ is infinite, there is a line that misses this finite set; choose coordinates so that this line is $Z = 0$. Then every intersection point lies in the chart $Z \neq 0$, with affine polynomials $f = F(x, y, 1)$ and $g = G(x, y, 1)$.
 
@@ -115,14 +133,18 @@ A hypothesis that fails: affine space. The lines $y = 0$ and $y = 1$ do not meet
 
 1. (A) Let $g = y - h(x)$ with $h \in k[x]$, and let $P = (a, h(a))$. Show that $I(P, f \cap g)$ is the order of vanishing of $f(x, h(x))$ at $x = a$. Use this to compute $I(0, (y^2 - x^3) \cap (y - x^2))$.
 2. (A) Show that the line $y = 0$ meets $y = x^3$ only at the origin in $\mathbb{A}^2$, with multiplicity 3, and find the other intersection points in $\mathbb{P}^2$.
-3. (A) Find all intersection points and their multiplicities of the conics $x^2 + y^2 = 1$ and $(x - 1)^2 + y^2 = 1$ in $\mathbb{P}^2$, with $\operatorname{char} k \neq 2$. Check that they add up to 4.
+3. (A) Let $\operatorname{char} k \neq 2, 3$. Find all intersection points and their multiplicities of the conics $x^2 + y^2 = 1$ and $(x - 1)^2 + y^2 = 1$ in $\mathbb{P}^2$. Check that they add up to 4. Which points are at infinity?
 4. (B) Show that an irreducible plane curve of degree $d$ has at most $\frac{(d - 1)(d - 2)}{2}$ singular points for $d = 3$ and $d = 4$. For $d = 4$, use a conic through four singular points and one more point of the curve.
 5. (B) Let $F$ be a smooth curve of degree $d \ge 2$ and $P \in V(F)$. Show that the tangent line $T_P$ satisfies $I(P, F \cap T_P) \ge 2$. A point with $I(P, F \cap T_P) \ge 3$ is a *flex*. Show that $[X : Y : Z]$ is a flex of $F$ if and only if $F$ and the Hessian $\det(\partial^2 F / \partial X_i \partial X_j)$ both vanish there, for $\operatorname{char} k = 0$.
 6. (B) Use Bézout's theorem to show that five points of $\mathbb{P}^2$, no three on a line, lie on exactly one conic, and that this conic is irreducible.
+7. (A) Show that $I(0, (y^2 - x^3) \cap (y^2 - x^5)) = 6$. Compare with the bound $m_0(f)\, m_0(g) = 4$ of Proposition P0.7.13, and explain why the bound is not an equality.
+8. (C) Let $F$ be an irreducible plane curve of degree $d \ge 3$. Show that $F$ has at most $\frac{(d - 1)(d - 2)}{2}$ singular points. (Hint: if there are more, choose $\frac{(d - 1)(d - 2)}{2} + 1$ singular points and $d - 3$ more points of $F$. Show that a curve $G$ of degree $d - 2$ passes through all of them, because the forms of degree $d - 2$ have dimension $\frac{d(d - 1)}{2}$. Then add up the intersection multiplicities of $F$ and $G$ and compare with $d(d - 2)$.)
 
 ### Lean
 
-Not in Lean. Mathlib has `Polynomial.resultant`, which gives an elimination proof of Bézout's theorem, but it has no intersection multiplicity of plane curves. A formal version would define the multiplicity as the `Module.length` of a quotient of a local ring.
+Mathlib has `Polynomial.resultant`, which gives an elimination proof of Bézout's theorem, but it has no intersection multiplicity of plane curves. A formal version would define the multiplicity as the `Module.length` of a quotient of a local ring.
+
+mmp-lean proves a global form of Bézout's theorem with a different definition. Let $\operatorname{char} k = 0$. For a curve $C$ of $\mathbb{P}^2$, `MinimalModel.planeCurveDegree` is the sum over the places of $C$ of the order of a coordinate function; this is the intersection number of $C$ with a line, as in Proposition P0.7.14. The theorem `MinimalModel.planeCurveDegree_eq_primeDegree` says that this number is the degree of the equation of $C$. The theorem `MinimalModel.isIntersectionNumber_projectivePlane` says that a divisor $D$ of degree $n$ has the intersection number $D \cdot C = n \deg C$, and `MinimalModel.planeIntersectionData` packs this as the intersection data of $\mathbb{P}^2$. With $D$ a curve of degree $d$ and $C$ a curve of degree $e$, this is the count $de$ of Theorem P0.7.15. The local multiplicity $I(P, f \cap g)$ of this section is not in mmp-lean. There the local terms are orders at the places of $C$, not lengths of quotients of $\mathcal{O}_P$. That the two local terms agree at each point is a classical theorem (Fulton, Ch. 7), and mmp-lean does not state it. So the Lean statement gives the total $de$ of Theorem P0.7.15, and it does not give the multiplicities at the points.
 
 ### Notes and history
 

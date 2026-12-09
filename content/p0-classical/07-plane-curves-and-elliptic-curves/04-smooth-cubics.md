@@ -12,6 +12,29 @@ reviewed_by: []
 ---
 ## Smooth cubics, the group law and the j-invariant
 
+A smooth plane cubic with a marked flex is an abelian group, and one number, the $j$-invariant, tells two such cubics apart. This section first works through one cubic by hand: it brings the equation to a short form, computes $\Delta$ and $j$, and finds a point of order 5 with lines alone. Then it proves the normal form, the group law and the classification by $j$.
+
+### A worked example
+
+Let $\operatorname{char} k = 0$, and let $E$ be the cubic
+$$y^2 + y = x^3 - x^2,$$
+with the point $O = [0 : 1 : 0]$ at infinity. In the chart $Y = 1$ the curve is $z + z^2 = x^3 - x^2 z$. The linear part is $z$, so $O$ is a smooth point with tangent line $z = 0$, and on $z = 0$ the equation is $x^3 = 0$. So $O$ is a flex.
+
+**The short form.** Complete the square: with $y = Y - \frac12$ the equation becomes $Y^2 = x^3 - x^2 + \frac14$. Complete the cube: with $x = X + \frac13$,
+$$x^3 - x^2 = X^3 - \tfrac13 X - \tfrac{2}{27}, \qquad\text{so}\qquad Y^2 = X^3 - \tfrac13 X + \tfrac{19}{108}.$$
+So $a = -\frac13$ and $b = \frac{19}{108}$. Then $4a^3 = -\frac{4}{27} = -\frac{64}{432}$ and $27 b^2 = \frac{361}{432}$, so $4a^3 + 27b^2 = \frac{297}{432} = \frac{11}{16}$. Hence
+$$\Delta = -16 \cdot \tfrac{11}{16} = -11, \qquad j = 1728 \cdot \frac{-4/27}{11/16} = -\frac{4096}{11}.$$
+As $\Delta \neq 0$, the curve is smooth. The scaling $(X, Y) \mapsto (36 X, 216 Y)$ of Proposition P0.7.31, with $u = \frac16$, clears the denominators: $6^4 a = -432$ and $6^6 b = 8208$, so $E$ is also $y^2 = x^3 - 432x + 8208$.
+
+**A point of order 5.** The group law of Definition P0.7.29 uses only lines, so we can compute it on the first equation. The four points $(0, 0)$, $(1, 0)$, $(0, -1)$ and $(1, -1)$ lie on $E$. A vertical line $x = c$ passes through $O$ and meets $E$ where $y^2 + y = c^3 - c^2$. The two roots add up to $-1$, so $O * (x, y) = (x, -1 - y)$. This point is $-(x, y)$, because $(x, y) + O * (x, y) = O * O = O$. Let $P = (0, 0)$.
+
+1. The tangent at $P$: implicit differentiation gives $(2y + 1) y' = 3x^2 - 2x$, so $y' = 0$ at $P$ and the tangent line is $y = 0$. On it $x^3 - x^2 = x^2 (x - 1) = 0$, so $P * P = (1, 0)$ and $2P = O * (1, 0) = (1, -1)$.
+2. The line through $P$ and $2P$ is $y = -x$. On it $x^2 - x = x^3 - x^2$, that is $x (x - 1)^2 = 0$. So the third point is $(1, -1)$ again, because the line is tangent there. Hence $3P = O * (1, -1) = (1, 0)$.
+3. The line through $P$ and $3P$ is $y = 0$, which meets $E$ twice at $P$. So $P * 3P = P$ and $4P = O * P = (0, -1)$.
+4. The line through $P$ and $4P$ is $x = 0$, which passes through $O$. So $P * 4P = O$ and $5P = O * O = O$.
+
+So $P$ has order 5, and $O, P, 2P, 3P, 4P$ are the five points that we found. Note that $4P = -P$, as it must be.
+
 ### Statement
 
 In this section $\operatorname{char} k \neq 2, 3$. A *flex* of a plane curve $F$ is a smooth point $P$ with $I(P, F \cap T_P) \ge 3$, where $T_P$ is the tangent line at $P$.
@@ -101,16 +124,20 @@ A hypothesis that fails: the cusp. Let $C : y^2 = x^3$, with $a = b = 0$, so $\D
 ### Exercises
 
 1. (A) Show that the points of order 2 on a smooth $E_{a, b}$ are the three points $(e_i, 0)$ with $p(e_i) = 0$. Find them for $y^2 = x^3 - x$.
-2. (A) On $y^2 = x^3 - 2$ over $\mathbb{Q}$, compute $2P$ for $P = (3, 5)$.
+2. (A) On $y^2 = x^3 - 2$ over $\mathbb{Q}$, compute $2P$ for $P = (3, 5)$. Compute $\Delta$ and $j$ of this curve.
 3. (A) Show that $(x, y) \mapsto (-x, iy)$ with $i^2 = -1$ is an automorphism of $y^2 = x^3 - x$ that fixes $O$, and find an automorphism of order 3 of $y^2 = x^3 + 1$.
 4. (B) Show that a point $P \neq O$ of $E$ is a flex if and only if $3P = O$. Show that the line through two flexes of $E$ meets $E$ in a third flex.
 5. (B) Show that for every $j_0 \in k$ there is a smooth Weierstrass cubic with $j = j_0$. Treat $j_0 = 0$, $j_0 = 1728$ and the other values separately.
 6. (B) Let $N$ be the nodal cubic $y^2 = x^2(x + 1)$ with the parametrization $t \mapsto (t^2 - 1, t(t^2 - 1))$ of Section 7.3. Put $s = \frac{t - 1}{t + 1}$. Show that three smooth points are collinear if and only if $s_1 s_2 s_3 = 1$, and deduce that the smooth locus of $N$ is the multiplicative group $(k^*, \cdot)$.
+7. (B) Let $E_{a, b}$ be smooth. Show that a point $P = (x, y) \neq O$ has $3P = O$ if and only if $3x^4 + 6ax^2 + 12bx - a^2 = 0$. (Hint: $3P = O$ means that $x(2P) = x(P)$.) Find the eight points of order 3 of $y^2 = x^3 + 1$, and compare with the first example of the Examples part, where $2P = (0, 1)$ has order 3.
+8. (C) Let $\lambda \in k \setminus \{0, 1\}$ and let $E_\lambda$ be the Legendre cubic $y^2 = x(x - 1)(x - \lambda)$. Show that $E_\lambda$ is smooth and that
+$$j(E_\lambda) = 256 \, \frac{(\lambda^2 - \lambda + 1)^3}{\lambda^2 (\lambda - 1)^2}.$$
+Show that $\lambda$, $1 - \lambda$, $\frac{1}{\lambda}$, $\frac{1}{1 - \lambda}$, $\frac{\lambda}{\lambda - 1}$ and $\frac{\lambda - 1}{\lambda}$ give the same $j$, and that every value of $j$ comes from some $\lambda$. (Hint: put $x = X + \frac{1 + \lambda}{3}$ to remove the $x^2$ term and get a short form.)
 
 ### Lean
 
-Mathlib has `WeierstrassCurve`, the condition `WeierstrassCurve.IsElliptic`, the invariant `WeierstrassCurve.j`, and the group `WeierstrassCurve.Affine.Point` with its `AddCommGroup` instance. The points are the smooth points, so the instance also covers the groups $\mathbb{G}_a$ and $\mathbb{G}_m$ of the singular cubics. Mathlib works with the equation and does not prove that every smooth plane cubic has a Weierstrass form.
+Mathlib has `WeierstrassCurve`, the condition `WeierstrassCurve.IsElliptic`, the invariant `WeierstrassCurve.j`, and the group `WeierstrassCurve.Affine.Point` with its `AddCommGroup` instance. The points are the smooth points, so the instance also covers the groups $\mathbb{G}_a$ and $\mathbb{G}_m$ of the singular cubics. Mathlib works with the equation and does not prove that every smooth plane cubic has a Weierstrass form. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
-The chord and tangent construction goes back to Newton and to Fermat's work on rational points; Poincaré described the group structure on rational points in 1901. Weierstrass found the normal form in his work on elliptic functions, where a smooth cubic over $\mathbb{C}$ is the torus $\mathbb{C}/\Lambda$. Silverman (Ch. III) is the standard reference for the group law and the $j$-invariant, and the literature state is "theorem". The genus formula $\frac{(d - 1)(d - 2)}{2}$ for a smooth plane curve of degree $d$ is in P5; it gives genus 1 for a smooth cubic.
+The chord and tangent construction goes back to Newton and to Fermat's work on rational points; Poincaré described the group structure on rational points in 1901. Weierstrass found the normal form in his work on elliptic functions, where a smooth cubic over $\mathbb{C}$ is the torus $\mathbb{C}/\Lambda$. Silverman (Ch. III) is the standard reference for the group law and the $j$-invariant, and the literature state is "theorem". The curve of the worked example has the smallest conductor, 11, of an elliptic curve over $\mathbb{Q}$. Its group of rational points is exactly the group of order 5 that we found, by a theorem that this volume does not prove. The genus formula $\frac{(d - 1)(d - 2)}{2}$ for a smooth plane curve of degree $d$ is in P5; it gives genus 1 for a smooth cubic.
