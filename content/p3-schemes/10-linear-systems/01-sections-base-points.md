@@ -12,6 +12,25 @@ reviewed_by: []
 ---
 ## Global sections and base points
 
+Where do all the sections of a line bundle vanish at once, and how do the divisors of the sections fit together? This section defines linear systems, their base loci and fixed parts, and shows that the divisors of a linear system form a projective space. The worked example finds the base points of the conics through two points of the plane.
+
+### A worked example
+
+Let $k$ be a field and $X = \mathbb{P}^2_k$ with coordinates $x, y, z$, and let $p = [1 : 0 : 0]$ and $q = [0 : 1 : 0]$. A form of degree $2$ is $F = a x^2 + b y^2 + c z^2 + d xy + e xz + f yz$. On $D_+(x)$ the section $F$ has the local function $F / x^2$, whose value at $p$ is $a$, and on $D_+(y)$ the local function $F / y^2$ has the value $b$ at $q$. So the conics through $p$ and $q$ form the linear system
+$$
+V = \{ F : F(p) = F(q) = 0 \} = \langle xy, xz, yz, z^2 \rangle \subseteq \Gamma(X, \mathcal{O}(2)) ,
+$$
+of dimension $4$ inside the space of all conics, of dimension $6$ (Example P3.10.4 below).
+
+*The base locus.* By part 1 of Proposition P3.10.2 below, a point is a base point if and only if the four basis elements vanish there. If $z^2$ vanishes then $z = 0$, and then $xy = 0$ gives $x = 0$ or $y = 0$. So $\operatorname{Bs}(V) = \{p, q\}$. Part 3 of the same proposition gives this at once: the products of $x, z$ with $y, z$ are $xy, xz, zy, z^2$, so $V = \langle x, z \rangle \cdot \langle y, z \rangle$, and
+$$
+\operatorname{Bs}(V) = \operatorname{Bs} \langle x, z \rangle \cup \operatorname{Bs} \langle y, z \rangle = V_+(x, z) \cup V_+(y, z) = \{q\} \cup \{p\} .
+$$
+
+*The members.* By Theorem P3.10.3, $|V|$ is a projective space of dimension $3$. It contains the pair of lines $Z(xy) = V_+(x) + V_+(y)$, where $V_+(x)$ passes through $q$ and $V_+(y)$ through $p$, the double line $Z(z^2) = 2 \ell$ on the line $\ell = V_+(z)$ through $p$ and $q$, and the irreducible conic $Z(xy - z^2)$. The members $Z(xy)$ and $Z(z^2)$ have no common component, so by part 3 of Theorem P3.10.3 the fixed part of $V$ is $0$: the base locus of $V$ consists of two isolated points.
+
+*A system with a fixed component.* The subsystem $W = \langle xz, yz, z^2 \rangle = z \cdot \langle x, y, z \rangle$ of the conics that contain $\ell$ behaves differently. Every member is $\ell + V_+(\alpha x + \beta y + \gamma z)$, the fixed part is $\ell$, and $\operatorname{Bs}(W) = \ell$ is a whole line. After the fixed part is removed, what remains is the complete system $|\mathcal{O}(1)|$ of lines, which is base point free.
+
 ### Statement
 
 Throughout this chapter $k$ is a field and $X$ is a scheme over $k$. For an invertible sheaf $\mathcal{L}$ on $X$, a point $x \in X$ and $s \in \Gamma(X, \mathcal{L})$, write $s(x)$ for the image of $s$ in the fibre $\mathcal{L}(x) = \mathcal{L}_x \otimes \kappa(x)$, a vector space of dimension $1$ over $\kappa(x)$. So $s(x) = 0$ means $s_x \in \mathfrak{m}_x \mathcal{L}_x$. If $X$ is projective over $k$, then $\Gamma(X, \mathcal{L})$ has finite dimension over $k$ (Hartshorne, Theorem II.5.19). If $X$ is integral, every nonzero $s \in \Gamma(X, \mathcal{L})$ has a divisor of zeros $Z(s)$, the effective Cartier divisor with local equations $s / e_i$ for local generators $e_i$ of $\mathcal{L}$ (Exercise 7 of Section 9.1).
@@ -25,7 +44,7 @@ For $\mathcal{L} = \mathcal{O}_X(D)$ with $D$ a Cartier divisor on an integral $
 3. Let $X$ be normal, integral and Noetherian, and $D$ a Weil divisor. For a finite dimensional subspace $V \subseteq \Gamma(X, \mathcal{O}_X(D))$ put $|V| = \{ \operatorname{div}(g) + D : g \in V \setminus 0 \}$ and $\operatorname{Bs}(V) = \bigcap_{E \in |V|} \operatorname{Supp} E$. The *fixed part* of $V \neq 0$ is the Weil divisor $F$ whose coefficient at each prime divisor $P$ is $\min_{E \in |V|} \operatorname{mult}_P E$, and $|V|$ has *no fixed component* if $F = 0$.
 4. For $\mathcal{L}$ invertible with $\Gamma(X, \mathcal{L}^m)$ finite dimensional for all $m \geq 1$, the *stable base locus* is $\mathbf{B}(\mathcal{L}) = \bigcap_{m \geq 1} \operatorname{Bs}(\Gamma(X, \mathcal{L}^m))$. The same definition applies to a Cartier divisor $D$, using $|mD|$.
 
-Lean: not in Lean as stated.
+Lean: not in Lean as stated. For a Weil divisor on a normal variety, mmp-lean has the complete system of part 3, `MinimalModel.RRSpace` with its members `MinimalModel.IsLinSysMember`, and the base point free Cartier divisors, `MinimalModel.IsFree`. Base loci and fixed parts are not in Lean.
 
 **Proposition P3.10.2 (first properties of base loci).** Let $\mathcal{L}$ and $\mathcal{M}$ be invertible on $X$ and $V \subseteq \Gamma(X, \mathcal{L})$, $W \subseteq \Gamma(X, \mathcal{M})$ linear systems.
 
@@ -43,7 +62,7 @@ Lean: not in Lean as stated.
 2. The complete linear system $|D|$ is the set of effective Cartier divisors linearly equivalent to $D$.
 3. If $X$ is normal and Noetherian, $V \neq 0$ has fixed part $F$, and $g_0, \dots, g_n$ is a basis, then $\operatorname{mult}_P F = \min_i \operatorname{mult}_P Z(g_i)$ for every prime divisor $P$, $F$ is effective, $V \subseteq \Gamma(X, \mathcal{O}_X([D] - F))$, and $V$ has no fixed component as a linear system of $[D] - F$.
 
-Lean: not in Lean as stated.
+Lean: not in Lean as stated. mmp-lean `MinimalModel.exists_isLinSysMember` and `MinimalModel.IsLinSysMember.nonneg` give the effective divisor $Z(g)$ of a nonzero section $g$.
 
 ### Proof in words
 
@@ -86,10 +105,13 @@ A section of a line bundle vanishes at a point if its value in the fibre is zero
 5. (B) Let $X$ be integral with $\Gamma(X, \mathcal{O}_X) = k$, $D$ a Cartier divisor and $E \in |D|$. Show that $\operatorname{Bs}|D| \subseteq \operatorname{Supp} E$, and that $\operatorname{Bs}|D| = \emptyset$ if and only if for every $x \in X$ there is $E \in |D|$ with $x \notin \operatorname{Supp} E$.
 6. (B) On the cone $X_n = V(xy - z^n) \subseteq \mathbb{A}^3_k$ of Example P3.9.21 with $k$ perfect, show that the vertex is a base point of the linear system $\langle 1, y/z \rangle \subseteq \Gamma(\mathcal{O}_{X_n}(L))$, and that $\Gamma(\mathcal{O}_{X_n}(nL))$ is base point free.
 7. (C) Let $X$ be a projective scheme over $k$ and $\mathcal{L}$ invertible. Show that $\mathbf{B}(\mathcal{L}) = \mathbf{B}(\mathcal{L}^m)$ for every $m \geq 1$. Deduce that the stable base locus of a $\mathbb{Q}$-Cartier divisor is well defined.
+8. (A) On $\mathbb{P}^2_k$ let $V \subseteq \Gamma(\mathcal{O}(2))$ be the conics through the three points $[1 : 0 : 0]$, $[0 : 1 : 0]$ and $[0 : 0 : 1]$. Show that $V = \langle yz, xz, xy \rangle$, that $\operatorname{Bs}(V)$ is the set of the three points, and that $V$ has no fixed component. Hint: the value of $F$ at a coordinate point is the coefficient of the corresponding square.
 
 ### Lean
 
-Mathlib has global sections of sheaves of modules on a scheme and the open sets $X_s$ for sections of the structure sheaf, `AlgebraicGeometry.Scheme.basicOpen`, but no linear systems or base loci. The statements of this section are not in Lean as stated. The handbook adds no `MinimalModel` node here.
+Mathlib has global sections of sheaves of modules on a scheme and the open sets $X_s$ for sections of the structure sheaf, `AlgebraicGeometry.Scheme.basicOpen`, but no linear systems or base loci.
+
+mmp-lean works with Weil divisors on a normal variety over $k$, as in part 3 of Definition P3.10.1. In `MinimalModel/Statements/LinearSystems.lean`, `MinimalModel.RRSpace D` is the space of $g \in K$ with $g = 0$ or $\operatorname{div}(g) + D \geq 0$, which `MinimalModel.mem_RRSpace_iff` unfolds, and `MinimalModel.IsLinSysMember D g E` says that $E = D + \operatorname{div}(g)$ is the member of $|D|$ given by $g$. In `MinimalModel/Statements/Basic.lean`, `MinimalModel.sections D` is the span of the same functions and `MinimalModel.h0 D` is its dimension. `MinimalModel.sections_eq_RRSpace` (`MinimalModel/Surface/Sections.lean`) identifies the two spaces, `MinimalModel.exists_isLinSysMember` (`MinimalModel/Surface/PrincipalDivisor.lean`) gives the member of a nonzero section, and `MinimalModel.IsLinSysMember.nonneg` (`MinimalModel/Fidelity/LinearSystems.lean`) proves that it is effective. A Cartier divisor whose complete system has no base point is `MinimalModel.IsFree` in `MinimalModel/Statements/Basic.lean`: every point lies outside some member, as in Exercise 5. For Example P3.10.4 with $n = 2$, `MinimalModel.sections_planeLine_eq_map`, `MinimalModel.h0_planeLine` and `MinimalModel.sections_planeLine_eq_bot` (`MinimalModel/Fidelity/ProjectivePlaneSections.lean`) compute the sections of $dL$ for a line $L \subseteq \mathbb{P}^2$ as the polynomials of degree at most $d$ in two affine coordinates, of dimension $\binom{d + 2}{2}$, and find none for $d < 0$, and `MinimalModel.isFree_smul_planeLine` (`MinimalModel/Fidelity/BasepointLowDim.lean`) proves that $dL$ is free for $d \geq 0$. Base loci, fixed parts and the stable base locus are not in Lean as stated.
 
 ### Notes and history
 
