@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Natural transformations, equivalences and the Yoneda lemma
 
+This section answers two questions: when are two functors the same, and how much does an object know about the maps into it or out of it? The answer to the second is the Yoneda lemma. The worked example uses the lemma to find every natural map from the units of a ring to themselves.
+
+### A worked example
+
+For a commutative ring $R$ let $\mathbb{G}_m(R) = R^\times$, the set of units. A ring map $R \to S$ sends units to units, so $\mathbb{G}_m$ is a functor $\mathsf{Ring} \to \mathsf{Set}$. Which families of maps $\eta_R: R^\times \to R^\times$, one for each ring, commute with every ring map? Two kinds are clear: $r \mapsto r^n$ and $r \mapsto -r^n$ for $n \in \mathbb{Z}$. The Yoneda lemma shows that there are no others.
+
+*Step 1: the functor is representable.* Let $L = \mathbb{Z}[x, x^{-1}]$. A ring map $L \to R$ is determined by the image $r$ of $x$, and $r$ can be any unit of $R$. So $\operatorname{Hom}(L, R) \cong R^\times$, naturally in $R$, and $\mathbb{G}_m$ is represented by $L$ with the universal element $x \in L^\times$ (Definition P2.1.22 below, in its covariant form).
+
+*Step 2: the Yoneda lemma.* In its covariant form (Theorem P2.1.23 below, applied in $\mathsf{Ring}^{\mathrm{op}}$) it gives a bijection
+$$\operatorname{Nat}(\mathbb{G}_m, \mathbb{G}_m) \cong \mathbb{G}_m(L) = L^\times, \qquad \eta \mapsto \eta_L(x).$$
+The inverse sends a unit $\xi$ of $L$ to the transformation $\eta_R(r) = f_r(\xi)$, where $f_r: L \to R$ is the ring map with $f_r(x) = r$.
+
+*Step 3: the units of $L$.* Let $f g = 1$ in $L$. Write $f = x^a f_0$ and $g = x^b g_0$ with $a, b \in \mathbb{Z}$ and $f_0, g_0 \in \mathbb{Z}[x]$ not divisible by $x$. Then $f_0 g_0 = x^{-a-b}$, so $-a - b \geq 0$, and since $x$ is a prime of $\mathbb{Z}[x]$ that divides neither $f_0$ nor $g_0$, we get $-a - b = 0$ and $f_0 g_0 = 1$ in $\mathbb{Z}[x]$. Comparing degrees, $f_0$ and $g_0$ are constants, so $f_0 = \pm 1$. The units of $L$ are the elements $\pm x^n$ with $n \in \mathbb{Z}$.
+
+For $\xi = \pm x^n$ the transformation is $\eta_R(r) = f_r(\pm x^n) = \pm r^n$. So the natural maps $\mathbb{G}_m \to \mathbb{G}_m$ are exactly $r \mapsto r^n$ and $r \mapsto -r^n$. Which of them are group homomorphisms for every $R$? A homomorphism sends $1$ to $1$, and $r \mapsto -r^n$ sends $1 \in \mathbb{Z}$ to $-1 \neq 1$. So the natural homomorphisms $\mathbb{G}_m \to \mathbb{G}_m$ are the maps $r \mapsto r^n$, and they form the group $\mathbb{Z}$. Exercise 8 does the same for $\mathbb{G}_m \times \mathbb{G}_m$ and finds $\mathbb{Z}^2$. This is the reason the characters of a torus form a lattice, the lattice $M$ of the toric geometry of Volume 3.
+
 ### Statement
 
 **Definition P2.1.17 (natural transformation).** Let $F, G: \mathcal{C} \to \mathcal{D}$ be functors. A *natural transformation* $\eta: F \Rightarrow G$ is a family of morphisms $\eta_A: F(A) \to G(A)$, one for each object $A$ of $\mathcal{C}$, such that for every $f: A \to B$ the square commutes: $G(f) \circ \eta_A = \eta_B \circ F(f)$. It is a *natural isomorphism* if every $\eta_A$ is an isomorphism. Then the inverses $\eta_A^{-1}$ form a natural transformation $G \Rightarrow F$.
@@ -87,10 +103,11 @@ Conversely, let $F$ be fully faithful and essentially surjective. For each $B$ c
 5. (B) Let $A$ be a ring and $\mathcal{C}$ the full subcategory of $\mathsf{Mod}_A$ of the modules $A^n$, $n \geq 0$. Show that $\mathcal{C}$ is equivalent to the category of finitely generated free $A$-modules. For $A$ local, show that it is equivalent to the category of finitely generated projective modules (use P1 Ch. 1).
 6. (B) Let $k$ be a field. Show that $V \mapsto V^*$ is an equivalence $(\mathsf{Vect}_k^{\mathrm{fd}})^{\mathrm{op}} \to \mathsf{Vect}_k^{\mathrm{fd}}$. Is it an equivalence on all vector spaces?
 7. (B) Show that the functor $R \mapsto \{(a, b) \in R^2 : ab = 0\}$ on $\mathsf{Ring}$ is represented by $\mathbb{Z}[x, y]/(xy)$. Show that the rule that sends $R$ to its set of zero divisors is not a functor on $\mathsf{Ring}$, so the question of its representability does not arise.
+8. (B) Show that $R \mapsto R^\times \times R^\times$ is represented by $\mathbb{Z}[x, x^{-1}, y, y^{-1}]$, that the units of this ring are the elements $\pm x^a y^b$ with $a, b \in \mathbb{Z}$, and deduce that the natural group homomorphisms $R^\times \times R^\times \to R^\times$ are the maps $(r, s) \mapsto r^a s^b$. (Hint: the ring is $L[y, y^{-1}]$ with $L = \mathbb{Z}[x, x^{-1}]$ a domain, and the argument of Step 3 works over any domain.)
 
 ### Lean
 
-The Yoneda lemma is `CategoryTheory.yonedaEquiv`, an equivalence of types between the natural transformations `yoneda.obj X ⟶ F` and `F.obj (op X)`. The full faithfulness of the Yoneda embedding is `CategoryTheory.Yoneda.fullyFaithful`, and the covariant form is `CategoryTheory.Coyoneda.fullyFaithful`. Mathlib defines an equivalence of categories as a structure `CategoryTheory.Equivalence` with a unit and a counit that satisfy a triangle identity, and it defines `Functor.IsEquivalence` by the criterion of this section, so the theorem is the construction `Functor.asEquivalence`. Representable functors are `Functor.IsRepresentable`. The handbook adds no `MinimalModel` node here.
+The Yoneda lemma is `CategoryTheory.yonedaEquiv`, an equivalence of types between the natural transformations `yoneda.obj X ⟶ F` and `F.obj (op X)`. The full faithfulness of the Yoneda embedding is `CategoryTheory.Yoneda.fullyFaithful`, and the covariant form is `CategoryTheory.Coyoneda.fullyFaithful`. The covariant form of the lemma itself, which the worked example uses, is `CategoryTheory.coyonedaEquiv`. Mathlib defines an equivalence of categories as a structure `CategoryTheory.Equivalence` with a unit and a counit that satisfy a triangle identity, and it defines `Functor.IsEquivalence` by the criterion of this section, so the theorem is the construction `Functor.asEquivalence`. Representable functors are `Functor.IsRepresentable`. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
