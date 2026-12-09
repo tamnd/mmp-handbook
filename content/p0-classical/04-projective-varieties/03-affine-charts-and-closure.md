@@ -12,6 +12,22 @@ reviewed_by: []
 ---
 ## Affine charts and projective closure
 
+How does a projective variety look in the affine charts, and how does one find the equations of the projective closure of an affine variety? This section first looks at one conic in the three standard charts, where it is a parabola twice and a hyperbola once. Then it defines homogenization and computes the closure in general.
+
+### A worked example
+
+Let $C = V(x_0 x_2 - x_1^2) \subset \mathbb{P}^2$, and look at it in the three charts $U_i = \{x_i \neq 0\}$ of Proposition P0.4.7. In each chart, divide the equation by $x_i^2$ and write it in the affine coordinates of the chart.
+
+- In $U_0$, with $x = x_1/x_0$ and $y = x_2/x_0$, the equation is $y - x^2 = 0$: a parabola.
+- In $U_2$, with $u = x_0/x_2$ and $v = x_1/x_2$, it is $u - v^2 = 0$: again a parabola.
+- In $U_1$, with $a = x_0/x_1$ and $b = x_2/x_1$, it is $ab - 1 = 0$: a hyperbola.
+
+The charts are glued by the changes of coordinates. On $U_0 \cap U_1$, where $x \neq 0$, the coordinates of the chart $U_1$ are $a = x_0/x_1 = 1/x$ and $b = x_2/x_1 = y/x$. A point $(x, x^2)$ of the parabola with $x \neq 0$ goes to $(1/x, x)$, and indeed $ab = 1$.
+
+Each chart misses the points of $C$ on one line. The parabola in $U_0$ misses the points with $x_0 = 0$. Then $x_1^2 = 0$, so it misses only $[0 : 0 : 1]$, which is the origin $u = v = 0$ of the chart $U_2$. The hyperbola in $U_1$ misses the points with $x_1 = 0$. Then $x_0 x_2 = 0$, so it misses $[1 : 0 : 0]$ and $[0 : 0 : 1]$, the origins of the charts $U_0$ and $U_2$. This is the computation of Section 2 seen in the charts: the line $x_0 = 0$ is tangent to $C$, and the line $x_1 = 0$ meets $C$ in two points. So one projective conic gives a parabola or a hyperbola, depending on the line that is removed. The circle is a third view of the same conic: Section 4 shows that every nondegenerate conic is a projective transformation away from $C$.
+
+Read backwards, this is the projective closure. The parabola $y = x^2$ in $\mathbb{A}^2$ has the closure $C$, and the hyperbola $ab = 1$ in the chart $U_1$, homogenized with $x_1$ in the role of $x_0$, gives the same equation $x_0 x_2 - x_1^2 = 0$. Theorem P0.4.27 below gives the equations of the closure in general.
+
 ### Statement
 
 This section works with the chart $U_0 = \{x_0 \neq 0\}$ and the bijection $\varphi_0 \colon U_0 \to \mathbb{A}^n$, $[a_0 : \dots : a_n] \mapsto (a_1/a_0, \dots, a_n/a_0)$ of Section 1. The other charts $U_i$ are the same up to a change of the names of the coordinates.
@@ -81,10 +97,13 @@ They lie in $I(X)^h$, since they are the homogenizations of $y - x^2$, $z - xy$ 
 3. (A) Show that a principal ideal $(f)$ satisfies $(f)^h = (f^h)$, so the projective closure of the hypersurface $V(f)$ is $V(f^h)$.
 4. (B) Show that $wz - xy \notin (wy - x^2, w^2 z - x^3)$, and find the irreducible components of $V(wy - x^2, w^2 z - x^3) \subset \mathbb{P}^3$.
 5. (B) Let $Z \subseteq \mathbb{P}^n$ be a projective variety not contained in $V(x_0)$. Show that $Z \cap U_0$ is an affine variety whose projective closure is $Z$. Deduce a bijection between affine varieties in $\mathbb{A}^n$ and projective varieties in $\mathbb{P}^n$ not contained in $V(x_0)$.
+6. (A) Let $a, b \in k$ and $E = V(y^2 - x^3 - ax - b) \subset \mathbb{A}^2$. Show that $\overline{E}$ has the single point at infinity $[0 : 0 : 1]$. In the chart $U_2$, with $u = x_0/x_2$ and $v = x_1/x_2$, show that this point is the origin and that $\overline{E}$ has the equation $u = v^3 + a u^2 v + b u^3$ there.
+7. (B) Let $X \subseteq \mathbb{A}^n$ be an algebraic set. Show that the affine cone $C(\overline{X}) \subseteq \mathbb{A}^{n+1}$ is the Zariski closure of the set $\{(\lambda, \lambda a) : \lambda \in k^\times, \ a \in X\}$, and that its intersection with the hyperplane $x_0 = 1$ is a copy of $X$.
+8. (C) Let $X \subseteq \mathbb{A}^n$ be an algebraic set with no points at infinity, that is, $\overline{X} \cap V(x_0) = \emptyset$. Show that $X$ is finite. (Hint: by Exercise 2 the components of highest degree of the elements of $I(X)$ have no common zero in $\mathbb{P}^{n-1}$. By Theorem P0.4.18 the ideal that they generate contains all monomials of some degree $D$. Deduce that each monomial of degree $D$ is equal in $k[X]$ to a polynomial of smaller degree, so that $k[X]$ has finite dimension over $k$.)
 
 ### Lean
 
-Mathlib has homogeneous components of multivariate polynomials (`MvPolynomial.homogeneousComponent`) but no projective closure of affine varieties. The chart statement is the scheme fact that `AlgebraicGeometry.Proj` is covered by the affine opens $D_+(x_i) \cong \operatorname{Spec}$ of the degree zero part of the localization. The handbook uses these Mathlib names and adds no `MinimalModel` node here.
+Mathlib has homogeneous components of multivariate polynomials (`MvPolynomial.homogeneousComponent`) but no projective closure of affine varieties. The chart statement is the scheme fact that `AlgebraicGeometry.Proj` is covered by the affine opens $D_+(x_i) \cong \operatorname{Spec}$ of the degree zero part of the localization: the open immersions are `AlgebraicGeometry.Proj.awayι`, and the cover is `AlgebraicGeometry.Proj.affineOpenCover`. mmp-lean computes these charts for $\mathbb{P}^n$ in `MinimalModel/ForMathlib/HomogeneousLocalizationFin.lean`. The map `MvPolynomial.ProjSpace.dehomogenize` $i$ puts $X_i = 1$, which is $F \mapsto F_*$ of Definition P0.4.20 for the chart $U_i$, and `MvPolynomial.ProjSpace.awayEquiv` identifies the ring of the chart $D_+(X_i)$ with the polynomial ring in the $n$ ratios $X_j / X_i$. The fact behind rule 2, that a homogeneous polynomial that becomes $0$ when $X_i = 1$ is $0$, is `MvPolynomial.IsHomogeneous.eq_zero_of_aeval_update_one` in `MinimalModel/ForMathlib/MvPolynomialDehomogenize.lean`. On the scheme `MinimalModel.projectiveSpace`, `MinimalModel.opensRange_spaceChart` says that the chart $i$ has image the open set $X_i \neq 0$, as in Proposition P0.4.23. The handbook adds no `MinimalModel` node here.
 
 ### Notes and history
 
