@@ -12,6 +12,31 @@ reviewed_by: []
 ---
 ## Negativity and the termination of toric flips
 
+This section answers one question: why can a sequence of toric flips not go on forever? The answer is that a flip raises the support function of the divisor, so the program can never come back to a fan it has left, and there are only finitely many fans on a fixed set of rays.
+
+### A worked example
+
+Take the flip of the worked example of Section 3 of Chapter 5. In $N = \mathbb{Z}^3$ the circuit is $w_1 = e_1$, $w_2 = -e_1 + 2e_2 + 2e_3$, $w_3 = e_2$, $w_4 = e_3$, with the relation $w_1 + w_2 - 2w_3 - 2w_4 = 0$, so $q = (1, 1, -2, -2)$. The triangulation $T_+$ has the smooth cones $\operatorname{Cone}(w_1, w_3, w_4)$ and $\operatorname{Cone}(w_2, w_3, w_4)$, and $T_-$ has the cones $\operatorname{Cone}(w_1, w_2, w_4)$ and $\operatorname{Cone}(w_1, w_2, w_3)$, both of multiplicity $2$. The flipping curves are $C_+ = V_+(\operatorname{Cone}(w_3, w_4))$, with $K \cdot C_+ = 2$, and $C_- = V_-(\operatorname{Cone}(w_1, w_2))$, with $K \cdot C_- = -1$, so the $K$-flip goes from $X_-$ to $X_+$. Take $D = K$: then $a_\rho = -1$ at the four rays, and both support functions take the value $1$ at each $w_i$.
+
+*Step 1: the linear forms.* On a maximal cone $\sigma$ the form $m_\sigma$ has the value $1$ at the three rays of $\sigma$. Solving three linear equations for each cone gives:
+
+- on $\operatorname{Cone}(w_1, w_3, w_4)$ the form $(1, 1, 1)$, and on $\operatorname{Cone}(w_2, w_3, w_4)$ the form $(3, 1, 1)$, since $\langle (3, 1, 1), w_2 \rangle = -3 + 2 + 2 = 1$;
+- on $\operatorname{Cone}(w_1, w_2, w_4)$ the form $(1, 0, 1)$, since $\langle (1, 0, 1), w_2 \rangle = -1 + 0 + 2 = 1$, and on $\operatorname{Cone}(w_1, w_2, w_3)$ the form $(1, 1, 0)$.
+
+*Step 2: the two support functions.* A point $x = \lambda_1 w_1 + \lambda_2 w_2 + \lambda_3 w_3 + \lambda_4 w_4$ has the coordinates $(\lambda_1 - \lambda_2, \, 2\lambda_2 + \lambda_3, \, 2\lambda_2 + \lambda_4)$. So $\operatorname{Cone}(w_1, w_3, w_4)$ is the part of $\operatorname{Cone}(W)$ with $x_1 \ge 0$, and $\operatorname{Cone}(w_1, w_2, w_4)$ is the part with $x_3 \ge x_2$. Hence, on $\operatorname{Cone}(W)$,
+
+$$\varphi_{K_{X_+}}(x) = \min(x_1 + x_2 + x_3, \, 3x_1 + x_2 + x_3), \qquad \varphi_{K_{X_-}}(x) = x_1 + \max(x_2, x_3).$$
+
+*Step 3: the difference.* Since $\min(x_1, 3x_1) = x_1 + \min(0, 2x_1)$ and $x_2 + x_3 - \max(x_2, x_3) = \min(x_2, x_3)$,
+
+$$\varphi_{K_{X_+}}(x) - \varphi_{K_{X_-}}(x) = \min(x_2, x_3) + \min(0, 2x_1).$$
+
+This is nonnegative on $\operatorname{Cone}(W)$. If $x_1 \ge 0$ it is $\min(x_2, x_3) \ge 0$. If $x_1 < 0$, then $x \in \operatorname{Cone}(w_2, w_3, w_4)$ with $\lambda_2 = -x_1$, so $x_2, x_3 \ge 2\lambda_2 = -2x_1$. It vanishes exactly on the four cones $\operatorname{Cone}(w_1, w_3)$, $\operatorname{Cone}(w_1, w_4)$, $\operatorname{Cone}(w_2, w_3)$ and $\operatorname{Cone}(w_2, w_4)$, which are the cones common to $T_+$ and $T_-$. This is parts 1 and 2 of Proposition 3.6.1 below.
+
+*Step 4: one divisor over $X$.* The primitive vector $x = (0, 1, 1)$ is $w_3 + w_4 = \frac12 (w_1 + w_2)$. Here $\varphi_{K_{X_+}}(x) = 2$ and $\varphi_{K_{X_-}}(x) = 1$, and the discrepancy of $E_x$ over a toric variety is $\varphi_K(x) - 1$ (Theorem 3.3.34). So $a(E_x, X_-) = 0$ and $a(E_x, X_+) = 1$. On $X_-$ the point $x$ lies in $\operatorname{Cone}(w_1, w_2)$, of multiplicity $2$, so $X_-$ has a transversal $A_1$ singularity along $C_-$, and $E_x$ is the exceptional divisor of its crepant resolution. On $X_+$ it lies in the smooth cone $\operatorname{Cone}(w_3, w_4)$, and $E_x$ is the exceptional divisor of the blow-up of $C_+$. The $K$-flip raised the discrepancy of $E_x$ from $0$ to $1$.
+
+*Step 5: the formula of part 3.* The nonnegative expressions of $x$ are $(0, 0, 1, 1) + t q = (t, t, 1 - 2t, 1 - 2t)$ with $t \in [0, \frac12]$. The flipped ray is that of $C_-$, with the relation $b^R = -\frac12 q$, so in terms of $b^R$ the parameter runs over an interval of length $1$, and $-\sum_\rho a_\rho b^R_\rho = \sum_\rho b^R_\rho = -\frac12 (1 + 1 - 2 - 2) = 1$. The product $1 \cdot 1$ is the difference $2 - 1$ of Step 4.
+
 ### Statement
 
 A flip replaces a $D$-negative curve by a $D$-positive one, and the minimal model program needs a reason why this cannot go on forever. In general the reason is a delicate count of discrepancies. For toric varieties it is a finiteness: a flip does not change the rays of the fan, there are only finitely many simplicial fans on a given set of rays, and a flip can never return to a fan it has left, because it raises the support function of $D$ strictly. This section proves the last point, the toric form of the negativity lemma, and deduces the termination of every sequence of toric $D$-flips.
@@ -25,7 +50,7 @@ Throughout, $\Sigma$ is a complete simplicial fan with $X = X_\Sigma$ projective
 3. Let $C$ be a maximal cone of $\Sigma_R$ of the second kind, with circuit data $(W_C, b^R)$ (Theorem 3.5.15), and let $x \in C$. Write the nonnegative expressions of $x$ in $W_C$ as $\lambda + t b^R$ with $t \in [t_{\mathrm{lo}}, t_{\mathrm{hi}}]$, as in the proof of Lemma 3.5.11. Then
 $$\varphi_{D^+}(x) - \varphi_D(x) = (t_{\mathrm{hi}} - t_{\mathrm{lo}}) \cdot \Big( - \sum_\rho a_\rho b^R_\rho \Big).$$
 
-Lean: not yet in Lean.
+Lean: part 1, and the inequality $\varphi_{D^+} \neq \varphi_D$ of part 2, are `MinimalModel.Toric.IsToricStep.supportFunction_le` and `MinimalModel.Toric.IsToricStep.supportFunction_ne` in `MinimalModel/Toric/Termination.lean`, for every toric step. The equality case of part 2 and the formula of part 3 are not in Lean.
 
 The name comes from the negativity lemma of the general theory (Kollár-Mori, Lemma 3.38), in the form that Fujino and Sato use for toric varieties (Fujino-Sato, Lemma 4.10). To compare, let $v \in N$ be primitive and let $E_v$ be the divisor over $X$ given by the ray $\mathbb{R}_{\ge 0} v$: the divisor $D_v$ on any toric variety whose fan refines $\Sigma$ and has the ray of $v$, for instance a star subdivision (Definition 3.1.28). If $\mu \colon X_{\tilde\Sigma} \to X$ is such a refinement, the pullback $\mu^* D$ is the torus-invariant divisor with support function $\varphi_D$, so its coefficient at $D_v$ is $-\varphi_D(v)$. This is how a support function records the coefficients of $D$ on all toric divisors over $X$ at once.
 
@@ -35,7 +60,7 @@ $$\mu^* D - \nu^* D^+ = \sum_{v} \big( \varphi_{D^+}(v) - \varphi_D(v) \big) \, 
 
 the sum over the minimal generators $v$ of the rays of $\tilde\Sigma$. This divisor is effective, it is exceptional over $Z_R$, and it is not zero. If $D = K_X$, then $K_{X^+} = D^+$ and the discrepancies satisfy $a(E_v, X^+) \ge a(E_v, X)$ for every primitive $v \in N$, with strict inequality exactly when $v$ lies in no cone common to $\Sigma$ and $\Sigma^+$.
 
-Lean: not yet in Lean.
+Lean: not yet in Lean. The library has no common refinement of two fans and no comparison of discrepancies across a step.
 
 A common refinement $\tilde\Sigma$ always exists: the intersections $\delta \cap \delta'$ of a cone of $\Sigma$ and a cone of $\Sigma^+$ form a fan (Exercise 5), and a smooth refinement of it (Theorem 3.1.29) is a common toric resolution, as in Fujino-Sato, Lemma 4.10.
 
@@ -45,7 +70,7 @@ $$X_0 \dashrightarrow X_1 \dashrightarrow X_2 \dashrightarrow \cdots$$
 
 in which each $X_k \dashrightarrow X_{k+1}$ is the toric flip of Theorem 3.5.20 of a small extremal ray $R_k$ of $NE(X_k)$ with $D_k \cdot R_k < 0$, and $D_{k+1}$ is the strict transform of $D_k$.
 
-Lean: not yet in Lean. It is the part of `MinimalModel.ToricMMP` that concerns flips; see Section 2.
+Lean: `MinimalModel.Toric.not_exists_infinite_toricStep` in `MinimalModel/Toric/Termination.lean`, for every sequence of toric steps. The pinned statement `MinimalModel.Toric.ToricTermination` of `MinimalModel/Statements/ToricFlip.lean` is proved as `MinimalModel.Toric.toricTermination`.
 
 The theorem is Fujino-Sato, Theorem 4.9, where the flips are called elementary transformations. The divisor $D_0$ is arbitrary: it need not be $K_{X_0}$, need not be effective, and the singularities of $X_0$ play no role. In the general theory, termination of flips is known only in low dimension and for special classes (Volume 1, Section 5 of Chapter 1); the toric case is easy because the set of rays is fixed and finite.
 
@@ -107,12 +132,16 @@ This is the proof of Fujino-Sato, Theorem 4.9: there the composite $X_k \dashrig
 3. (B) Show that in a sequence of $D$-flips no fan occurs twice, so that the number of flips is less than the number of complete simplicial fans with ray set $\Sigma_0(1)$. For the four rays of the cone over a square, show that there are exactly two simplicial fans with these rays and with support $\operatorname{Cone}(u_1, \dots, u_4)$.
 4. (B) Let $(W, q)$ be circuit data and $D = \sum_i a_i D_{w_i}$ with $\sum a_i q_i < 0$. Show that $\varphi_{D^+} - \varphi_D$, restricted to $\operatorname{Cone}(W)$, is the function $x \mapsto (t_{\mathrm{hi}}(x) - t_{\mathrm{lo}}(x)) \cdot (-\sum a_i q_i)$, and that $t_{\mathrm{hi}} - t_{\mathrm{lo}}$ is a concave piecewise linear function on $\operatorname{Cone}(W)$ that vanishes exactly on the cones common to $T_+$ and $T_-$.
 5. (C) Let $\Sigma$ and $\Sigma'$ be fans with the same support. Show that the set of the cones $\delta \cap \delta'$, $\delta \in \Sigma$, $\delta' \in \Sigma'$, is a fan that refines both. (Hint: if $F$ is a face of $\delta$ and $F'$ a face of $\delta'$, cut out by $m \in \delta^\vee$ and $m' \in \delta'^\vee$, then $F \cap F'$ is the face of $\delta \cap \delta'$ cut out by $m + m'$. For the converse, show that every face of $\delta \cap \delta'$ has this form.)
+6. (A) In the worked example, let $y = (1, 1, 1) = w_1 + w_3 + w_4$. Find the nonnegative expressions of $y$ in $W$, and show that $a(E_y, X_-) = 1$ and $a(E_y, X_+) = 2$. Check the difference with the formula of Step 3. (Hint: $y = \frac32 w_1 + \frac12 w_2$.)
+7. (B) In the worked example, take $D = D_{w_3}$ instead of $K$. Show that $D \cdot C_+ = -2$ and $D \cdot C_- = 1$, so that the $D$-flip goes from $X_+$ to $X_-$, the opposite way to the $K$-flip. Show that the coefficient of $E_{(0,1,1)}$ in the pullback of $D$ is $1$ on $X_+$ and $0$ on $X_-$, and check this with part 3 of Proposition 3.6.1.
+8. (B) Let $\Sigma$ be a complete simplicial fan in $\mathbb{R}^2$. Show that the wall relation of the wall $\operatorname{Cone}(u_\rho)$ has at most one negative entry, at $\rho$, so that $X_\Sigma$ has no small extremal ray. Deduce that a toric $D$-MMP of a surface has no flips, and at most $|\Sigma(1)| - 3$ divisorial contractions, since a complete fan in $\mathbb{R}^2$ has at least three rays. (Hint: the relation is $u_{\rho^-} + u_{\rho^+} = c_\rho u_\rho$ for the two neighbours of $\rho$, up to the multiplicities.)
 
 ### Lean
 
-- Status: not yet in Lean. The library has the support functions of `MinimalModel/Toric/Fan.lean` and the steps `MinimalModel.Toric.IsToricStep` of `MinimalModel/Toric/Program.lean`, but no circuits and no comparison of support functions across a flip.
-- Fidelity: in `IsToricStep` the next model has the same coefficients as the old one and the same rays as the base, and $-D$ and $D^+$ are ample over the base in the sense of strict convexity of the support functions on the cones of the base. Part 1 of Proposition 3.6.1 follows from these conditions without circuits. On a cone $C$ of the base, $\varphi_{-D}$ and $\varphi_{D^+}$ are convex in the sense of this handbook, so for every nonnegative expression $x = \sum_i \mu_i w_i$ in the rays of $C$ one has $\varphi_D(x) \le -\sum_i \mu_i a_i \le \varphi_{D^+}(x)$. A Lean proof could take that route. Theorem 3.6.3 is part 1 of the statement `MinimalModel.ToricMMP` restricted to flips, and it is not proved in Lean.
-- No node of the map covers this section by itself. The node MMAWP4SA44 (toric-mmp) is the program as a whole, in Section 2.
+- Status: proved on fans. The steps are the predicate `MinimalModel.Toric.IsToricStep` of `MinimalModel/Toric/Program.lean`, which covers the flips of this section and the divisorial contractions of Section 2. In `MinimalModel/Toric/Termination.lean`, `MinimalModel.Toric.IsToricStep.supportFunction_le` says that the support function goes up in a step from a complete fan, and `MinimalModel.Toric.IsToricStep.supportFunction_ne` says that it changes. `MinimalModel.Toric.IsToricStep.not_self` in `MinimalModel/Fidelity/ToricStep.lean` deduces that no step goes from a model to itself.
+- Termination: Theorem 3.6.3 is `MinimalModel.Toric.not_exists_infinite_toricStep`, proved as in this section. The rays of each fan are rays of the first fan (`MinimalModel.Toric.Fan.Refines.rays_subset`), there are finitely many sets of cones on a finite set of rays (`MinimalModel.Toric.finite_cones_of_rays_subset`), and the support functions strictly increase. The pinned statement `MinimalModel.Toric.ToricTermination` of `MinimalModel/Statements/ToricFlip.lean` is proved as `MinimalModel.Toric.toricTermination`. This is the node MMQE0PF3MJ (toric-termination) of the map.
+- Fidelity: the Lean theorem is wider than Theorem 3.6.3. It allows any complete fan, simplicial or not, any divisor with real coefficients, and any sequence of steps, divisorial contractions included. Its proof does not use circuits. Let $x$ lie in a cone $\sigma'$ of the new fan, inside a cone $\tau$ of the base, and write $x = \sum_i \mu_i u_i$ with $\mu_i \ge 0$ in the rays of $\sigma'$. Then $\varphi_{D^+}(x) = -\sum_i \mu_i a_i$, and since $\varphi_{-D}$ is convex in the sense of this handbook on $\tau$, $\varphi_D(x) \le -\sum_i \mu_i a_i$. The strict inequality somewhere comes from the relative Picard number one instead of the formula of part 3. Corollary 3.6.2 is not in Lean: the library builds $X_\Sigma$ as a scheme (`MinimalModel.Toric.Fan.toNormalVariety` in `MinimalModel/Toric/ToricNormalVariety.lean`), but it compares no discrepancies across a step.
+- Mathlib: the finiteness uses `Set.Finite` and the cones are `PointedCone`s, with `PointedCone.hull` for the cone spanned by a set of generators.
 
 ### Notes and history
 

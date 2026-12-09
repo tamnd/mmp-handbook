@@ -12,6 +12,30 @@ reviewed_by: []
 ---
 ## The toric MMP and its end
 
+How do the cone theorem, the contractions, the flips and termination fit together into one program that always stops, and where can it stop? This section answers that, and computes what the program sees of the singularities at a fixed point, the minimal log discrepancy.
+
+### A worked example
+
+Let $X$ be the blow-up of $\mathbb{P}^2$ at two of its torus-fixed points, with the rays $u_1 = (1, 0)$, $u_2 = (1, 1)$, $u_3 = (0, 1)$, $u_4 = (-1, 0)$, $u_5 = (-1, -1)$ in cyclic order. The divisors $D_2$ and $D_4$ are the two exceptional curves, and $D_3$ is the strict transform of the line $L$ through the two points. In a complete smooth fan of dimension $2$ the wall relation at $u_i$ is $u_{i-1} + u_{i+1} = b_i u_i$, and $D_i^2 = -b_i$. Here $b_1 = b_5 = 0$ and $b_2 = b_3 = b_4 = 1$. Write a curve class $C$ as the vector $(D_1 \cdot C, \dots, D_5 \cdot C)$. Then
+
+$$C_2 = [D_2] = (1, -1, 1, 0, 0), \quad C_3 = [D_3] = (0, 1, -1, 1, 0), \quad C_4 = [D_4] = (0, 0, 1, -1, 1),$$
+
+and $[D_1] = C_3 + C_4$, $[D_5] = C_2 + C_3$. So $NE(X) = \operatorname{Cone}(C_2, C_3, C_4)$, with $\rho(X) = 3$, and $K_X \cdot C = -\sum_i D_i \cdot C$ gives $K_X \cdot C_i = -1$ for $i = 2, 3, 4$.
+
+*The $K$-MMPs.* All three rays are $K$-negative, and each has $J_- = \{u_i\}$, so each is divisorial.
+
+- Contracting $C_3$ removes $u_3$. The rays $u_1, u_2, u_4, u_5$ satisfy $u_1 + u_4 = 0$ and $u_2 + u_5 = 0$, so the result is $\mathbb{P}^1 \times \mathbb{P}^1$. Its two extremal rays have $K \cdot C = -2$ and empty $J_-$, so the program ends with one of the two Mori fibre spaces $\mathbb{P}^1 \times \mathbb{P}^1 \to \mathbb{P}^1$.
+- Contracting $C_2$ removes $u_2$. The rays $u_1, u_3, u_4, u_5$ satisfy $u_1 + u_4 = 0$ and $u_3 + u_5 = u_4$, so the result is $\mathbb{F}_1$, with negative section $s = D_4$ and fibres $D_3$ and $D_5$. In the coordinates $(D_1, D_3, D_4, D_5)$, $s = (0, 1, -1, 1)$ and $f = (1, 0, 1, 0)$, so $K \cdot s = -1$ and $K \cdot f = -2$. By Example 3.6.13 the program ends with $\mathbb{P}^2 \to \mathrm{pt}$ or with $\mathbb{F}_1 \to \mathbb{P}^1$.
+- Contracting $C_4$ is the mirror image: it gives $\mathbb{F}_1$ with negative section $D_2$, and the same two endings.
+
+So $X$ has six toric $K$-MMPs. All end with a Mori fibre space, as Corollary 3.6.9 says, and the runs through $\mathbb{F}_1$ and $\mathbb{P}^2$ have $\rho(X) - 1 = 2$ divisorial steps, the bound of part 3 of Theorem 3.6.8.
+
+*A $D$-MMP that ends with a minimal model.* Let $D = 2 D_2 + D_3 + D_4$. Since $L$ passes through both points, $\pi^* L = D_2 + D_3 + D_4$ for the blow-down $\pi \colon X \to \mathbb{P}^2$, so $D = \pi^* L + D_2$. From the vectors above,
+
+$$D \cdot C_2 = -2 + 1 = -1, \qquad D \cdot C_3 = 2 - 1 + 1 = 2, \qquad D \cdot C_4 = 1 - 1 = 0.$$
+
+The only $D$-negative extremal ray is that of $C_2$, so the program is unique: it contracts $D_2$ to $\mathbb{F}_1$, and the new divisor is $D' = D_3 + D_4$. On $\mathbb{F}_1$, $D' \cdot f = 0 + 1 = 1$ and $D' \cdot s = 1 - 1 = 0$, so $D'$ is nef and not ample, and $(\mathbb{F}_1, D_3 + D_4)$ is a minimal model of $D$. In support functions, with $\varphi_{D'}(u_\rho) = -a_\rho$, the divisor $D'$ has the same linear form $(1, -1)$ on both cones $\operatorname{Cone}(u_3, u_4)$ and $\operatorname{Cone}(u_4, u_5)$: it is the pullback of the line $D_{u_3}$ of the $\mathbb{P}^2$ with the rays $u_1, u_3, u_5$, and it is zero on the curve $s$ that this $\mathbb{P}^2$ contracts.
+
 ### Statement
 
 The pieces are now in place. Chapter 4 gives the cone of curves, Chapter 5 the contraction of each extremal ray and the flip of each small one, and Section 1 the termination of flips. This section assembles them into the toric minimal model program for an arbitrary torus-invariant $\mathbb{Q}$-divisor $D$, and proves that it ends. It then computes the invariant that the general program uses to control singularities, the minimal log discrepancy, at a torus-fixed point.
@@ -37,9 +61,11 @@ The choices are the extremal rays. Different choices give different programs, an
 
 Node: MMAWP4SA44 · Lean: `MinimalModel.ToricMMP`
 
+Lean: the fan form of part 3 is proved as `MinimalModel.toricMMP` in `MinimalModel/Toric/MMP.lean`. Part 1 for fans is `MinimalModel.Toric.Fan.exists_isExtremalRay_degree_neg` and `MinimalModel.Toric.toricMMP_trichotomy` in `MinimalModel/Toric/Trichotomy.lean`, with `MinimalModel.Toric.IsToricStep.isProjectiveFan` in `MinimalModel/Toric/MMP.lean` for projectivity.
+
 **Corollary 3.6.9 (the $K$-MMP ends with a Mori fibre space).** Every toric $(K_X + \Delta)$-MMP with $\Delta = \sum_\rho d_\rho D_\rho$ and all $d_\rho < 1$ ends with a Mori fibre space. In particular every toric $K$-MMP ends with a Mori fibre space, and never with a minimal model.
 
-Lean: not yet in Lean.
+Lean: not yet in Lean. The library has no intersection of a divisor with $n - 1$ ample divisors on a toric variety.
 
 The second half of the node concerns singularities. For a pair $(X, \Delta)$ and a closed point $x$, the minimal log discrepancy $\operatorname{mld}(x; X, \Delta)$ is the infimum of the log discrepancies $a(E, X, \Delta) + 1$ over the prime divisors $E$ over $X$ with centre $x$ (Definition 1.1.20). The torus-fixed points of $X_\Sigma$ are the points $\gamma_\sigma = O(\sigma)$ for the cones $\sigma$ of dimension $n$ (Theorem 3.2.29).
 
@@ -55,7 +81,7 @@ and the minimum exists and is attained at a primitive vector.
 
 If $\sigma$ is simplicial, $K_U + \Delta$ is $\mathbb{Q}$-Cartier for every $\Delta$ (Theorem 3.3.20), and $m_\Delta$ is the linear form with the values $1 - d_\rho$ at the $n$ minimal generators. The mld at a fixed point of a complete toric variety $X_\Sigma$ is the mld on the chart $U_\sigma$, since it only involves divisors with centre $\gamma_\sigma \in U_\sigma$.
 
-Lean: not yet in Lean. The node MMAWP4SA44 includes this formula; the Lean statement `MinimalModel.ToricMMP` does not, see below.
+Lean: part 2 and the upper bound of part 3 are proved, for the monomial valuation $v_u$ of a primitive $u$ in the relative interior of a cone of a fan, on the scheme `MinimalModel.Toric.Fan.toNormalVariety` of `MinimalModel/Toric/ToricNormalVariety.lean`. They are `MinimalModel.Toric.Fan.logDiscrepancyIs_monomialValuation` and `MinimalModel.Toric.Fan.mld_le_monomialValuation` in `MinimalModel/Toric/MonomialDiscrepancy.lean`; the valuation is `MinimalModel.Toric.Fan.monomialValuation` in `MinimalModel/Toric/MonomialValuation.lean`. Part 1, the lower bound, is not in Lean. The node MMAWP4SA44 includes this formula; the Lean statement `MinimalModel.ToricMMP` does not, see below.
 
 ### Proof in words
 
@@ -132,12 +158,15 @@ Part 3. For $v \in \sigma$ write $v = \sum_\rho \lambda_\rho u_\rho$ with $\lamb
 4. (B) Run all toric $K$-MMPs of the blow-up of $\mathbb{P}^2$ at its three fixed points, and list their outcomes.
 5. (B) Let $X = X_\Sigma$ be complete simplicial with $K$ $\mathbb{Q}$-Cartier. Use part 1 of Theorem 3.6.10 to prove part 2 of Theorem 3.3.36 for those divisors $E$ over $X$ whose centre is a torus-fixed point.
 6. (C) Show that if $D$ is big, every toric $D$-MMP ends with a minimal model. (Hint: bigness is kept by the steps, and the restriction of a big divisor to a general fibre of a fibre type contraction is big.)
+7. (A) On the $\mathbb{F}_1$ of Example 3.6.13, run the toric $D$-MMP for $D = D_2$, the negative section, and for $D = -D_2$. Say which ends with a minimal model and which with a Mori fibre space. (Hint: $D_2 \cdot D_2 = -1$ and $D_2 \cdot f = 1$. For $D = D_2$ the program contracts $D_2$ and ends at $(\mathbb{P}^2, 0)$; for $D = -D_2$ the fibre ray is the only negative one.)
+8. (B) Let $r \ge 2$ and $1 \le a < r$ with $\gcd(a, r) = 1$, and let $N = \mathbb{Z}^3 + \mathbb{Z} \cdot \frac1r (1, r - 1, a)$ and $\sigma = \operatorname{Cone}(e_1, e_2, e_3)$, the terminal quotient $\frac1r(1, -1, a)$. Show that $\operatorname{mld}(\gamma_\sigma; U_\sigma) = 1 + \frac1r$. (Hint: $e_1, e_2, e_3$ are primitive in $N$, so $m = (1, 1, 1)$. The points of $N$ in $\operatorname{int}(\sigma)$ with all coordinates less than $1$ are $(\{k/r\}, \{-k/r\}, \{ka/r\})$ for $1 \le k \le r - 1$, with coordinate sum $1 + \{ka/r\}$, and every other interior point adds a point of $\mathbb{Z}^3_{\ge 0}$ to one of these or lies in $\mathbb{Z}^3_{\ge 1}$. For $r = 2$ this is the value $\frac32$ of Example 3.6.12.)
 
 ### Lean
 
-- Status: the theorem is stated and not proved. `MinimalModel.ToricMMP` in `MinimalModel/Statements/ToricMMP.lean` is a `Prop` with no proof in the library. The vocabulary is in `MinimalModel/Toric/Program.lean`: `MinimalModel.Toric.ToricModel` (a fan with a divisor), `MinimalModel.Toric.IsToricStep` and `MinimalModel.Toric.IsToricMoriFibreSpace`. The cone theorem it rests on, Theorem 3.4.13, is proved as `MinimalModel.Toric.Fan.coneTheorem`; the contractions, flips and termination of Chapter 5 and Section 1 are not.
-- Fidelity: the Lean statement takes a complete simplicial projective fan `F` (`F.IsSimplicialFan`, `F.IsProjectiveFan`) and a torus-invariant divisor `D` with rational coefficients. It has two parts: no infinite sequence of toric steps starts at `(F, D)`; and at the last model of each finite sequence of steps, `D` is nef (`F.IsNef D`), or the model is a toric Mori fibre space for `D`, or one more step exists. Together these say that each program ends with a minimal model or a Mori fibre space, which is part 3 of Theorem 3.6.8. It is a statement on fans only. Nef means a convex support function, ample over a base means strict convexity on the cones of the base, and a Mori fibre space is a refinement of a quasi-fan with a cone that is not strongly convex, of relative Picard number one, over which $-D$ is ample. The scheme $X_\Sigma$ is not built in the library, so the statement does not mention varieties, curves or $\mathbb{Q}$-factoriality, and the equivalence of these fan conditions with the geometric ones is the content of Chapters 4 and 5, not of the Lean statement. The step relation `IsToricStep` records the conclusions of Theorems 3.5.15 and 3.5.20 rather than constructing the steps.
-- The mld formula, Theorem 3.6.10, is in the statement of node MMAWP4SA44 but not in the Lean statement: its docstring says that comparing with `mld` of `Basic.lean` needs the toric variety as a scheme, so this part is not stated.
+- Status: proved. The statement `MinimalModel.ToricMMP` in `MinimalModel/Statements/ToricMMP.lean` is proved as `MinimalModel.toricMMP` in `MinimalModel/Toric/MMP.lean`. The vocabulary is in `MinimalModel/Toric/Program.lean`: `MinimalModel.Toric.ToricModel` (a fan with a divisor), `MinimalModel.Toric.IsToricStep` and `MinimalModel.Toric.IsToricMoriFibreSpace`. The proof has three parts. Each model of a program from a projective fan is projective, `MinimalModel.Toric.isProjectiveFan_of_steps` in `MinimalModel/Toric/MMP.lean`. No infinite program exists, `MinimalModel.Toric.toricMMP_not_exists_infinite` in `MinimalModel/Toric/Termination.lean`. At the last model, `MinimalModel.Toric.Fan.trichotomy` in `MinimalModel/Toric/Trichotomy.lean` says that $D$ is nef, or the model is a Mori fibre space, or one more step exists; it rests on the cone theorem `MinimalModel.Toric.Fan.coneTheorem` (Theorem 3.4.13) and on the contractions and flips of Chapter 5.
+- Example: the model $(\mathbb{F}_1, D_E)$ of Exercise 7, with $E$ the negative section, is `MinimalModel.Toric.BlowUpP2.modelE` in `MinimalModel/Fidelity/ToricStep.lean`, on the fan `MinimalModel.Toric.BlowUpP2.fan` of `MinimalModel/Fidelity/ToricBlowUpPlane.lean`. There `MinimalModel.Toric.BlowUpP2.not_isNef_modelE` says $D_E$ is not nef, and `MinimalModel.Toric.BlowUpP2.exists_isToricStep` gives the step that contracts $E$.
+- Fidelity: the Lean statement takes a complete simplicial projective fan `F` (`F.IsSimplicialFan`, `F.IsProjectiveFan`) and a torus-invariant divisor `D` with rational coefficients. It has two parts: no infinite sequence of toric steps starts at `(F, D)`; and at the last model of each finite sequence of steps, `D` is nef (`F.IsNef D`), or the model is a toric Mori fibre space for `D`, or one more step exists. Together these say that each program ends with a minimal model or a Mori fibre space, which is part 3 of Theorem 3.6.8. It is a statement on fans only. Nef means a convex support function, ample over a base means strict convexity on the cones of the base, and a Mori fibre space is a refinement of a quasi-fan with a cone that is not strongly convex, of relative Picard number one, over which $-D$ is ample. The library builds the scheme $X_\Sigma$ (`MinimalModel.Toric.Fan.toNormalVariety`), but the statement does not use it: it does not mention varieties, curves or $\mathbb{Q}$-factoriality, and the equivalence of these fan conditions with the geometric ones is the content of Chapters 4 and 5, not of the Lean statement. The step relation `IsToricStep` records the conclusions of Theorems 3.5.15 and 3.5.20 rather than constructing the steps.
+- The mld formula, Theorem 3.6.10, is in the statement of node MMAWP4SA44 but not in the Lean statement `MinimalModel.ToricMMP`. Its part 2 and the upper bound of part 3 are proved apart from it, on the scheme $X_\Sigma$, in `MinimalModel/Toric/MonomialDiscrepancy.lean`: `MinimalModel.Toric.Fan.mld_le_monomialValuation` bounds the `mld` of `Basic.lean` at the distinguished point of a cone by the log discrepancy of a monomial valuation. Its hypotheses ask that the canonical divisor of the pair is the divisor of the log form, `MinimalModel.Toric.Fan.formOrd_monomialValuation_logForm` gives the order $-1$ of that form along the valuation, and `MinimalModel.Toric.Fan.isCentre_monomialValuation` in `MinimalModel/Toric/MonomialCentre.lean` gives its centre. The lower bound of part 1, and so the equality of part 3, are not in Lean.
 - Node MMAWP4SA44 (toric-mmp) is Theorem 3.6.8 with Theorem 3.6.10. Its map entry uses the toric cone theorem MM6EHAYFKV of Chapter 4.
 
 ### Notes and history
